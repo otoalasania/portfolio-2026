@@ -212,12 +212,14 @@ export function ProjectDetail({ slug }: { slug: string }) {
         </section>
       </motion.div>
 
-      <footer className={styles.footer}>
-        <nav className={styles.nav}>
-          {navLink(prev, `← ${t.work.prevProject}`, `${t.work.prevProject}: ${prev.title}`)}
-          {navLink(next, `${t.work.nextProject} →`, `${t.work.nextProject}: ${next.title}`)}
-        </nav>
-      </footer>
+      {total > 1 && (
+        <footer className={styles.footer}>
+          <nav className={styles.nav}>
+            {navLink(prev, `← ${t.work.prevProject}`, `${t.work.prevProject}: ${prev.title}`)}
+            {navLink(next, `${t.work.nextProject} →`, `${t.work.nextProject}: ${next.title}`)}
+          </nav>
+        </footer>
+      )}
     </article>
   );
 }

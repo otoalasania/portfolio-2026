@@ -59,16 +59,49 @@ export type Project = {
   year: number;
   period: string;
   featured: boolean;
-  role: "built" | "main-contributor" | "contributor";
+  role: "built" | "ai-directed" | "main-contributor" | "contributor";
   status: "live" | "maintained" | "ongoing";
   languages?: string[];
   href: string;
   secondaryHref?: string;
   stack: string[];
   images: string[];
+  ai?: boolean;
 };
 
 const projects: Project[] = [
+  {
+    slug: "jobtrack",
+    title: "JobTrack",
+    year: 2026,
+    period: "2026",
+    featured: false,
+    ai: true,
+    role: "ai-directed",
+    status: "live",
+    href: "https://jobtrack-tau-rouge.vercel.app",
+    secondaryHref: "https://github.com/otoalasania/jobtrack",
+    stack: [
+      "Claude Code",
+      "Next.js 16 (App Router)",
+      "TypeScript",
+      "Postgres (Neon)",
+      "Drizzle ORM",
+      "Better Auth",
+      "Zod",
+      "Tailwind + shadcn/ui",
+      "Gemini (AI SDK)",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    images: [
+      "/assets/screenshots/jobtrack/jobtrack-1.webp",
+      "/assets/screenshots/jobtrack/jobtrack-2.webp",
+      "/assets/screenshots/jobtrack/jobtrack-3.webp",
+      "/assets/screenshots/jobtrack/jobtrack-4.webp",
+    ],
+  },
   {
     slug: "white-square",
     title: "White Square",
@@ -238,10 +271,11 @@ const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
-export const moreProjects = projects.filter((p) => !p.featured).sort((a, b) => b.year - a.year);
+export const featuredProjects = projects.filter((p) => p.featured && !p.ai);
+export const moreProjects = projects.filter((p) => !p.featured && !p.ai).sort((a, b) => b.year - a.year);
+export const aiProjects = projects.filter((p) => p.ai).sort((a, b) => b.year - a.year);
 
-export const allProjects = [...featuredProjects, ...moreProjects];
+export const allProjects = [...featuredProjects, ...moreProjects, ...aiProjects];
 
 const heroCardPicks: { slug: ProjectSlug; image: number }[] = [
   { slug: "white-square", image: 1 },
@@ -256,7 +290,7 @@ export const heroCards = heroCardPicks.map(({ slug, image }) => {
 });
 
 export function findProject(slug: string) {
-  for (const group of [featuredProjects, moreProjects]) {
+  for (const group of [featuredProjects, moreProjects, aiProjects]) {
     const index = group.findIndex((p) => p.slug === slug);
     if (index !== -1) return { project: group[index]!, index, group };
   }
