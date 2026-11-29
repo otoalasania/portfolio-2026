@@ -16,7 +16,7 @@ Frontend developer portfolio. Built with Next.js, React and TypeScript.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.jpg">
-  <img alt="Portfolio home page: profile on the left, a browser window showing live projects on the right" src=".github/assets/hero-light.jpg">
+  <img alt="Portfolio home page: profile, bio and a fanned stack of project cards" src=".github/assets/hero-light.jpg">
 </picture>
 
 ## About
@@ -28,14 +28,18 @@ projects, my stack and a contact form.
 
 ## Highlights
 
-- **Browser showcase.** The hero is a small browser window with one tab per
-  featured project. Tabs switch with a sliding indicator, screenshots
-  cross-slide, and it plays through the projects on its own until you pick
-  one. The window tilts slightly toward the cursor.
+- **Project cards.** Featured work sits in a fanned stack of screenshot
+  cards. Each card opens that project, and on phones they turn into a swipe
+  row.
 - **Project sheets.** Every project has its own page at `/work/[slug]`. When
   you open one from the home page it slides up as a sheet over the page
   (Next.js intercepting routes), with focus trap, Esc to close and
   Previous/Next between projects. A direct link opens it as a normal page.
+- **Project index.** Older projects are a compact list. Hovering a row shows a
+  floating screenshot preview; on touch screens rows open like an accordion.
+- **Interactive stack.** Every logo in the stack has its own click effect,
+  themed on the tool (the TypeScript logo shakes with an error and then finds
+  0 errors, the Jira logo moves a ticket to Done, and so on).
 - **English and Spanish.** All copy lives in one translations file. The site
   picks the visitor's language from the browser and remembers their choice.
 - **Light and dark theme.** Follows the system by default, with a toggle that
@@ -45,15 +49,16 @@ projects, my stack and a contact form.
   honeypot field, a minimum fill time and a per-IP rate limit against spam.
 - **Small details.** A cat that steals the avatar to hand over the CV, a
   music clip that recolors the whole site to the beat (Web Audio analyser),
-  and live weather for Alicante in the footer.
+  a handwritten signature that draws itself in the footer, and live weather
+  for Alicante.
 - **SEO.** Generated Open Graph images for the home page and every project,
   plus sitemap and robots.
-- **Accessible.** Real buttons and links, keyboard-friendly tabs, visible
-  focus states, and every animation respects "reduce motion".
+- **Accessible.** Real buttons and links, visible focus states, and every
+  animation respects "reduce motion".
 
 <table>
   <tr>
-    <td width="66%"><img alt="Work section with project details" src=".github/assets/work-light.jpg"></td>
+    <td width="66%"><img alt="Project index with a hover preview" src=".github/assets/work-light.jpg"></td>
     <td width="34%"><img alt="Home page on a phone" src=".github/assets/mobile-light.jpg"></td>
   </tr>
   <tr>
@@ -69,7 +74,8 @@ projects, my stack and a contact form.
 | Language  | TypeScript                                                        |
 | Styling   | CSS Modules, CSS custom properties, `light-dark()` theme tokens   |
 | Animation | [Motion](https://motion.dev)                                      |
-| Fonts     | Satoshi and Cabinet Grotesk (Fontshare), self-hosted with `next/font` |
+| Fonts     | Inter and Geist Mono via `next/font`                              |
+| Signature | [tegaki](https://tegaki.ink) handwriting animation                |
 | Email     | [Resend](https://resend.com)                                      |
 | Data      | [Open-Meteo](https://open-meteo.com) for the footer weather      |
 | Tooling   | ESLint, pnpm                                                      |
@@ -112,7 +118,6 @@ app/
   @modal/(.)work/[slug]/   project sheet (client navigation)
   actions/sendMessage.ts   contact form server action
   components/              one folder per section, CSS Module next to each component
-  fonts/                   self-hosted font files
   i18n/                    English and Spanish copy, locale provider
   lib/                     small stores, hooks, SEO and share-image helpers
   data.ts                  projects, links and other non-text data
