@@ -22,10 +22,10 @@ export const translations = {
       bioBefore: "I'm Otar, a frontend developer based in",
       bioLocation: "Alicante",
       bioAfter:
-        ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for almost 5 years.",
-      bioCurrent: "Currently working full-time",
+        ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for 4 years.",
+      bioCurrent: "Currently at Noxtton",
       bioOpen:
-        "Always happy to join a team I can grow with, work on cool projects and pick up new things along the way.",
+        "Open to frontend roles, on-site in Spain or remote, in English or Spanish. I have the right to work in Spain. Always happy to join a team I can grow with and pick up new things along the way.",
       bioShort:
         "Frontend developer based in Alicante. I build fast, accessible interfaces with clean UI engineering.",
       verified: "Verified",
@@ -282,10 +282,10 @@ export const translations = {
       bioBefore: "Soy Otar, desarrollador frontend con base en",
       bioLocation: "Alicante",
       bioAfter:
-        ", originario de Georgia. Llevo casi 5 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
-      bioCurrent: "Actualmente trabajando a tiempo completo",
+        ", originario de Georgia. Llevo 4 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
+      bioCurrent: "Actualmente en Noxtton",
       bioOpen:
-        "Siempre con ganas de unirme a un equipo con el que crecer, trabajar en proyectos interesantes y aprender cosas nuevas por el camino.",
+        "Abierto a puestos de frontend, presencial en España o en remoto, en inglés o español. Tengo permiso de trabajo en España. Siempre con ganas de unirme a un equipo con el que crecer y aprender cosas nuevas por el camino.",
       bioShort:
         "Desarrollador frontend con base en Alicante. Construyo interfaces rápidas y accesibles con una ingeniería de UI limpia.",
       verified: "Verificado",
