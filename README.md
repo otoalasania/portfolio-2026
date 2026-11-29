@@ -1,11 +1,82 @@
-# Otar Alasania — Portfolio
+<div align="center">
 
-Personal portfolio site: [otoalasania.com](https://www.otoalasania.com).
+# Otar Alasania
 
-Built with Next.js 16 (App Router), React 19, TypeScript, CSS Modules and
-[Motion](https://motion.dev). English and Spanish.
+Frontend developer portfolio. Built with Next.js, React and TypeScript.
+
+[**otoalasania.com**](https://www.otoalasania.com)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Motion](https://img.shields.io/badge/Motion-13-111111?logo=framer&logoColor=white)
+![CSS Modules](https://img.shields.io/badge/CSS-Modules-1572B6?logo=cssmodules&logoColor=white)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.jpg">
+  <img alt="Portfolio home page: profile on the left, a browser window showing live projects on the right" src=".github/assets/hero-light.jpg">
+</picture>
+
+## About
+
+This is my personal site: who I am, what I've built and how to reach me. It
+shows client projects I worked on at Noxtton (real estate platforms, an
+education platform live in four countries, a government website) plus side
+projects, my stack and a contact form.
+
+## Highlights
+
+- **Browser showcase.** The hero is a small browser window with one tab per
+  featured project. Tabs switch with a sliding indicator, screenshots
+  cross-slide, and it plays through the projects on its own until you pick
+  one. The window tilts slightly toward the cursor.
+- **Project sheets.** Every project has its own page at `/work/[slug]`. When
+  you open one from the home page it slides up as a sheet over the page
+  (Next.js intercepting routes), with focus trap, Esc to close and
+  Previous/Next between projects. A direct link opens it as a normal page.
+- **English and Spanish.** All copy lives in one translations file. The site
+  picks the visitor's language from the browser and remembers their choice.
+- **Light and dark theme.** Follows the system by default, with a toggle that
+  fades every color over 1.2s and is applied before first paint, so there's
+  no flash.
+- **Contact form.** A server action sends messages through Resend, with a
+  honeypot field, a minimum fill time and a per-IP rate limit against spam.
+- **Small details.** A cat that steals the avatar to hand over the CV, a
+  music clip that recolors the whole site to the beat (Web Audio analyser),
+  and live weather for Alicante in the footer.
+- **SEO.** Generated Open Graph images for the home page and every project,
+  plus sitemap and robots.
+- **Accessible.** Real buttons and links, keyboard-friendly tabs, visible
+  focus states, and every animation respects "reduce motion".
+
+<table>
+  <tr>
+    <td width="66%"><img alt="Work section with project details" src=".github/assets/work-light.jpg"></td>
+    <td width="34%"><img alt="Home page on a phone" src=".github/assets/mobile-light.jpg"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img alt="Project sheet opened over the home page" src=".github/assets/sheet-light.jpg"></td>
+  </tr>
+</table>
+
+## Tech stack
+
+| Area      | Tools                                                             |
+| --------- | ----------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router), React 19                                 |
+| Language  | TypeScript                                                        |
+| Styling   | CSS Modules, CSS custom properties, `light-dark()` theme tokens   |
+| Animation | [Motion](https://motion.dev)                                      |
+| Fonts     | Satoshi and Cabinet Grotesk (Fontshare), self-hosted with `next/font` |
+| Email     | [Resend](https://resend.com)                                      |
+| Data      | [Open-Meteo](https://open-meteo.com) for the footer weather      |
+| Tooling   | ESLint, pnpm                                                      |
 
 ## Getting started
+
+Requires Node.js 20+ and pnpm.
 
 ```bash
 pnpm install
@@ -15,17 +86,17 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Scripts
+### Scripts
 
-| Command          | What it does                     |
-| ---------------- | -------------------------------- |
-| `pnpm dev`       | Start the dev server             |
-| `pnpm build`     | Production build                 |
-| `pnpm start`     | Serve the production build       |
-| `pnpm lint`      | ESLint                           |
+| Command          | What it does                      |
+| ---------------- | --------------------------------- |
+| `pnpm dev`       | Start the dev server              |
+| `pnpm build`     | Production build                  |
+| `pnpm start`     | Serve the production build        |
+| `pnpm lint`      | ESLint                            |
 | `pnpm typecheck` | TypeScript check (`tsc --noEmit`) |
 
-## Environment variables
+### Environment variables
 
 | Name                 | Required | Description                                                                                                                                         |
 | -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,11 +111,24 @@ app/
   work/[slug]/             project page (direct visits)
   @modal/(.)work/[slug]/   project sheet (client navigation)
   actions/sendMessage.ts   contact form server action
-  components/              one folder per section/component, CSS Module next to it
-  i18n/                    en/es copy and the locale provider
+  components/              one folder per section, CSS Module next to each component
+  fonts/                   self-hosted font files
+  i18n/                    English and Spanish copy, locale provider
   lib/                     small stores, hooks, SEO and share-image helpers
   data.ts                  projects, links and other non-text data
   opengraph-image.tsx      share image (each project has its own too)
   robots.ts, sitemap.ts
 public/assets/             screenshots and SVGs (imported as components via @assets/*)
 ```
+
+To add a project, add its data to `app/data.ts` and its copy (tagline,
+description, highlights) to `app/i18n/translations.ts` under the same slug.
+
+## Contact
+
+- Website: [otoalasania.com](https://www.otoalasania.com)
+- LinkedIn: [otar-alasania](https://www.linkedin.com/in/otar-alasania-437551217/)
+- Email: otar.alasania@gmail.com
+
+The code is here to read and learn from. Project screenshots and client work
+belong to their owners, so please don't reuse them as your own.

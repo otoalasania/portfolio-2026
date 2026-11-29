@@ -22,10 +22,10 @@ export const translations = {
       bioBefore: "I'm Otar, a frontend developer based in",
       bioLocation: "Alicante",
       bioAfter:
-        ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for almost 5 years.",
-      bioCurrent: "Currently working full-time",
+        ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for 4 years.",
+      bioCurrent: "Currently at Noxtton",
       bioOpen:
-        "Always happy to join a team I can grow with, work on cool projects and pick up new things along the way.",
+        "Open to frontend roles, on-site in Spain or remote, in English or Spanish. I have the right to work in Spain. Always happy to join a team I can grow with and pick up new things along the way.",
       bioShort:
         "Frontend developer based in Alicante. I build fast, accessible interfaces with clean UI engineering.",
       verified: "Verified",
@@ -54,9 +54,26 @@ export const translations = {
       viewProject: "View project",
       roleLabel: "Role",
       statusLabel: "Status",
-      roles: { built: "Built by me", "main-contributor": "Main contributor", contributor: "Contributor" },
+      roles: {
+        built: "Built by me",
+        "ai-directed": "Built with AI, directed by me",
+        "main-contributor": "Main contributor",
+        contributor: "Contributor",
+      },
       statuses: { live: "Live", maintained: "Live · maintained", ongoing: "Ongoing" },
       items: {
+        "jobtrack": {
+          tagline: "A full-stack job tracker I built by directing AI, from idea to launch.",
+          description:
+            "An experiment: could I ship a complete product by directing AI instead of typing every line myself? I worked with Claude Code as the engineer and acted as product owner and tech lead: I planned the features, reviewed every change, gave the design feedback and decided what to cut. In about three weeks it became a live full-stack app with accounts, a Postgres database, a REST API, tests, and AI features of its own.",
+          highlights: [
+            "Directed Claude Code through 93 small commits: plan, build, review, test, then check it in a real browser",
+            "Guardrails instead of blind trust: every query scoped to the user, Zod validation on the server, 49 unit tests, Playwright and CI on every push",
+            "Caught what the AI got wrong: tests found an import bug (\"next week\" was saved as a date), screenshots caught layouts overflowing on phones",
+            "AI inside the product: Gemini fills in the form from a pasted job posting and cleans messy spreadsheets on import, with rate limits to keep costs in check",
+            "Table and drag-and-drop board, status history with notes, dashboard, data export, dark mode and a phone layout",
+          ],
+        },
         "white-square": {
           tagline: "Real estate platform with interactive apartment navigation.",
           description:
@@ -172,6 +189,10 @@ export const translations = {
       toast: "CV.pdf, here you go",
       takeCv: "Download CV",
     },
+    ai: {
+      title: "AI projects",
+      subtitle: "Side projects I build by directing AI tools, kept apart from my client work.",
+    },
     experience: {
       title: "Experience",
       subtitle:
@@ -261,10 +282,10 @@ export const translations = {
       bioBefore: "Soy Otar, desarrollador frontend con base en",
       bioLocation: "Alicante",
       bioAfter:
-        ", originario de Georgia. Llevo casi 5 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
-      bioCurrent: "Actualmente trabajando a tiempo completo",
+        ", originario de Georgia. Llevo 4 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
+      bioCurrent: "Actualmente en Noxtton",
       bioOpen:
-        "Siempre con ganas de unirme a un equipo con el que crecer, trabajar en proyectos interesantes y aprender cosas nuevas por el camino.",
+        "Abierto a puestos de frontend, presencial en España o en remoto, en inglés o español. Tengo permiso de trabajo en España. Siempre con ganas de unirme a un equipo con el que crecer y aprender cosas nuevas por el camino.",
       bioShort:
         "Desarrollador frontend con base en Alicante. Construyo interfaces rápidas y accesibles con una ingeniería de UI limpia.",
       verified: "Verificado",
@@ -293,9 +314,26 @@ export const translations = {
       viewProject: "Ver proyecto",
       roleLabel: "Rol",
       statusLabel: "Estado",
-      roles: { built: "Creado por mí", "main-contributor": "Colaborador principal", contributor: "Colaborador" },
+      roles: {
+        built: "Creado por mí",
+        "ai-directed": "Creado con IA, dirigido por mí",
+        "main-contributor": "Colaborador principal",
+        contributor: "Colaborador",
+      },
       statuses: { live: "En producción", maintained: "En producción · mantenimiento", ongoing: "En curso" },
       items: {
+        "jobtrack": {
+          tagline: "Un gestor de candidaturas full-stack que construí dirigiendo a la IA, de la idea al lanzamiento.",
+          description:
+            "Un experimento: ¿podía lanzar un producto completo dirigiendo a la IA en lugar de escribir cada línea yo mismo? Trabajé con Claude Code como ingeniero y yo hice de product owner y tech lead: planifiqué las funcionalidades, revisé cada cambio, di el feedback de diseño y decidí qué dejar fuera. En unas tres semanas se convirtió en una app full-stack en producción con cuentas, base de datos Postgres, API REST, tests y funciones de IA propias.",
+          highlights: [
+            "Dirigí a Claude Code en 93 commits pequeños: planificar, construir, revisar, probar y comprobarlo en un navegador real",
+            "Controles en lugar de confianza ciega: cada consulta limitada al usuario, validación con Zod en el servidor, 49 tests unitarios, Playwright y CI en cada push",
+            "Detecté lo que la IA hizo mal: los tests encontraron un bug de importación (\"next week\" se guardaba como fecha) y las capturas mostraron diseños que se salían en móvil",
+            "IA dentro del producto: Gemini rellena el formulario a partir de una oferta pegada y limpia hojas de cálculo desordenadas al importar, con límites de uso para controlar el coste",
+            "Tabla y tablero con arrastrar y soltar, historial de estados con notas, panel, exportación de datos, modo oscuro y diseño para móvil",
+          ],
+        },
         "white-square": {
           tagline: "Plataforma inmobiliaria con navegación interactiva de apartamentos.",
           description:
@@ -410,6 +448,10 @@ export const translations = {
     cv: {
       toast: "CV.pdf, aquí lo tienes",
       takeCv: "Descargar CV",
+    },
+    ai: {
+      title: "Proyectos con IA",
+      subtitle: "Proyectos personales que construyo dirigiendo herramientas de IA, separados de mi trabajo con clientes.",
     },
     experience: {
       title: "Experiencia",
