@@ -36,10 +36,6 @@ export function markNeurosisEnded() {
   emit();
 }
 
-export function useNeurosisPhase() {
-  return useSyncExternalStore(subscribe, () => phase, () => "off" as NeurosisPhase);
-}
-
 export function useNeurosisEndings() {
   return useSyncExternalStore(subscribe, () => endings, () => 0);
 }

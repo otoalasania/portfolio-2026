@@ -3,7 +3,6 @@ export type Locale = "en" | "es";
 export const translations = {
   en: {
     nav: {
-      top: "Profile",
       work: "Work",
       experience: "Experience",
       stack: "Stack",
@@ -47,7 +46,7 @@ export const translations = {
       screensLabel: "Screens",
       screenLabel: "Screen",
       visitSite: "Visit site",
-      prevProject: "Prev",
+      prevProject: "Previous",
       nextProject: "Next",
       showAll: "Show all",
       showLess: "Show less",
@@ -217,17 +216,10 @@ export const translations = {
       blurbTag: "Brazilian jiu-jitsu",
       blurbAfter:
         ". It's problem solving with your whole body: stay calm when you're stuck, find the small opening, and use it. The same mindset helps me a lot with bugs.",
-      beltAlt: "White jiu-jitsu belt with four stripes",
       play: "Play preview",
       pause: "Pause preview",
       listenOn: "Listen on Spotify",
       backToWork: "ok, back to work",
-      photoAlts: [
-        "Standing alone on the mats of an empty jiu-jitsu gym",
-        "White belt with four stripes resting on the mat",
-        "Close-up of a jiu-jitsu gi sleeve",
-        "Black gi tied with a four-stripe white belt",
-      ],
     },
     contact: {
       title: "Contact",
@@ -263,7 +255,6 @@ export const translations = {
   },
   es: {
     nav: {
-      top: "Perfil",
       work: "Trabajo",
       experience: "Experiencia",
       stack: "Stack",
@@ -477,17 +468,10 @@ export const translations = {
       blurbTag: "jiu-jitsu brasileño",
       blurbAfter:
         ". Es resolver problemas con todo el cuerpo: mantener la calma cuando estás atascado, encontrar la pequeña apertura y aprovecharla. Esa misma forma de pensar me ayuda mucho con los bugs.",
-      beltAlt: "Cinturón blanco de jiu-jitsu con cuatro grados",
       play: "Reproducir avance",
       pause: "Pausar avance",
       listenOn: "Escuchar en Spotify",
       backToWork: "vale, de vuelta al trabajo",
-      photoAlts: [
-        "De pie, solo, sobre el tatami de un gimnasio de jiu-jitsu vacío",
-        "Cinturón blanco con cuatro grados sobre el tatami",
-        "Primer plano de la manga de un kimono de jiu-jitsu",
-        "Kimono negro atado con un cinturón blanco de cuatro grados",
-      ],
     },
     contact: {
       title: "Contacto",

@@ -18,12 +18,10 @@
   border-radius: 80px;
   border: 1px solid var(--white-10);
   background: var(--black-70);
-  padding: 6px 12px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   color: var(--color-white);
   backdrop-filter: blur(8px);
   box-shadow:

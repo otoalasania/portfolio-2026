@@ -2,25 +2,20 @@
   margin-top: 40px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 24px;
   list-style: none;
 }
 
-@media (min-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 24px;
-  }
-}
-
 .link {
-  display: flex;
-  flex-direction: column;
-  border-radius: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  border-radius: 14px;
 }
 
 .link:focus-visible {
-  outline: 3px solid var(--focus-ring);
+  outline: 2px solid var(--foreground-subdued);
   outline-offset: 4px;
 }
 
@@ -28,17 +23,63 @@
   --scale: 1;
   display: flex;
   aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  padding: 5px;
-  background: var(--color-white);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.12),
-    0 6px 12px rgba(0, 0, 0, 0.04);
+    0 0 0 1px var(--divider),
+    0 24px 48px -28px rgba(15, 20, 12, 0.35);
   transform: scale(var(--scale));
 }
 
 .link:active .frame {
   --scale: 0.98;
+}
+
+.image {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.imageEl {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--foreground);
+}
+
+.tagline {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--foreground-subdued);
+}
+
+.meta {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground-subdued);
+}
+
+@media (min-width: 640px) {
+  .link {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 28px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -47,21 +88,9 @@
   }
 }
 
-.image {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  border-radius: 4px;
-}
-
-.imageEl {
-  object-fit: cover;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .imageEl {
-    filter: brightness(0.8) saturate(0.8);
+    filter: brightness(0.9) saturate(0.85);
   }
 
   .link:hover .imageEl,
@@ -72,27 +101,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .frame {
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .imageEl {
     transition: filter 0.4s ease;
   }
-}
-
-.title {
-  margin-top: 16px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
-  color: var(--foreground);
-}
-
-.tagline {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
-  color: var(--foreground-subdued);
 }

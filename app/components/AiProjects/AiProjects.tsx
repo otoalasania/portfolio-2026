@@ -30,13 +30,16 @@ export function AiProjects() {
                     src={project.images[0]!}
                     alt=""
                     fill
-                    sizes="(min-width: 640px) 292px, 100vw"
+                    sizes="(min-width: 640px) 280px, 100vw"
                     className={styles.imageEl}
                   />
                 </span>
               </span>
-              <span className={styles.title}>{project.title}</span>
-              <span className={styles.tagline}>{t.work.items[project.slug].tagline}</span>
+              <span className={styles.text}>
+                <span className={styles.title}>{project.title}</span>
+                <span className={styles.tagline}>{t.work.items[project.slug].tagline}</span>
+                <span className={styles.meta}>{t.work.roles[project.role]}</span>
+              </span>
             </Link>
           </motion.li>
         ))}

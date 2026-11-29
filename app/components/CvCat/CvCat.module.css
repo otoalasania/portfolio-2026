@@ -71,12 +71,9 @@
 }
 
 .cvTitle {
-  font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 16px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--foreground-subdued);
 }
 
