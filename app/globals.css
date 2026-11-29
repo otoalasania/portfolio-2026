@@ -7,19 +7,31 @@
 @property --background {
   syntax: "<color>";
   inherits: true;
+  initial-value: #f3f4f1;
+}
+
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
   initial-value: #ffffff;
+}
+
+@property --chrome {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6e8e3;
 }
 
 @property --foreground {
   syntax: "<color>";
   inherits: true;
-  initial-value: #121212;
+  initial-value: #0f100e;
 }
 
 @property --foreground-subdued {
   syntax: "<color>";
   inherits: true;
-  initial-value: #737373;
+  initial-value: #5f625b;
 }
 
 @property --hover-surface {
@@ -73,34 +85,28 @@
 :root {
   color-scheme: light dark;
 
-  --background: light-dark(#ffffff, #0d0d0d);
-  --foreground: light-dark(#121212, #ffffff);
-  --foreground-subdued: light-dark(#737373, #8f8f8f);
+  --background: light-dark(#f3f4f1, #0d0d0d);
+  --surface: light-dark(#ffffff, #161616);
+  --chrome: light-dark(#e6e8e3, #1f1f1f);
+  --foreground: light-dark(#0f100e, #ffffff);
+  --foreground-subdued: light-dark(#5f625b, #8f8f8f);
 
   --color-white: #ffffff;
-  --color-black: #000000;
   --color-accent-online: #16bf5e;
 
-  --hover-surface: light-dark(#fafafa, #141414);
-  --divider: light-dark(#ededed, #1f1f1f);
-  --player-panel: light-dark(#f8f8f8, #141414);
+  --hover-surface: light-dark(#eaece7, #141414);
+  --divider: light-dark(#d9dbd4, #1f1f1f);
+  --player-panel: light-dark(#ffffff, #141414);
   --player-track: light-dark(rgba(18, 18, 18, 0.1), rgba(255, 255, 255, 0.12));
-  --belt-fabric: #ffffff;
-  --belt-stitch: rgba(0, 0, 0, 0.06);
-  --belt-outline: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.24));
-  --input-bg: light-dark(#f8f8f8, #141414);
-  --input-border: light-dark(#f0f0f0, #1c1c1c);
-  --button-bg: light-dark(#f2f2f2, #1c1c1c);
-  --button-bg-hover: light-dark(#ebebeb, #212121);
+  --input-bg: light-dark(#ffffff, #141414);
+  --input-border: light-dark(#dcdfd7, #1c1c1c);
+  --button-bg: light-dark(#e6e8e3, #1c1c1c);
+  --button-bg-hover: light-dark(#dcdfd7, #212121);
   --focus-ring: light-dark(rgba(18, 18, 18, 0.1), rgba(255, 255, 255, 0.1));
 
   --neurosis-red: #ff1f3d;
 
   --white-10: rgba(255, 255, 255, 0.1);
-  --white-15: rgba(255, 255, 255, 0.15);
-  --white-50: rgba(255, 255, 255, 0.5);
-  --white-60: rgba(255, 255, 255, 0.6);
-  --white-90: rgba(255, 255, 255, 0.9);
 
   --black-70: rgba(0, 0, 0, 0.7);
 
@@ -137,6 +143,8 @@
   :root {
     transition:
       --background 1.2s ease,
+      --surface 1.2s ease,
+      --chrome 1.2s ease,
       --foreground 1.2s ease,
       --foreground-subdued 1.2s ease,
       --hover-surface 1.2s ease,
@@ -153,6 +161,8 @@
 :root[data-neurosis] {
   color-scheme: light;
   --background: #ebe7ff;
+  --surface: #f6f4ff;
+  --chrome: #dcd5fa;
   --foreground: #07090f;
   --foreground-subdued: #3d3a66;
   --hover-surface: #e0dbfb;
@@ -257,7 +267,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

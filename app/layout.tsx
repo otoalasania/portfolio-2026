@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "./components/Providers";
 import { rootMetadata } from "./lib/seo";
 import { themeScript } from "./lib/theme";
 import styles from "./layout.module.css";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+const satoshi = localFont({
+  variable: "--font-sans",
+  src: [
+    { path: "./fonts/Satoshi-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Satoshi-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Satoshi-Bold.woff2", weight: "700", style: "normal" },
+  ],
+});
+
+const cabinet = localFont({
+  variable: "--font-display",
+  src: [{ path: "./fonts/CabinetGrotesk-Extrabold.woff2", weight: "800", style: "normal" }],
 });
 
 const geistMono = Geist_Mono({
@@ -32,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} ${styles.html}`}
+      className={`${satoshi.variable} ${cabinet.variable} ${geistMono.variable} ${styles.html}`}
       suppressHydrationWarning
     >
       <head>
