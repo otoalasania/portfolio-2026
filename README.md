@@ -15,8 +15,8 @@ Frontend developer portfolio. Built with Next.js, React and TypeScript.
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.jpg">
-  <img alt="Portfolio home page: profile, bio and a fanned stack of project cards" src=".github/assets/hero-light.jpg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-hero-dark.jpg">
+  <img alt="Portfolio home page: profile, bio and a fanned stack of project cards" src=".github/assets/screenshot-hero-light.jpg">
 </picture>
 
 ## About
@@ -58,11 +58,11 @@ projects, my stack and a contact form.
 
 <table>
   <tr>
-    <td width="66%"><img alt="Project index with a hover preview" src=".github/assets/work-light.jpg"></td>
-    <td width="34%"><img alt="Home page on a phone" src=".github/assets/mobile-light.jpg"></td>
+    <td width="66%"><img alt="Project index with a hover preview" src=".github/assets/screenshot-work-light.jpg"></td>
+    <td width="34%"><img alt="Home page on a phone" src=".github/assets/screenshot-mobile-light.jpg"></td>
   </tr>
   <tr>
-    <td colspan="2"><img alt="Project sheet opened over the home page" src=".github/assets/sheet-light.jpg"></td>
+    <td colspan="2"><img alt="Project sheet opened over the home page" src=".github/assets/screenshot-sheet-light.jpg"></td>
   </tr>
 </table>
 
