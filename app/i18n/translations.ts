@@ -21,7 +21,7 @@ export const translations = {
       bioBefore: "I'm Otar, a frontend developer based in",
       bioLocation: "Alicante",
       bioAfter:
-        ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for 4 years.",
+        ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for more than 4 years.",
       bioCurrent: "Currently at Noxtton",
       bioOpen:
         "Open to frontend roles, on-site in Spain or remote, in English or Spanish. I have the right to work in Spain. Always happy to join a team I can grow with and pick up new things along the way.",
@@ -273,7 +273,7 @@ export const translations = {
       bioBefore: "Soy Otar, desarrollador frontend con base en",
       bioLocation: "Alicante",
       bioAfter:
-        ", originario de Georgia. Llevo 4 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
+        ", originario de Georgia. Llevo más de 4 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
       bioCurrent: "Actualmente en Noxtton",
       bioOpen:
         "Abierto a puestos de frontend, presencial en España o en remoto, en inglés o español. Tengo permiso de trabajo en España. Siempre con ganas de unirme a un equipo con el que crecer y aprender cosas nuevas por el camino.",
