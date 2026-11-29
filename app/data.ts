@@ -1,13 +1,4 @@
-import {
-  PersonIcon,
-  BriefcaseIcon,
-  WindowIcon,
-  LayersIcon,
-  BoltIcon,
-  MailIcon,
-  GitHubIcon,
-  LinkedInIcon,
-} from "./components/icons";
+import { MailIcon, GitHubIcon, LinkedInIcon } from "./components/icons";
 import type { translations } from "./i18n/translations";
 import VsCodeLogo from "@assets/svgs/logos/vscode.svg";
 import ClaudeCodeLogo from "@assets/svgs/logos/claudecode.svg";
@@ -56,6 +47,7 @@ export type ProjectSlug = keyof (typeof translations)["en"]["work"]["items"];
 export type Project = {
   slug: ProjectSlug;
   title: string;
+  tab?: string;
   year: number;
   period: string;
   featured: boolean;
@@ -133,6 +125,7 @@ const projects: Project[] = [
   {
     slug: "digital-academy",
     title: "Digital Academy / XPUP",
+    tab: "Digital Academy",
     year: 2025,
     period: "2025–present",
     featured: true,
@@ -150,6 +143,7 @@ const projects: Project[] = [
   {
     slug: "maqro-city",
     title: "Maqro City Tbilisi",
+    tab: "Maqro City",
     year: 2025,
     period: "2025–2026",
     featured: true,
@@ -177,6 +171,7 @@ const projects: Project[] = [
   {
     slug: "namr-gov",
     title: "National Agency of Mineral Resources",
+    tab: "NAMR",
     year: 2022,
     period: "2022–2023",
     featured: true,
@@ -277,17 +272,9 @@ export const aiProjects = projects.filter((p) => p.ai).sort((a, b) => b.year - a
 
 export const allProjects = [...featuredProjects, ...moreProjects, ...aiProjects];
 
-const heroCardPicks: { slug: ProjectSlug; image: number }[] = [
-  { slug: "white-square", image: 1 },
-  { slug: "digital-academy", image: 0 },
-  { slug: "digital-academy", image: 1 },
-  { slug: "maqro-city", image: 1 },
-];
-
-export const heroCards = heroCardPicks.map(({ slug, image }) => {
-  const project = projects.find((p) => p.slug === slug)!;
-  return { slug, image, title: project.title, src: project.images[image]! };
-});
+export function hostname(href: string) {
+  return new URL(href).hostname.replace(/^www\./, "");
+}
 
 export function findProject(slug: string) {
   for (const group of [featuredProjects, moreProjects, aiProjects]) {
@@ -298,7 +285,6 @@ export function findProject(slug: string) {
 }
 
 export const personal = {
-  belt: { stripes: 4 },
   track: {
     title: "NEUROSIS",
     artist: "KoruSe, CHMCL SØUP",
@@ -309,13 +295,6 @@ export const personal = {
     moments: { drop: 4.85, peak: 13, outro: 19 },
     spotifyUrl: "https://open.spotify.com/track/7B1HEa7ROgR3lIcG8MpG8H",
   },
-  showPhotos: false,
-  photos: [
-    { src: "/personal/image-bjj-1.jpeg", rotate: -2 },
-    { src: "/personal/image-bjj-2.jpeg", rotate: 2 },
-    { src: "/personal/image-bjj-3.jpeg", rotate: -2 },
-    { src: "/personal/image-bjj-4.jpeg", rotate: 2 },
-  ],
 };
 
 export const socials = [
@@ -329,11 +308,4 @@ export const socials = [
   },
 ];
 
-export const dock = [
-  { id: "top", icon: PersonIcon },
-  { id: "work", icon: WindowIcon },
-  { id: "experience", icon: BriefcaseIcon },
-  { id: "stack", icon: LayersIcon },
-  { id: "personal", icon: BoltIcon },
-  { id: "contact", icon: MailIcon },
-] as const;
+export const navSections = ["work", "experience", "stack", "personal", "contact"] as const;

@@ -6,40 +6,6 @@ function Icon({ children, size = 16 }: { children: React.ReactNode; size?: numbe
   );
 }
 
-export const PersonIcon = () => (
-  <Icon>
-    <circle cx="12" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.6" />
-    <path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </Icon>
-);
-
-export const WindowIcon = () => (
-  <Icon>
-    <rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
-    <path d="M4 9h16" stroke="currentColor" strokeWidth="1.6" />
-  </Icon>
-);
-
-export const BriefcaseIcon = () => (
-  <Icon>
-    <rect x="3.5" y="8" width="17" height="11" rx="2" stroke="currentColor" strokeWidth="1.6" />
-    <path d="M8.5 8V6.5A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.5 1.5V8" stroke="currentColor" strokeWidth="1.6" />
-  </Icon>
-);
-
-export const LayersIcon = () => (
-  <Icon>
-    <path d="M12 4 4 8l8 4 8-4-8-4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M4 12l8 4 8-4M4 16l8 4 8-4" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-  </Icon>
-);
-
-export const BoltIcon = () => (
-  <Icon>
-    <path d="M13 3 5 13h5l-1 8 8-10h-5l1-8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-  </Icon>
-);
-
 export const MailIcon = ({ size = 16 }: { size?: number }) => (
   <Icon size={size}>
     <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
@@ -211,4 +177,11 @@ export const DocumentDownIcon = () => (
     <path d="M13 3.5V8h5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
     <path data-arrow d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
   </Icon>
+);
+
+export const LockIcon = ({ size = 12 }: { size?: number }) => (
+  <svg viewBox="0 0 24 24" fill="none" width={size} height={size} style={{ flexShrink: 0 }}>
+    <rect x="5" y="10.5" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.8" />
+    <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
 );
