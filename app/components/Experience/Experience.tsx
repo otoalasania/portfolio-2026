@@ -12,12 +12,7 @@ export function Experience() {
   const { t } = useLocale();
 
   return (
-    <Section
-      id="experience"
-      title={t.experience.title}
-      subtitle={t.experience.subtitle}
-      style={{ marginTop: 80 }}
-    >
+    <Section id="experience" title={t.experience.title} subtitle={t.experience.subtitle}>
       <motion.div
         className={styles.list}
         initial="hidden"

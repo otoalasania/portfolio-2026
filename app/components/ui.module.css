@@ -1,25 +1,73 @@
-.sectionLabel {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  opacity: 0.7;
-  color: var(--foreground-subdued);
+.section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 32px;
+  padding: 56px 0;
+  scroll-margin-top: 72px;
 }
 
-.section {
-  margin-top: var(--section-gap, 96px);
+.rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--divider);
+  transform-origin: left center;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--foreground);
 }
 
 .subtitle {
-  margin-top: 16px;
+  margin-top: 12px;
+  max-width: 340px;
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
   letter-spacing: 0.01em;
   color: var(--foreground-subdued);
+}
+
+.body {
+  min-width: 0;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 40px;
+    padding: 72px 0;
+  }
+
+  .aside {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 40px;
+    align-self: start;
+  }
+
+  .body {
+    grid-column: 5 / span 8;
+  }
 }
 
 .tooltip {

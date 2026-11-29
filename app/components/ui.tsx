@@ -1,60 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { useNeurosisPhase } from "../lib/neurosis";
+import { motion, type Variants } from "motion/react";
 import styles from "./ui.module.css";
 
-const GLYPHS = "!<>-_\\/[]{}=+*^?#%&@01";
-const SCRAMBLE_PHASES = new Set(["drop", "peak", "glitch"]);
+const ruleReveal: Variants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
+};
 
-function useScramble(text: string) {
-  const phase = useNeurosisPhase();
-  const reduce = useReducedMotion();
-  const [scrambled, setScrambled] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (reduce || !SCRAMBLE_PHASES.has(phase)) return;
-    let frame = 0;
-    const id = setInterval(() => {
-      frame += 1;
-      const settled = Math.floor(frame / 2);
-      if (settled >= text.length) {
-        clearInterval(id);
-        setScrambled(null);
-        return;
-      }
-      setScrambled(
-        Array.from(text, (c, i) =>
-          c === " " || i < settled ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-        ).join(""),
-      );
-    }, 40);
-    return () => {
-      clearInterval(id);
-      setScrambled(null);
-    };
-  }, [phase, text, reduce]);
-
-  return scrambled ?? text;
-}
-
-function ScrambleText({ text }: { text: string }) {
-  return <>{useScramble(text)}</>;
-}
-
-export function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className={styles.sectionLabel}>
-      {typeof children === "string" ? <ScrambleText text={children} /> : children}
-    </p>
-  );
-}
+const sectionReveal: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 120, damping: 18, mass: 0.6, delay: 0.1 },
+  },
+};
 
 export function Section({
   id,
   title,
   subtitle,
+  aside,
   style,
   className = "",
   children,
@@ -62,6 +29,7 @@ export function Section({
   id: string;
   title: string;
   subtitle?: React.ReactNode;
+  aside?: React.ReactNode;
   style?: React.CSSProperties;
   className?: string;
   children?: React.ReactNode;
@@ -71,14 +39,19 @@ export function Section({
       id={id}
       className={`${styles.section} ${className}`}
       style={style}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial="hidden"
+      whileInView="visible"
       viewport={{ once: true, amount: 0.15, margin: "0px 0px -10% 0px" }}
-      transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
     >
-      <SectionLabel>{title}</SectionLabel>
-      {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-      {children}
+      <motion.span className={styles.rule} variants={ruleReveal} aria-hidden="true" />
+      <motion.div className={styles.aside} variants={sectionReveal}>
+        <h2 className={styles.title}>{title}</h2>
+        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+        {aside}
+      </motion.div>
+      <motion.div className={styles.body} variants={sectionReveal}>
+        {children}
+      </motion.div>
     </motion.section>
   );
 }

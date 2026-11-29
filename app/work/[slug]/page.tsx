@@ -12,7 +12,7 @@ export default async function WorkPage({ params }: WorkParams) {
   if (!findProject(slug)) notFound();
   return (
     <main className={homeStyles.page}>
-      <div className={homeStyles.content}>
+      <div className={`${homeStyles.content} ${homeStyles.detail}`}>
         <ProjectDetail slug={slug} />
       </div>
     </main>
