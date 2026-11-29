@@ -1,23 +1,88 @@
 .bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 16px;
+  min-height: 72px;
+  border-bottom: 1px solid var(--divider);
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.brand {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.nav {
+  display: none;
+  gap: 4px;
+}
+
+.navItem {
+  position: relative;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 80px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--foreground-subdued);
+  transition: color 0.2s ease;
+}
+
+.navItem:hover,
+.navItem[aria-current] {
+  color: var(--foreground);
+}
+
+.navMark {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--button-bg);
+}
+
+.navLabel {
+  position: relative;
+}
+
+.brand:focus-visible,
+.navItem:focus-visible,
+.switcher:focus-visible {
+  outline: 2px solid var(--foreground-subdued);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .switcher {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: -14px 0;
-  padding: 14px 0;
+  margin: -12px 0;
+  padding: 12px 0;
   cursor: pointer;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
   color: var(--foreground-subdued);
   transition: color 0.15s ease;
 }
