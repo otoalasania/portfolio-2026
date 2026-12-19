@@ -1,6 +1,6 @@
 "use client";
 
-import { profile, socials } from "../../data";
+import { socials } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { downloadCv } from "../../lib/cv";
 import styles from "./Frame.module.css";
@@ -20,9 +20,6 @@ function Colophon() {
             {s.label}
           </a>
         ))}
-      <span className={styles.copyright}>
-        © {new Date().getFullYear()} {profile.name}
-      </span>
     </footer>
   );
 }
@@ -32,15 +29,15 @@ export function Frame({
   children,
   variant = "flow",
 }: {
-  side: React.ReactNode;
-  children: React.ReactNode;
+  side?: React.ReactNode;
+  children?: React.ReactNode;
   variant?: "flow" | "pinned" | "screen";
 }) {
   return (
     <div className={styles.frame} data-variant={variant} data-page-content>
       <main id="content" tabIndex={-1} className={styles.main}>
-        <div className={styles.side}>{side}</div>
-        <div className={styles.stage}>{children}</div>
+        {side && <div className={styles.side}>{side}</div>}
+        {children && <div className={styles.stage}>{children}</div>}
       </main>
       <Colophon />
     </div>

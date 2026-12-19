@@ -30,9 +30,10 @@ projects, my stack and a contact form.
 
 - **Index card.** A white card stays in the corner of every page with the
   navigation, my availability and my email. Everything else happens beside it.
-- **Selected work.** The home page fits one screen. Hovering a project wipes
-  in its screenshot and color; it also moves on by itself and can be paused.
+- **Selected work.** The home page fits one screen. Each project fills the
+  background with its screenshot, toned down to one flat color.
 - **Work index.** All projects in one list that follows the scroll position.
+  Only the current screenshot is in full color.
 - **Project sheets.** Every project has its own page at `/work/[slug]`. When
   you open one from another page it slides in beside the card (Next.js
   intercepting routes), with Esc to close and Previous/Next between projects.
@@ -45,8 +46,7 @@ projects, my stack and a contact form.
 - **Contact form.** A server action sends messages through Resend, with a
   honeypot field, a minimum fill time and a per-IP rate limit against spam.
 - **Small details.** A cat that steals the avatar to hand over the CV, a
-  music clip that recolors the whole site to the beat (Web Audio analyser),
-  a handwritten signature that draws itself, and live weather
+  handwritten signature that draws itself, and live weather
   for Alicante.
 - **SEO.** Generated Open Graph images for the home page and every project,
   plus sitemap and robots.

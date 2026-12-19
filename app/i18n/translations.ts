@@ -17,7 +17,6 @@ export const translations = {
       where: "Spain or remote",
       write: "Write me",
       latest: "Latest projects",
-      elsewhere: "Elsewhere",
     },
     header: {
       switchLanguage: "Switch to Spanish",
@@ -26,7 +25,7 @@ export const translations = {
       themeDark: "Dark",
     },
     profile: {
-      role: "Frontend Developer",
+      role: "Software Engineer · Frontend",
       bioBefore: "I'm Otar, a frontend developer based in",
       bioLocation: "Alicante",
       bioAfter:
@@ -40,8 +39,6 @@ export const translations = {
     },
     work: {
       selected: "Selected work",
-      pause: "Pause",
-      play: "Play",
       allProjects: "All projects",
       sideLabel: "Side project",
       fields: {
@@ -226,19 +223,11 @@ export const translations = {
     },
     stack: { title: "Stack" },
     personal: {
-      moments: { build: "Build", drop: "Drop", peak: "Peak", outro: "Outro" },
-      momentsLabel: "Parts of the track",
-      musicHint: "Press play and the site changes color with the music.",
       title: "Personal",
       blurbBefore: "Outside of work I train and compete in",
       blurbTag: "Brazilian jiu-jitsu",
       blurbAfter:
         ", where I'm a blue belt. It's problem solving with your whole body: stay calm when you're stuck, find the small opening, and use it. The same mindset helps me a lot with bugs.",
-      beltAlt: "blue belt",
-      play: "Play preview",
-      pause: "Pause preview",
-      listenOn: "Listen on Spotify",
-      backToWork: "ok, back to work",
     },
     contact: {
       title: "Contact",
@@ -266,7 +255,6 @@ export const translations = {
           tooLong: "Keep your message under 5000 characters.",
         },
       },
-      socialLabels: { Email: "Email", GitHub: "GitHub", LinkedIn: "LinkedIn" } as Record<string, string>,
     },
   },
   es: {
@@ -285,7 +273,6 @@ export const translations = {
       where: "España o remoto",
       write: "Escríbeme",
       latest: "Últimos proyectos",
-      elsewhere: "En otros sitios",
     },
     header: {
       switchLanguage: "Cambiar a inglés",
@@ -294,7 +281,7 @@ export const translations = {
       themeDark: "Oscuro",
     },
     profile: {
-      role: "Desarrollador Frontend",
+      role: "Ingeniero de Software · Frontend",
       bioBefore: "Soy Otar, desarrollador frontend con base en",
       bioLocation: "Alicante",
       bioAfter:
@@ -308,8 +295,6 @@ export const translations = {
     },
     work: {
       selected: "Trabajo seleccionado",
-      pause: "Pausar",
-      play: "Reproducir",
       allProjects: "Todos los proyectos",
       sideLabel: "Proyecto personal",
       fields: {
@@ -494,19 +479,11 @@ export const translations = {
     },
     stack: { title: "Stack" },
     personal: {
-      moments: { build: "Intro", drop: "Drop", peak: "Clímax", outro: "Final" },
-      momentsLabel: "Partes del tema",
-      musicHint: "Dale al play y la web cambia de color con la música.",
       title: "Personal",
       blurbBefore: "Fuera del trabajo entreno y compito en",
       blurbTag: "jiu-jitsu brasileño",
       blurbAfter:
         ", donde soy cinturón azul. Es resolver problemas con todo el cuerpo: mantener la calma cuando estás atascado, encontrar la pequeña apertura y aprovecharla. Esa misma forma de pensar me ayuda mucho con los bugs.",
-      beltAlt: "cinturón azul",
-      play: "Reproducir avance",
-      pause: "Pausar avance",
-      listenOn: "Escuchar en Spotify",
-      backToWork: "vale, de vuelta al trabajo",
     },
     contact: {
       title: "Contacto",
@@ -534,7 +511,6 @@ export const translations = {
           tooLong: "El mensaje debe tener menos de 5000 caracteres.",
         },
       },
-      socialLabels: { Email: "Correo", GitHub: "GitHub", LinkedIn: "LinkedIn" } as Record<string, string>,
     },
   },
 };

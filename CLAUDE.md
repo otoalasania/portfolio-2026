@@ -10,7 +10,7 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-
 - TypeScript strict, no `any`. No code comments; explain in chat instead.
 - No new dependencies without asking.
 - Don't invent or inflate facts about the owner's work. The client sites have 3D tour integration; don't claim the 3D itself was built by the owner.
-- Keep working: EN/ES and theme switchers, music mode, project sheet, contact form, weather, CV cat and toast, signature, reduced motion.
+- Keep working: EN/ES and theme switchers, project sheet, contact form, weather, CV cat and toast, signature, reduced motion.
 
 ## Before writing code
 
@@ -29,15 +29,11 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-
 - Tokens live in `app/globals.css`: `--page*` (follows the theme), `--card*` (always light), `--text-*`, `--space-N`, `--ease`. Breakpoints: 640px and 1024px only.
 - **Geist Mono** (`next/font`) is the only font. Uppercase for rows and labels, sentence case for sentences.
 - `ui.row` (`app/components/ui.module.css`) is the shared list line with the wiping highlight.
-- Each project has a flat `tint` in `app/data.ts`; white text must stay readable on it.
+- Each project has a flat `tint` in `app/data.ts`, used on Home only; white text must stay readable on it. Screenshots never get a frame or a colored box.
 
 ## Page zoom
 
 Large screens scale the whole page with `html { zoom: var(--page-zoom) }` (1.1, 1.2, 1.33). Rects and pointer coordinates are zoomed, inline `px` is not: use `cssRect()` and `pageZoom()` from `app/lib/pageZoom.ts`, and divide `vw`/`vh` lengths by `var(--page-zoom)`. Test cursor and canvas work at 1920px.
-
-## Music mode ("Neurosis")
-
-Playing the track in Personal recolors the site through `<html data-neurosis>` (`app/lib/neurosis.ts`), with three palettes in `globals.css`: lavender (`build`, `outro`), warm (`drop`) and cool (`peak`). Color only: nothing may move or reflow.
 
 ## Architecture
 
@@ -48,4 +44,4 @@ Playing the track in Personal recolors the site through `<html data-neurosis>` (
 - **Smooth scroll**: Lenis for mouse and trackpad only; touch and reduced motion stay native. Inner scrollers need `data-lenis-prevent`.
 - **Contact** posts to `app/actions/sendMessage.ts` (Resend). Env: `RESEND_API_KEY`, optional `CONTACT_FROM_EMAIL`. Has a honeypot, a minimum fill time and a rate limit.
 - **Styling**: CSS Modules per component. No Tailwind or CSS-in-JS. **Animation**: `motion/react`.
-- **SVGs**: weather and CV icons in `icons.tsx`; logos in `public/assets/svgs/`, imported through `@assets/*` (SVGR, set up for Turbopack and webpack).
+- **SVGs**: weather and CV icons in `icons.tsx`; other SVGs in `public/assets/svgs/`, importable through `@assets/*` (SVGR, set up for Turbopack and webpack).

@@ -12,7 +12,7 @@ export default async function OpenGraphImage() {
   return renderOgCard({
     label: "Portfolio",
     title: profile.name,
-    subtitle: `${copy.role} at ${profile.company.name}`,
+    subtitle: copy.role,
     footer: [new URL(SITE_URL).host, footer.location],
     badge: true,
   });

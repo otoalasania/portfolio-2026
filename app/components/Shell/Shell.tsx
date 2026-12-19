@@ -138,8 +138,8 @@ export function Shell({ weather }: { weather: Weather | null }) {
                 <Link
                   key={page.id}
                   href={page.href}
-                  className={`${ui.row} ${styles.navLink}`}
-                  data-active={current}
+                  className={styles.navLink}
+                  data-current={current}
                   aria-current={pathname === page.href ? "page" : undefined}
                   onClick={() => setOpenOn(null)}
                 >

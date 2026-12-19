@@ -4,7 +4,6 @@ import { Providers } from "./components/Providers";
 import { Shell } from "./components/Shell/Shell";
 import { SmoothScroll } from "./components/SmoothScroll";
 import { ToastRegion } from "./components/Toast/Toast";
-import { NeurosisToast } from "./components/NeurosisToast/NeurosisToast";
 import { CvToast } from "./components/CvToast/CvToast";
 import { rootMetadata } from "./lib/seo";
 import { themeScript } from "./lib/theme";
@@ -43,7 +42,6 @@ export default async function RootLayout({
           {modal}
           <SmoothScroll />
           <ToastRegion>
-            <NeurosisToast />
             <CvToast />
           </ToastRegion>
         </Providers>

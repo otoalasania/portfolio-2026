@@ -1,14 +1,4 @@
 import type { translations } from "./i18n/translations";
-import VsCodeLogo from "@assets/svgs/logos/vscode.svg";
-import ClaudeCodeLogo from "@assets/svgs/logos/claudecode.svg";
-import ReactLogo from "@assets/svgs/logos/react.svg";
-import NextJsLogo from "@assets/svgs/logos/nextdotjs.svg";
-import TypeScriptLogo from "@assets/svgs/logos/typescript.svg";
-import FigmaLogo from "@assets/svgs/logos/figma.svg";
-import GitHubLogo from "@assets/svgs/logos/github.svg";
-import BitbucketLogo from "@assets/svgs/logos/bitbucket.svg";
-import CssModulesLogo from "@assets/svgs/logos/cssmodules.svg";
-import JiraLogo from "@assets/svgs/logos/jira.svg";
 
 export const SITE_URL = "https://www.otoalasania.com";
 export const EMAIL = "otar.alasania@gmail.com";
@@ -30,18 +20,7 @@ export const experience: { id: ExperienceId; start: number; end: number | null }
   { id: "intern", start: 2022, end: 2022 },
 ];
 
-export const stack = [
-  { Icon: VsCodeLogo, name: "VS Code" },
-  { Icon: ClaudeCodeLogo, name: "Claude Code" },
-  { Icon: ReactLogo, name: "React" },
-  { Icon: NextJsLogo, name: "Next.js" },
-  { Icon: TypeScriptLogo, name: "TypeScript" },
-  { Icon: CssModulesLogo, name: "CSS Modules" },
-  { Icon: FigmaLogo, name: "Figma" },
-  { Icon: GitHubLogo, name: "GitHub" },
-  { Icon: BitbucketLogo, name: "Bitbucket" },
-  { Icon: JiraLogo, name: "Jira" },
-];
+export const stack = ["React", "Next.js", "TypeScript", "CSS Modules", "Claude Code", "VS Code", "Figma", "GitHub", "Bitbucket", "Jira"];
 
 export type ProjectSlug = keyof (typeof translations)["en"]["work"]["items"];
 
@@ -307,20 +286,6 @@ export function findProject(slug: string) {
   }
   return null;
 }
-
-export const personal = {
-  belt: { stripes: 0 },
-  track: {
-    title: "NEUROSIS",
-    artist: "KoruSe, CHMCL SØUP",
-    cover: "/personal/neurosis-cover.jpg",
-    audio: "/personal/neurosis.mp3",
-    start: 0,
-    end: 20.8,
-    moments: { drop: 4.85, peak: 13, outro: 19 },
-    spotifyUrl: "https://open.spotify.com/track/7B1HEa7ROgR3lIcG8MpG8H",
-  },
-};
 
 export const socials = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },

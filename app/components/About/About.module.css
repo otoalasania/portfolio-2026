@@ -12,23 +12,21 @@
 }
 
 .sign {
-  align-items: center;
-}
-
-.stage {
-  position: relative;
-  display: grid;
-  gap: var(--space-8);
+  padding-top: var(--space-6);
 }
 
 .lists {
   display: grid;
-  gap: var(--space-10);
+  gap: var(--space-12);
   padding: var(--space-4) 6px 0;
 }
 
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .heading {
-  padding-bottom: var(--space-3);
   font-size: inherit;
   font-weight: 400;
   text-transform: uppercase;
@@ -37,12 +35,7 @@
 
 .jobs {
   display: grid;
-  gap: var(--space-6);
-}
-
-.job {
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--page-line);
+  gap: var(--space-8);
 }
 
 .jobHead {
@@ -63,35 +56,7 @@
 }
 
 .stack {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--space-4);
-  border-top: 1px solid var(--page-line);
-  padding-top: var(--space-2);
-}
-
-.tool {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 5px 0;
   text-transform: uppercase;
-}
-
-.portrait {
-  aspect-ratio: 1;
-  background: url("/knight-light.png") center / contain no-repeat;
-  image-rendering: pixelated;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .portrait {
-    background-image: url("/knight-dark.png");
-  }
-}
-
-:root[data-theme="dark"] .portrait {
-  background-image: url("/knight-dark.png");
 }
 
 @media (min-width: 640px) {
@@ -99,25 +64,14 @@
     flex-direction: column;
     justify-content: flex-start;
   }
+
+  .section {
+    grid-template-columns: 2fr 3fr;
+  }
 }
 
 @media (min-width: 1024px) {
-  .stage {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    min-height: calc(var(--screen) - var(--strip-height) - var(--inset));
-  }
-
   .lists {
-    align-content: space-between;
-    padding: 0 0 6px;
-  }
-
-  .portrait {
-    position: sticky;
-    top: var(--strip-height);
-    height: calc(var(--screen) - var(--strip-height) - var(--inset));
-    width: 100%;
-    aspect-ratio: auto;
-    background-position: bottom right;
+    padding-top: calc(var(--card-height) + var(--inset) * 2 - var(--strip-height) + var(--space-3));
   }
 }

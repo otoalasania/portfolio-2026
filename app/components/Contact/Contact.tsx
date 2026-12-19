@@ -2,7 +2,6 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { Frame } from "../Frame/Frame";
-import { socials } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { sendMessage, type ContactField, type ContactState } from "../../actions/sendMessage";
 import { useClientValue } from "../../lib/useClientValue";
@@ -70,27 +69,7 @@ export function Contact() {
   }
 
   return (
-    <Frame
-      side={
-        <section className={ui.block}>
-          <h2 className={ui.label}>{t.nav.elsewhere}</h2>
-          <ul className={styles.socials}>
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  className={styles.social}
-                  {...(s.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                >
-                  <span className={styles.socialLabel}>{t.contact.socialLabels[s.label] ?? s.label}</span>
-                  <span className={ui.link}>{s.value}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      }
-    >
+    <Frame>
       <form
         ref={formRef}
         action={formAction}

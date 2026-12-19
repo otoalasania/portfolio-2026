@@ -48,11 +48,27 @@ function Article({ project, index, group }: { project: Project; index: number; g
     );
   }
 
+  function screen(i: number) {
+    return (
+      <Image
+        key={i}
+        src={project.images[i]!}
+        alt={`${project.title}, ${t.work.screenLabel} ${i + 1}`}
+        width={1600}
+        height={project.slug === "jobtrack" ? 1200 : 917}
+        sizes="(min-width: 1024px) 54vw, 96vw"
+        priority={i === 0}
+        className={styles.screen}
+      />
+    );
+  }
+
   const facts = [
     { label: t.work.yearLabel, value: project.period },
     { label: t.work.roleLabel, value: t.work.roles[project.role] },
     { label: t.work.statusLabel, value: t.work.statuses[project.status] },
     ...(project.languages ? [{ label: t.work.languagesLabel, value: project.languages.join(", ") }] : []),
+    { label: t.work.stackLabel, value: project.stack.join(", ") },
   ];
 
   return (
@@ -72,14 +88,14 @@ function Article({ project, index, group }: { project: Project; index: number; g
         )}
       </div>
 
-      <div className={styles.text}>
-        <header className={styles.heading}>
-          <h1 id={PROJECT_TITLE_ID} className={ui.title}>
-            {project.title}
-          </h1>
+      <header className={styles.heading}>
+        <h1 id={PROJECT_TITLE_ID} className={ui.title}>
+          {project.title}
+        </h1>
+        <div>
           <p className={ui.prose}>{text.tagline}</p>
           <p className={styles.links}>
-            <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.visit}>
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className={ui.link}>
               {t.work.visitSite}
             </a>
             {project.secondaryHref && (
@@ -88,58 +104,37 @@ function Article({ project, index, group }: { project: Project; index: number; g
               </a>
             )}
           </p>
-        </header>
+        </div>
+      </header>
 
-        <dl className={styles.facts}>
-          {facts.map((fact) => (
-            <div key={fact.label} className={styles.fact}>
-              <dt className={styles.soft}>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
+      {screen(0)}
+
+      <section className={styles.block}>
+        <h2 className={ui.label}>{t.work.aboutLabel}</h2>
+        <p className={ui.prose}>{text.description}</p>
+      </section>
+
+      <section className={styles.block}>
+        <h2 className={ui.label}>{t.work.highlightsLabel}</h2>
+        <ul className={styles.highlights}>
+          {text.highlights.map((item) => (
+            <li key={item} className={ui.prose}>
+              {item}
+            </li>
           ))}
-          <div className={styles.fact}>
-            <dt className={styles.soft}>{t.work.stackLabel}</dt>
-            <dd>
-              {project.stack.map((name) => (
-                <span key={name} className={styles.tool}>
-                  {name}
-                </span>
-              ))}
-            </dd>
+        </ul>
+      </section>
+
+      <dl className={styles.facts}>
+        {facts.map((fact) => (
+          <div key={fact.label} className={styles.fact}>
+            <dt className={ui.label}>{fact.label}</dt>
+            <dd>{fact.value}</dd>
           </div>
-        </dl>
-
-        <section>
-          <h2 className={styles.label}>{t.work.aboutLabel}</h2>
-          <p className={ui.prose}>{text.description}</p>
-        </section>
-
-        <section>
-          <h2 className={styles.label}>{t.work.highlightsLabel}</h2>
-          <ul className={styles.highlights}>
-            {text.highlights.map((item) => (
-              <li key={item} className={ui.prose}>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      <div className={styles.screens} style={{ background: project.tint }}>
-        {project.images.map((image, i) => (
-          <Image
-            key={image}
-            src={image}
-            alt={`${project.title}, ${t.work.screenLabel} ${i + 1}`}
-            width={1600}
-            height={project.slug === "jobtrack" ? 1200 : 917}
-            sizes="(min-width: 1024px) 38vw, 94vw"
-            priority={i === 0}
-            className={styles.screen}
-          />
         ))}
-      </div>
+      </dl>
+
+      {project.images.slice(1).map((_, i) => screen(i + 1))}
 
       {total > 1 && (
         <nav className={styles.nav}>
