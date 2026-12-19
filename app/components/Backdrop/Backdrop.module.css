@@ -15,16 +15,16 @@
   object-fit: cover;
 }
 
-.backdrop[data-name="about"] .image {
+.backdrop[data-name="armor"] .image {
   object-position: 49% 0;
 }
 
-.backdrop[data-name="personal"] .image {
+.backdrop[data-name="wrestlers"] .image {
   object-position: 66% 100%;
 }
 
-.backdrop[data-name="contact"] .image {
-  object-position: 62% 50%;
+.backdrop[data-name="reader"] .image {
+  object-position: 0 100%;
 }
 
 .backdrop::after {
@@ -32,28 +32,16 @@
   position: absolute;
   inset: 0;
   background: #0b0b0c;
-  opacity: 0.42;
-}
-
-:root[data-theme="light"] .backdrop::after {
-  opacity: 0.1;
+  opacity: 0.34;
 }
 
 @media (max-width: 1023px) {
   .backdrop::after {
     opacity: 0.58;
   }
-
-  :root[data-theme="light"] .backdrop::after {
-    opacity: 0.4;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .backdrop::after {
-    transition: opacity 0.8s ease;
-  }
-
   .drift {
     transition: transform 1.2s var(--ease);
   }

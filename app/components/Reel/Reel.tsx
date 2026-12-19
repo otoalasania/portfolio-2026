@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
 import type { Project } from "../../data";
+import { expand } from "../../lib/openProject";
 import { useFilmsPaused } from "../../lib/film";
 import { Screen } from "../Screen/Screen";
 import { createReelScene, type ReelScene } from "./reelScene";
@@ -18,13 +19,13 @@ export function Reel({
   projects,
   active,
   onActive,
-  onProgress,
+  children,
   ref,
 }: {
   projects: Project[];
   active: number;
   onActive: (index: number) => void;
-  onProgress: (progress: number) => void;
+  children: React.ReactNode;
   ref: React.Ref<ReelHandle>;
 }) {
   const router = useRouter();
@@ -35,7 +36,7 @@ export function Reel({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<ReelScene | null>(null);
   const pausedRef = useRef(paused);
-  const [live, setLive] = useState(false);
+  const [live, setLive] = useState<"pending" | "on" | "off">("pending");
 
   useImperativeHandle(ref, () => ({
     go(index) {
@@ -68,24 +69,30 @@ export function Reel({
       const strip = stripRef.current;
       if (!canvas || !surface || !strip || sceneRef.current) return;
       strip.scrollLeft = 0;
+      surface.dataset.intro = "";
       sceneRef.current = createReelScene({
         canvas,
         surface,
         posters: Array.from(strip.querySelectorAll("img")),
         films: projects.map((p) => `/media/${p.slug}/film.mp4`),
         paused: pausedRef.current,
-        onReady: () => setLive(true),
+        onReady: () => setLive("on"),
         onLost: stop,
         onActive,
-        onProgress,
-        onOpen: (index) => router.push(`/work/${projects[index]!.slug}`, { scroll: false }),
+        onShift: (tiles) => surface.style.setProperty("--shift", tiles.toFixed(4)),
+        onLanded: () => delete surface.dataset.intro,
+        onOpen: (index, frame, box) =>
+          expand(frame, { getBoundingClientRect: () => box }, () => router.push(`/work/${projects[index]!.slug}`)),
       });
+      if (!sceneRef.current) stop();
     }
 
     function stop() {
       sceneRef.current?.destroy();
       sceneRef.current = null;
-      setLive(false);
+      delete reelRef.current?.dataset.intro;
+      reelRef.current?.style.removeProperty("--shift");
+      setLive("off");
     }
 
     function sync() {
@@ -95,7 +102,7 @@ export function Reel({
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      if (e.metaKey || e.ctrlKey || e.altKey || reelRef.current?.closest("[inert]")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       sceneRef.current?.step(e.key === "ArrowRight" ? 1 : -1);
     }
 
@@ -107,7 +114,7 @@ export function Reel({
       window.removeEventListener("keydown", onKeyDown);
       stop();
     };
-  }, [reduce, projects, onActive, onProgress, router]);
+  }, [reduce, projects, onActive, router]);
 
   function onScroll() {
     const strip = stripRef.current;
@@ -120,19 +127,23 @@ export function Reel({
   }
 
   return (
-    <div ref={reelRef} className={styles.reel} data-live={live} aria-hidden="true" data-lenis-prevent>
+    <div ref={reelRef} className={styles.reel} data-live={live} data-intro data-reel aria-hidden="true" data-lenis-prevent>
       <ul ref={stripRef} className={styles.strip} onScroll={onScroll}>
         {projects.map((p, i) => (
-          <li key={p.slug} className={styles.tile}>
-            <Link href={`/work/${p.slug}`} scroll={false} tabIndex={-1} draggable={false}>
-              <span className={styles.picture} data-active={i === active}>
-                <Screen project={p} play={!live && i === active} priority={i === 0} />
-              </span>
+          <li key={p.slug} className={styles.tile} data-active={i === active}>
+            <Link href={`/work/${p.slug}`} tabIndex={-1} draggable={false}>
+              <Screen
+                project={p}
+                play={live === "off" && i === active}
+                priority={i === 0}
+                sizes={i === 0 ? "(min-width: 1024px) 100vw, 86vw" : undefined}
+              />
             </Link>
           </li>
         ))}
       </ul>
       <canvas ref={canvasRef} className={styles.canvas} />
+      {children}
     </div>
   );
 }

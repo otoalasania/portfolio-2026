@@ -81,7 +81,18 @@
 }
 
 .cvTooltip {
-  composes: tooltip from "../ui.module.css";
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  white-space: nowrap;
+  border-radius: var(--radius);
+  background: var(--card-ink);
+  color: #ffffff;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
 @media (max-width: 639px) {

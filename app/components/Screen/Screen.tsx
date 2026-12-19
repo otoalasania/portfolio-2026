@@ -9,7 +9,7 @@ import { toggleFilms, useFilmsPaused } from "../../lib/film";
 import { useClientValue } from "../../lib/useClientValue";
 import styles from "./Screen.module.css";
 
-function Film({ src }: { src: string }) {
+export function Film({ src, start = 0, onStart }: { src: string; start?: number; onStart?: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const paused = useFilmsPaused();
   const [ready, setReady] = useState(false);
@@ -41,7 +41,13 @@ function Film({ src }: { src: string }) {
       preload="none"
       tabIndex={-1}
       aria-hidden="true"
-      onPlaying={() => setReady(true)}
+      onLoadedMetadata={(e) => {
+        if (start) e.currentTarget.currentTime = start;
+      }}
+      onPlaying={() => {
+        setReady(true);
+        onStart?.();
+      }}
     />
   );
 }
@@ -51,22 +57,24 @@ export function Screen({
   play,
   alt = "",
   priority = false,
+  sizes = "(min-width: 1024px) 58vw, 96vw",
 }: {
   project: Project;
   play: boolean;
   alt?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   const reduce = useReducedMotion();
   const mounted = useClientValue(() => true, false);
 
   return (
-    <span className={styles.screen}>
+    <span className={styles.screen} data-screen>
       <Image
         src={`/media/${project.slug}/poster.webp`}
         alt={alt}
         fill
-        sizes="(min-width: 1024px) 58vw, 96vw"
+        sizes={sizes}
         priority={priority}
         draggable={false}
         className={styles.poster}
@@ -89,22 +97,20 @@ export function FilmToggle({ className = "" }: { className?: string }) {
   );
 }
 
-export function Phones({ project }: { project: Project }) {
+export function Phone({ project, n }: { project: Project; n: 1 | 2 }) {
   const { t } = useLocale();
   return (
     <div className={styles.phones}>
-      {[1, 2].map((n) => (
-        <div key={n} className={styles.phone}>
-          <Image
-            src={`/media/${project.slug}/phone-${n}.webp`}
-            alt={`${project.title}, ${t.work.phoneLabel} ${n}`}
-            width={780}
-            height={1688}
-            sizes="(min-width: 1024px) 18vw, 42vw"
-            className={styles.phoneImage}
-          />
-        </div>
-      ))}
+      <div className={styles.phone}>
+        <Image
+          src={`/media/${project.slug}/phone-${n}.webp`}
+          alt={`${project.title}, ${t.work.phoneLabel} ${n}`}
+          width={780}
+          height={1688}
+          sizes="(min-width: 1024px) 24vw, 60vw"
+          className={styles.phoneImage}
+        />
+      </div>
     </div>
   );
 }

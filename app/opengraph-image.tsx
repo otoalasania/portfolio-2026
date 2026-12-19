@@ -14,6 +14,5 @@ export default async function OpenGraphImage() {
     title: profile.name,
     subtitle: copy.role,
     footer: [new URL(SITE_URL).host, footer.location],
-    badge: true,
   });
 }

@@ -6,7 +6,7 @@ export const FIRST_PORTFOLIO_URL = "https://otoalasania.github.io/portfolio-webs
 
 export const profile = {
   name: "Otar Alasania",
-  company: { name: "Noxtton", logo: "/noxtton-logo.png", url: "https://noxtton.com/" },
+  company: { name: "Noxtton", url: "https://noxtton.com/" },
 };
 
 export function pageTitle(title: string) {
@@ -15,23 +15,22 @@ export function pageTitle(title: string) {
 
 export type ExperienceId = keyof (typeof translations)["en"]["experience"]["items"];
 
-export const experience: { id: ExperienceId; start: number; end: number | null }[] = [
-  { id: "frontend-developer", start: 2022, end: null },
+export const experience: { id: ExperienceId; start: number; end: number }[] = [
+  { id: "frontend-developer", start: 2022, end: 2026 },
   { id: "intern", start: 2022, end: 2022 },
 ];
 
 export const stack = ["React", "Next.js", "TypeScript", "CSS Modules", "Claude Code", "VS Code", "Figma", "GitHub", "Bitbucket", "Jira"];
 
-export type ProjectSlug = keyof (typeof translations)["en"]["work"]["items"];
+type ProjectSlug = keyof (typeof translations)["en"]["work"]["items"];
 
 export type Project = {
   slug: ProjectSlug;
   title: string;
   year: number;
   period: string;
-  featured: boolean;
+  selected?: boolean;
   role: "built" | "main-contributor" | "contributor";
-  status: "live" | "maintained" | "ongoing";
   languages?: string[];
   href: string;
   secondaryHref?: string;
@@ -40,43 +39,15 @@ export type Project = {
   field: keyof (typeof translations)["en"]["work"]["fields"];
 };
 
-const projects: Project[] = [
-  {
-    slug: "jobtrack",
-    field: "jobSearch",
-    title: "JobTrack",
-    year: 2026,
-    period: "2026",
-    featured: false,
-    side: true,
-    role: "built",
-    status: "live",
-    href: "https://jobtrack-tau-rouge.vercel.app",
-    secondaryHref: "https://github.com/otoalasania/jobtrack",
-    stack: [
-      "Claude Code",
-      "Next.js 16 (App Router)",
-      "TypeScript",
-      "Postgres (Neon)",
-      "Drizzle ORM",
-      "Better Auth",
-      "Zod",
-      "Tailwind + shadcn/ui",
-      "Gemini (AI SDK)",
-      "Vitest",
-      "Playwright",
-      "GitHub Actions",
-    ],
-  },
+export const allProjects: Project[] = [
   {
     slug: "white-square",
     field: "realEstate",
     title: "White Square",
     year: 2026,
     period: "2026",
-    featured: true,
+    selected: true,
     role: "built",
-    status: "live",
     languages: ["KA", "EN", "RU"],
     href: "https://w2.ge/",
     stack: [
@@ -97,10 +68,9 @@ const projects: Project[] = [
     field: "education",
     title: "Digital Academy / XPUP",
     year: 2025,
-    period: "2025–present",
-    featured: true,
+    period: "2025–2026",
+    selected: true,
     role: "main-contributor",
-    status: "ongoing",
     href: "https://xpup.com",
     secondaryHref: "https://digitaledu.ge",
     stack: ["Next.js", "TypeScript", "in-house CMS", "TBC and BOG installment payments"],
@@ -111,9 +81,8 @@ const projects: Project[] = [
     title: "Maqro City Tbilisi",
     year: 2025,
     period: "2025–2026",
-    featured: true,
+    selected: true,
     role: "built",
-    status: "maintained",
     languages: ["EN", "KA", "TR", "RU"],
     href: "https://maqrocitytbilisi.com/en/",
     stack: [
@@ -134,25 +103,11 @@ const projects: Project[] = [
     title: "National Agency of Mineral Resources",
     year: 2022,
     period: "2022–2023",
-    featured: true,
+    selected: true,
     role: "built",
-    status: "live",
     languages: ["KA", "EN"],
     href: "https://www.namr.gov.ge/",
     stack: ["Next.js", "TypeScript", "Swiper", "AOS", "in-house CMS"],
-  },
-  {
-    slug: "efes-georgia",
-    field: "drinks",
-    title: "Efes Georgia",
-    year: 2022,
-    period: "2022–2024",
-    featured: false,
-    role: "main-contributor",
-    status: "live",
-    languages: ["EN", "KA"],
-    href: "https://efesgeorgia.com/",
-    stack: ["Next.js 12", "TypeScript", "Swiper", "in-house CMS"],
   },
   {
     slug: "maqro",
@@ -160,9 +115,7 @@ const projects: Project[] = [
     title: "Maqro",
     year: 2025,
     period: "2025–2026",
-    featured: false,
     role: "built",
-    status: "live",
     languages: ["EN", "KA", "TR", "RU"],
     href: "https://maqro.ge/",
     stack: [
@@ -182,9 +135,7 @@ const projects: Project[] = [
     title: "Maqro City Promo",
     year: 2025,
     period: "2025",
-    featured: false,
     role: "built",
-    status: "live",
     languages: ["KA", "EN"],
     href: "https://promo.maqrocitytbilisi.com/",
     stack: [
@@ -198,14 +149,23 @@ const projects: Project[] = [
     ],
   },
   {
+    slug: "efes-georgia",
+    field: "drinks",
+    title: "Efes Georgia",
+    year: 2022,
+    period: "2022–2024",
+    role: "main-contributor",
+    languages: ["EN", "KA"],
+    href: "https://efesgeorgia.com/",
+    stack: ["Next.js 12", "TypeScript", "Swiper", "in-house CMS"],
+  },
+  {
     slug: "healthy-water",
     field: "drinks",
     title: "Healthy Water",
     year: 2022,
     period: "2022–2026",
-    featured: false,
     role: "contributor",
-    status: "maintained",
     languages: ["KA", "EN"],
     href: "https://healthywater.ge/",
     stack: ["Next.js 12", "TypeScript", "in-house CMS"],
@@ -216,22 +176,40 @@ const projects: Project[] = [
     title: "Nabeghlavi",
     year: 2022,
     period: "2022–2024",
-    featured: false,
     role: "contributor",
-    status: "live",
     languages: ["KA", "EN"],
     href: "https://nabeghlavi.ge/history",
     stack: ["Next.js 12", "TypeScript", "AOS", "Swiper", "in-house CMS"],
   },
+  {
+    slug: "jobtrack",
+    field: "jobSearch",
+    title: "JobTrack",
+    year: 2026,
+    period: "2026",
+    selected: true,
+    side: true,
+    role: "built",
+    href: "https://jobtrack-tau-rouge.vercel.app",
+    secondaryHref: "https://github.com/otoalasania/jobtrack",
+    stack: [
+      "Claude Code",
+      "Next.js 16 (App Router)",
+      "TypeScript",
+      "Postgres (Neon)",
+      "Drizzle ORM",
+      "Better Auth",
+      "Zod",
+      "Tailwind + shadcn/ui",
+      "Gemini (AI SDK)",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+    ],
+  },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured && !p.side);
-export const moreProjects = projects.filter((p) => !p.featured && !p.side).sort((a, b) => b.year - a.year);
-export const sideProjects = projects.filter((p) => p.side).sort((a, b) => b.year - a.year);
-
-export const allProjects = [...featuredProjects, ...moreProjects, ...sideProjects];
-
-export const selectedProjects = [...featuredProjects, ...sideProjects];
+export const selectedProjects = allProjects.filter((p) => p.selected);
 
 export const pages = [
   { id: "work", href: "/work" },
@@ -241,32 +219,8 @@ export const pages = [
 ] as const;
 
 export function findProject(slug: string) {
-  for (const group of [featuredProjects, moreProjects, sideProjects]) {
-    const index = group.findIndex((p) => p.slug === slug);
-    if (index !== -1) return { project: group[index]!, index, group };
-  }
-  return null;
+  return allProjects.find((p) => p.slug === slug);
 }
-
-export const backdrops = {
-  about: {
-    credit: "Half armor, Milan, c. 1590",
-    source: "Cleveland Museum of Art",
-    href: "https://clevelandart.org/art/1996.299",
-  },
-  personal: {
-    credit: "Two wrestlers, Japan, 1800s",
-    source: "Cleveland Museum of Art",
-    href: "https://clevelandart.org/art/1947.661",
-  },
-  contact: {
-    credit: "Postiguet, Alicante",
-    source: "acediscovery, CC BY 4.0",
-    href: "https://commons.wikimedia.org/wiki/File:Playa-del-Postiguet-Beach-Alicante.jpg",
-  },
-};
-
-export type BackdropName = keyof typeof backdrops;
 
 export const contactReasons = ["role", "project", "other"] as const;
 

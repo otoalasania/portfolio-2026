@@ -1,8 +1,6 @@
 .list {
   --line: 33px;
   position: relative;
-  isolation: isolate;
-  background: var(--page);
 }
 
 .row {
@@ -14,28 +12,17 @@
   padding: 0 6px;
   white-space: nowrap;
   text-transform: uppercase;
+  border-radius: var(--radius);
+}
+
+.row[data-active="true"] {
+  background: var(--page-ink);
+  color: var(--page);
 }
 
 .row > span {
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.row:hover > span:nth-child(2) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.bar {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: var(--line);
-  border-radius: var(--radius);
-  background: #ffffff;
-  mix-blend-mode: difference;
-  pointer-events: none;
 }
 
 .note {
@@ -59,11 +46,6 @@
   gap: var(--space-2);
 }
 
-.shot {
-  filter: grayscale(calc(1 - var(--grown, 1)));
-  opacity: calc(0.45 + 0.55 * var(--grown, 1));
-}
-
 .caption {
   display: flex;
   justify-content: space-between;
@@ -79,26 +61,82 @@
 
 @media (min-width: 1024px) {
   .list {
-    --line: 20px;
+    --line: 24px;
   }
 
   .plates {
     --plate-height: calc((100vw / var(--page-zoom) - var(--column) - var(--inset)) * 9 / 16);
-    gap: var(--inset);
+    gap: 14px;
+    padding-top: 27px;
     padding-bottom: calc(var(--screen) - var(--strip-height) - var(--plate-height) - var(--inset));
   }
 
   .plate {
     display: block;
+    pointer-events: none;
   }
 
   .shot {
     display: block;
+    pointer-events: auto;
     transform: translateY(var(--lift, 0)) scale(var(--size, 1));
     transform-origin: 100% 0;
+    opacity: calc(0.35 + 0.65 * var(--size, 1));
   }
 
   .caption {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row {
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease,
+      padding 0.45s ease,
+      opacity 0.35s ease;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .row {
+    padding: 0;
+  }
+
+  .row[data-active="true"] {
+    padding: 0 6px;
+  }
+
+  .list ul:hover .row:not(:hover) {
+    opacity: 0.65;
+  }
+
+  .shot {
+    --zoom: 1;
+    --light: 1;
+  }
+
+  .shot img,
+  .shot video {
+    scale: var(--zoom);
+    filter: brightness(var(--light));
+  }
+
+  .plate[data-hover="other"] .shot {
+    --light: 0.68;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .plate[data-hover="target"] .shot {
+    --zoom: 1.04;
+  }
+
+  .shot img,
+  .shot video {
+    transition:
+      scale 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.72s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }

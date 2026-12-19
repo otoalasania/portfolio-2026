@@ -26,51 +26,70 @@
 
 .tile a {
   display: block;
+  transition: filter 0.5s ease;
 }
 
-.picture {
-  display: block;
+.tile[data-active="false"] a {
   filter: grayscale(1);
-  opacity: 0.4;
-}
-
-.picture[data-active="true"] {
-  filter: none;
-  opacity: 1;
 }
 
 .canvas {
   position: absolute;
-  inset: -56px 0;
+  inset: 0;
   width: 100%;
-  height: calc(100% + 112px);
+  height: 100%;
   pointer-events: none;
   opacity: 0;
 }
 
-.reel[data-live="true"] {
+.reel[data-live="on"] {
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
 }
 
-.reel[data-live="true"][data-dragging="true"] {
+.reel[data-live="on"][data-dragging="true"] {
   cursor: grabbing;
 }
 
-.reel[data-live="true"] .canvas {
+.reel[data-live="on"] .canvas {
   opacity: 1;
 }
 
-.reel[data-live="true"] .strip {
+.reel[data-live="on"] .strip {
   visibility: hidden;
   overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .picture {
-    transition:
-      filter 0.5s ease,
-      opacity 0.5s ease;
+@media (min-width: 1024px) {
+  .reel {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .strip {
+    margin-top: var(--tile-top);
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reel[data-live="pending"] {
+    overflow: hidden;
+  }
+
+  .reel[data-live="pending"] .tile {
+    visibility: hidden;
+  }
+
+  .reel[data-live="pending"] .tile:first-child a {
+    position: absolute;
+    inset: 0;
+    visibility: visible;
+  }
+
+  .reel[data-live="pending"] .tile:first-child a > * {
+    height: 100%;
+    border-radius: 0;
   }
 }

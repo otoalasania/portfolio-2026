@@ -11,9 +11,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function ProjectOpenGraphImage({ params }: WorkParams) {
-  const found = findProject((await params).slug);
-  if (!found) notFound();
-  const { project } = found;
+  const project = findProject((await params).slug);
+  if (!project) notFound();
   return renderOgCard({
     label: `Project · ${project.period}`,
     title: project.title,

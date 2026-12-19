@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import Image from "next/image";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useReducedMotion } from "motion/react";
-import { EMAIL, pages, profile, selectedProjects } from "../../data";
+import { EMAIL, experience, pages, profile, selectedProjects } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { toggleTheme } from "../../lib/theme";
-import { useClientValue } from "../../lib/useClientValue";
 import type { Weather, WeatherKind } from "../../lib/weather";
 import { CloudIcon, FogIcon, PartlyCloudyIcon, RainIcon, SnowIcon, StormIcon, SunIcon } from "../icons";
 import { Scramble } from "../Scramble/Scramble";
@@ -38,6 +34,11 @@ function everySecond(listener: () => void) {
   return () => clearInterval(id);
 }
 
+function onScroll(listener: () => void) {
+  window.addEventListener("scroll", listener, { passive: true });
+  return () => window.removeEventListener("scroll", listener);
+}
+
 function Clock() {
   const time = useSyncExternalStore(
     everySecond,
@@ -63,7 +64,7 @@ function Place({ weather }: { weather: Weather | null }) {
   );
 }
 
-function Switches({ onTheme }: { onTheme: () => void }) {
+function Switches() {
   const { t, locale, setLocale } = useLocale();
   return (
     <span className={styles.switches}>
@@ -75,7 +76,7 @@ function Switches({ onTheme }: { onTheme: () => void }) {
         <span className={ui.hidden}>{t.header.switchLanguage}</span>
         <span data-on={locale === "en"}>EN</span>/<span data-on={locale === "es"}>ES</span>
       </button>
-      <button type="button" className={styles.switch} onClick={onTheme}>
+      <button type="button" className={`${styles.switch} ${styles.theme}`} onClick={toggleTheme}>
         <span className={ui.hidden}>{t.header.switchTheme}</span>
         <span className={styles.light}>{t.header.themeLight}</span>
         <span className={styles.dark}>{t.header.themeDark}</span>
@@ -87,11 +88,10 @@ function Switches({ onTheme }: { onTheme: () => void }) {
 export function Shell({ weather }: { weather: Weather | null }) {
   const { t } = useLocale();
   const pathname = usePathname();
-  const reduce = useReducedMotion();
-  const mounted = useClientValue(() => true, false);
-  const wakeUpRef = useRef<HTMLDivElement>(null);
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > window.innerHeight * 0.4, () => false);
+  const folded = scrolled && !open && pathname.startsWith("/work/");
 
   useEffect(() => {
     if (!open) return;
@@ -102,30 +102,13 @@ export function Shell({ weather }: { weather: Weather | null }) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  function switchTheme() {
-    const el = wakeUpRef.current;
-    if (toggleTheme() === "dark" || reduce || !el) return;
-    el.getAnimations().forEach((a) => a.cancel());
-    el.hidden = false;
-    el.animate(
-      [
-        { opacity: 0, easing: "cubic-bezier(0.37, 0, 0.63, 1)" },
-        { opacity: 0.42, offset: 0.4, easing: "cubic-bezier(0.37, 0, 0.63, 1)" },
-        { opacity: 0 },
-      ],
-      1200,
-    )
-      .finished.then(() => (el.hidden = true))
-      .catch(() => {});
-  }
-
   return (
     <>
       <a href="#content" className={styles.skip}>
         {t.nav.skip}
       </a>
 
-      <header className={styles.card} data-open={open}>
+      <header className={styles.card} data-open={open} data-folded={folded}>
         <div className={styles.top}>
           <Link href="/" className={styles.identity}>
             <span>{profile.name}</span>
@@ -158,7 +141,7 @@ export function Shell({ weather }: { weather: Weather | null }) {
             onClick={() => setOpenOn(open ? null : pathname)}
           >
             <span className={styles.toggleSmall}>{open ? t.nav.close : t.nav.menu}</span>
-            <span className={styles.toggleLarge}>{open ? t.nav.minimize : t.nav.expand}</span>
+            <span className={styles.toggleLarge}>{open ? t.nav.minimize : folded ? t.nav.menu : t.nav.expand}</span>
           </button>
         </div>
 
@@ -197,12 +180,15 @@ export function Shell({ weather }: { weather: Weather | null }) {
                 {t.experience.items["frontend-developer"].role} {t.experience.at}{" "}
                 <a href={profile.company.url} target="_blank" rel="noopener noreferrer" className={ui.link}>
                   {profile.company.name}
-                </a>
+                </a>{" "}
+                <span className={styles.soft}>
+                  {experience[0]!.start}–{experience[0]!.end}
+                </span>
               </p>
             </div>
             <div className={`${styles.moreRow} ${styles.smallOnly}`}>
               <Place weather={weather} />
-              <Switches onTheme={switchTheme} />
+              <Switches />
             </div>
           </div>
         </div>
@@ -211,16 +197,8 @@ export function Shell({ weather }: { weather: Weather | null }) {
       <div className={styles.strip}>
         <Place weather={weather} />
         <Clock />
-        <Switches onTheme={switchTheme} />
+        <Switches />
       </div>
-
-      {mounted &&
-        createPortal(
-          <div ref={wakeUpRef} className={styles.wakeUp} hidden aria-hidden="true">
-            <Image src="/wake-up.webp" alt="" width={600} height={595} unoptimized className={styles.wakeUpImage} />
-          </div>,
-          document.body,
-        )}
     </>
   );
 }

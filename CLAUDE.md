@@ -10,7 +10,7 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-
 - TypeScript strict, no `any`. No code comments; explain in chat instead.
 - No new dependencies without asking.
 - Don't invent or inflate facts about the owner's work. The client sites have 3D tour integration; don't claim the 3D itself was built by the owner.
-- Keep working: EN/ES and theme switchers, project sheet, contact form, weather, CV cat and toast, signature, reduced motion.
+- Keep working: EN/ES and theme switchers, project pages, contact form, weather, CV cat and toast, signature, reduced motion.
 
 ## Before writing code
 
@@ -28,7 +28,7 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-
 - An index card sits top left on every page; the rest of the screen is the stage. Details in `DESIGN_SYSTEM.md`.
 - Tokens live in `app/globals.css`: `--page*` (follows the theme), `--card*` (always light), `--text-*`, `--space-N`, `--ease`. Breakpoints: 640px and 1024px only.
 - **Geist Mono** (`next/font`) is the only font. Uppercase for rows and labels, sentence case for sentences.
-- Dark theme is the default. About, Personal and Contact have a photo `Backdrop`; keep its credit line.
+- Dark theme is the default. About, Personal and Contact have a photo `Backdrop` (CC0 photos only), are always dark and hide the theme switch.
 - `ui.row` (`app/components/ui.module.css`) is the shared list line with the wiping highlight.
 - Projects are shown as real recordings of the live sites in `public/media/[slug]/` (`film.mp4` 1920x1080, `poster.webp` = its first frame, `phone-1.webp`, `phone-2.webp`), through `app/components/Screen`. Never invent or mock content in them.
 
@@ -39,12 +39,13 @@ Large screens scale the whole page with `html { zoom: var(--page-zoom) }` (1.1, 
 ## Architecture
 
 - Pages: `/` (Home), `/work`, `/about`, `/personal`, `/contact`. Each renders one component built on `Frame`. The root layout holds `Shell` (card and top strip), `SmoothScroll` and the toasts. `Providers.tsx` holds `MotionConfig` and `LocaleProvider`.
-- `/work/[slug]` is a direct page, and a sheet through `app/@modal/(.)work` on client navigation. `app/@modal/[...catchAll]` empties the slot on other pages.
+- `/work/[slug]` is a full page (`ProjectDetail`): a full-screen film, then the info. On desktop a click grows the clicked plate to full screen first (`app/lib/openProject.ts`, `useOpenProject`). The card folds after scrolling. No modal.
 - **Copy** is in `translations.ts`, **structure** in `app/data.ts`. Projects match by slug, experience by `id`. Change both sides together.
-- **Home** is `app/components/Reel`: a WebGL2 film strip on desktop, native scroll-snap on touch, reduced motion or no WebGL.
+- **Home** is `app/components/Reel`: a WebGL2 film strip on desktop that opens with the first film full screen and shrinks to a plate, native scroll-snap on touch, reduced motion or no WebGL.
 - **Films** play only while active and visible, never with reduced motion; `app/lib/film.ts` holds the shared pause state.
 - **i18n** is a React context (`useLocale()`), not routing. Metadata is English only (`app/lib/seo.ts`).
 - **Smooth scroll**: Lenis for mouse and trackpad only; touch and reduced motion stay native. Inner scrollers need `data-lenis-prevent`.
 - **Contact** posts to `app/actions/sendMessage.ts` (Resend). Env: `RESEND_API_KEY`, optional `CONTACT_FROM_EMAIL`. Has a honeypot, a minimum fill time and a rate limit.
 - **Styling**: CSS Modules per component. No Tailwind or CSS-in-JS. **Animation**: `motion/react`.
-- **SVGs**: weather and CV icons in `icons.tsx`; other SVGs in `public/assets/svgs/`, importable through `@assets/*` (SVGR, set up for Turbopack and webpack).
+- **SVGs**: weather and CV icons are components in `icons.tsx`.
+- **Profile photo**: only the small crop `public/profile.webp` is public, drawn as a CSS background. The original is in the gitignored `private/` folder; never move it to `public/`.

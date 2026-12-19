@@ -1,26 +1,17 @@
 "use client";
 
-import { backdrops, socials, type BackdropName } from "../../data";
+import { socials } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { downloadCv } from "../../lib/cv";
-import { Backdrop } from "../Backdrop/Backdrop";
+import { Backdrop, type BackdropName } from "../Backdrop/Backdrop";
 import { Scramble } from "../Scramble/Scramble";
 import styles from "./Frame.module.css";
 
-function Colophon({ backdrop }: { backdrop?: BackdropName }) {
+function Colophon() {
   const { t } = useLocale();
 
   return (
     <footer className={styles.colophon}>
-      {backdrop && (
-        <p className={styles.credit}>
-          {backdrops[backdrop].credit}
-          <br />
-          <a href={backdrops[backdrop].href} target="_blank" rel="noopener noreferrer" className={styles.source}>
-            {backdrops[backdrop].source}
-          </a>
-        </p>
-      )}
       <button type="button" onClick={downloadCv} className={styles.item}>
         <Scramble text={t.cv.takeCv} />
       </button>
@@ -43,17 +34,17 @@ export function Frame({
 }: {
   side?: React.ReactNode;
   children?: React.ReactNode;
-  variant?: "flow" | "pinned" | "screen";
+  variant?: "flow" | "pinned" | "screen" | "project";
   backdrop?: BackdropName;
 }) {
   return (
-    <div className={styles.frame} data-variant={variant} data-page-content>
+    <div className={styles.frame} data-variant={variant}>
       {backdrop && <Backdrop name={backdrop} />}
       <main id="content" tabIndex={-1} className={styles.main}>
         {side && <div className={styles.side}>{side}</div>}
         {children && <div className={styles.stage}>{children}</div>}
       </main>
-      <Colophon backdrop={backdrop} />
+      <Colophon />
     </div>
   );
 }

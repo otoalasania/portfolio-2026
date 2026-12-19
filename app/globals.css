@@ -16,12 +16,6 @@
   initial-value: #4c4f54;
 }
 
-@property --page-line {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #b4b7ba;
-}
-
 @property --card {
   syntax: "<color>";
   inherits: true;
@@ -34,7 +28,6 @@
   --page: light-dark(#d5d7d9, #0b0b0c);
   --page-ink: light-dark(#0b0b0c, #f1f1f1);
   --page-soft: light-dark(#4c4f54, #9a9da1);
-  --page-line: light-dark(#b4b7ba, #2b2c2e);
 
   --card: light-dark(#ffffff, #f1f1f1);
   --card-ink: #0b0b0c;
@@ -65,9 +58,7 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --space-10: 40px;
   --space-12: 48px;
-  --space-16: 64px;
 
   --radius: 2px;
 
@@ -115,11 +106,10 @@
   color-scheme: light;
 }
 
-:root:has([data-backdrop]) {
-  --page: #0b0b0c;
+:root:has([data-backdrop], [data-hero]) {
+  color-scheme: dark;
   --page-ink: #ffffff;
   --page-soft: #d3d5d8;
-  --page-line: rgba(255, 255, 255, 0.4);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -128,7 +118,6 @@
       --page 0.8s ease,
       --page-ink 0.8s ease,
       --page-soft 0.8s ease,
-      --page-line 0.8s ease,
       --card 0.8s ease;
   }
 }

@@ -4,19 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FIRST_PORTFOLIO_URL, allProjects } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
-import { cssRect } from "../../lib/pageZoom";
+import { cssRect, pageZoom } from "../../lib/pageZoom";
+import { useOpenProject } from "../../lib/useOpenProject";
 import { Frame } from "../Frame/Frame";
 import { FilmToggle, Screen } from "../Screen/Screen";
 import ui from "../ui.module.css";
 import styles from "./WorkIndex.module.css";
 
-const SMALLEST = 0.3;
+const SMALLEST = 0.28;
+const FOCUS = 0.256;
+const REACH = 0.4;
 
 export function WorkIndex() {
   const { t } = useLocale();
+  const open = useOpenProject();
   const stageRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const marked = hovered ?? active;
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -27,24 +32,32 @@ export function WorkIndex() {
     function update() {
       frame = 0;
       const plates = Array.from(stage!.children).filter((el): el is HTMLElement => el instanceof HTMLElement);
-      const rects = plates.map((plate) => cssRect(plate));
-      const first = rects[0]!;
-      const second = rects[1]!;
-      const pitch = second.y - first.y;
-      const line = wide.matches ? parseFloat(getComputedStyle(stage!.parentElement!).paddingTop) : first.height * 0.6;
-      const position = Math.min(Math.max((line - first.y) / pitch, 0), plates.length - 1);
-
+      const screen = window.innerHeight / pageZoom();
+      const focus = screen * FOCUS;
       let lift = 0;
+      let nearest = 0;
+      let shortest = Infinity;
+
       plates.forEach((plate, i) => {
-        const grown = Math.min(Math.max(1 + position - i, 0), 1);
-        plate.style.setProperty("--grown", grown.toFixed(4));
-        const size = SMALLEST + (1 - SMALLEST) * grown;
-        plate.style.setProperty("--size", size.toFixed(4));
-        plate.style.setProperty("--lift", `${(-lift * 100).toFixed(2)}%`);
-        lift += 1 - size;
+        const { y, height } = cssRect(plate);
+        const top = y - lift;
+        let size = 1;
+        if (wide.matches) {
+          for (let pass = 0; pass < 6; pass++) {
+            const away = (top + height * size * 0.12 - focus) / (screen * REACH);
+            size = SMALLEST + (1 - SMALLEST) * (1 - Math.min(Math.max(away, 0), 1) ** 1.65);
+          }
+          plate.style.setProperty("--size", size.toFixed(4));
+          plate.style.setProperty("--lift", `${-lift.toFixed(2)}px`);
+          lift += height * (1 - size);
+        }
+        const distance = Math.abs(top + height * size * 0.12 - focus);
+        if (distance < shortest) {
+          shortest = distance;
+          nearest = i;
+        }
       });
-      if (barRef.current) barRef.current.style.transform = `translateY(${position * 100}%)`;
-      setActive(Math.round(position));
+      setActive(nearest);
     }
 
     function schedule() {
@@ -74,8 +87,8 @@ export function WorkIndex() {
                   <Link
                     href={`/work/${p.slug}`}
                     className={styles.row}
-                    data-active={i === active}
-                    data-project-card={p.slug}
+                    data-active={i === marked}
+                    onClick={(e) => open(e, p.slug, stageRef.current?.children[i])}
                   >
                     <span>{p.year}</span>
                     <span>{p.title}</span>
@@ -84,7 +97,6 @@ export function WorkIndex() {
                 </li>
               ))}
             </ul>
-            <span ref={barRef} className={styles.bar} aria-hidden="true" />
           </div>
           <p className={styles.note}>
             {t.work.closingNote} {t.work.throwbackBefore}{" "}
@@ -98,9 +110,19 @@ export function WorkIndex() {
     >
       <div ref={stageRef} className={styles.plates}>
         {allProjects.map((p, i) => (
-          <Link key={p.slug} href={`/work/${p.slug}`} className={styles.plate} tabIndex={-1} aria-hidden="true">
+          <Link
+            key={p.slug}
+            href={`/work/${p.slug}`}
+            className={styles.plate}
+            data-hover={hovered === null ? undefined : hovered === i ? "target" : "other"}
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={(e) => open(e, p.slug, e.currentTarget)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(i)}
+            onPointerLeave={() => setHovered(null)}
+          >
             <span className={styles.shot}>
-              <Screen project={p} play={i === active} priority={i === 0} />
+              <Screen project={p} play={Math.abs(i - active) <= 1} priority={i === 0} />
             </span>
             <span className={styles.caption}>
               <span>{p.title}</span>

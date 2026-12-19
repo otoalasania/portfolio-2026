@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { experience, profile, stack } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { CvCat } from "../CvCat/CvCat";
@@ -14,23 +13,19 @@ export function About() {
 
   return (
     <Frame
-      backdrop="about"
+      backdrop="armor"
       side={
         <section className={ui.block}>
           <div className={styles.identity}>
             <h1 className={ui.label}>{t.nav.about}</h1>
             <CvCat label={profile.name}>
-              <Image src="/knight-in-chair.webp" alt="" width={72} height={72} className={styles.avatar} />
+              <span className={styles.avatar} />
             </CvCat>
           </div>
           <div>
             <p className={ui.prose}>
               {t.profile.bioBefore} {t.profile.bioLocation}
-              {t.profile.bioAfter}{" "}
-              <a href={profile.company.url} target="_blank" rel="noopener noreferrer" className={ui.link}>
-                {t.profile.bioCurrent}
-              </a>
-              .
+              {t.profile.bioAfter}
             </p>
             <p className={ui.prose}>{t.profile.bioOpen}</p>
             <div className={styles.sign}>
@@ -51,7 +46,7 @@ export function About() {
                   <p className={styles.jobHead}>
                     <span>{text.role}</span>
                     <span className={styles.soft}>
-                      {e.end === e.start ? e.start : `${e.start}–${e.end ?? t.experience.present}`}
+                      {e.end === e.start ? e.start : `${e.start}–${e.end}`}
                     </span>
                   </p>
                   <p className={styles.company}>{profile.company.name}</p>

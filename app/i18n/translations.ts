@@ -13,7 +13,7 @@ export const translations = {
       close: "Close",
       expand: "Expand",
       minimize: "Minimize",
-      openTo: "Open to frontend roles",
+      openTo: "Looking for a new role",
       where: "Spain or remote",
       write: "Write me",
       latest: "Latest projects",
@@ -30,12 +30,10 @@ export const translations = {
       bioLocation: "Alicante",
       bioAfter:
         ", originally from Georgia. I've been building production web apps with React, Next.js and TypeScript for more than 4 years.",
-      bioCurrent: "Currently at Noxtton",
       bioOpen:
-        "Open to frontend roles, on-site in Spain or remote, in English or Spanish. I have the right to work in Spain. Always happy to join a team I can grow with and pick up new things along the way.",
+        "I'm looking for a new role, on-site in Spain or remote. I have the right to work in Spain. Always happy to join a team I can grow with and pick up new things along the way.",
       bioShort:
         "Frontend developer based in Alicante. I build fast, accessible interfaces with clean UI engineering.",
-      verified: "Verified",
     },
     work: {
       selected: "Selected work",
@@ -50,14 +48,13 @@ export const translations = {
       },
       title: "Work",
       subtitle: "Some things I've built recently.",
-      closeLabel: "Close",
       throwbackBefore: "And here's where it all started:",
       throwbackLink: "my first portfolio, 2021",
       closingNote:
         "Besides these, I've also built landing pages and company websites, and worked on smaller features, improvements and fixes across other projects. The projects above are the ones I'm most proud of.",
       yearLabel: "Year",
       stackLabel: "Stack",
-      aboutLabel: "About",
+      aboutLabel: "About the project",
       highlightsLabel: "Highlights",
       languagesLabel: "Languages",
       phoneLabel: "on a phone",
@@ -66,16 +63,14 @@ export const translations = {
       play: "Play video",
       dragHint: "Drag or scroll",
       visitSite: "Visit site",
-      prevProject: "Prev",
-      nextProject: "Next",
+      moreWork: "More work",
+      scrollHint: "Scroll for info",
       roleLabel: "Role",
-      statusLabel: "Status",
       roles: {
         built: "Built by me",
         "main-contributor": "Main contributor",
         contributor: "Contributor",
       },
-      statuses: { live: "Live", maintained: "Live · maintained", ongoing: "Ongoing" },
       items: {
         "jobtrack": {
           tagline: "A full-stack job tracker, from idea to launch.",
@@ -92,7 +87,7 @@ export const translations = {
         "white-square": {
           tagline: "Real estate platform with interactive apartment navigation.",
           description:
-            "A multilingual real estate platform where buyers explore projects and choose an apartment by clicking through interactive SVG plans, from the building down to the block, floor and unit. I built the whole frontend solo, from zero to launch, and I still maintain it. All content comes from a headless CMS, and the site is built for SEO from the start.",
+            "A multilingual real estate platform where buyers explore projects and choose an apartment by clicking through interactive SVG plans, from the building down to the block, floor and unit. I built the whole frontend solo, from zero to launch, and maintained it after that. All content comes from a headless CMS, and the site is built for SEO from the start.",
           highlights: [
             "Interactive SVG plan selector (building → block → floor → unit), generated from CMS map data",
             "Server-side PDF export of reports with Puppeteer, with caching and merged duplicate renders",
@@ -116,7 +111,7 @@ export const translations = {
         "maqro-city": {
           tagline: "Multilingual real estate site with an interactive apartment finder.",
           description:
-            "A property site in four languages for a residential complex in Tbilisi, with separate \"live\" and \"investment\" content modes for different buyers. It was my first real estate build: I built the full frontend, including the interactive apartment finder that became the foundation for my later real estate projects. I still maintain the site.",
+            "A property site in four languages for a residential complex in Tbilisi, with separate \"live\" and \"investment\" content modes for different buyers. It was my first real estate build: I built the full frontend, including the interactive apartment finder that became the foundation for my later real estate projects. I also maintained the site after launch.",
           highlights: [
             "Interactive SVG apartment finder with drill-down (building → block → floor → apartment) and filters",
             "4 languages (EN, KA, TR, RU) and two content modes: \"live\" and \"investment\"",
@@ -204,20 +199,13 @@ export const translations = {
       toast: "CV.pdf, here you go",
       takeCv: "Download CV",
     },
-    side: {
-      title: "Side projects",
-      subtitle: "Things I build on my own, apart from client work.",
-    },
     experience: {
       title: "Experience",
-      subtitle:
-        "More than 4 years building and maintaining production websites.",
       at: "at",
-      present: "Now",
       items: {
         "frontend-developer": {
           role: "Frontend Developer",
-          desc: "I take production websites from design to launch and keep them running: real estate platforms with interactive SVG apartment plans, MapLibre masterplan maps and 3D tour integration, plus multilingual sites for education, government and consumer brands.",
+          desc: "I took production websites from design to launch and kept them running: real estate platforms with interactive SVG apartment plans, MapLibre masterplan maps and 3D tour integration, plus multilingual sites for education, government and consumer brands.",
         },
         intern: {
           role: "Intern",
@@ -228,10 +216,9 @@ export const translations = {
     stack: { title: "Stack" },
     personal: {
       title: "Personal",
-      blurbBefore: "Outside of work I train and compete in",
-      blurbTag: "Brazilian jiu-jitsu",
-      blurbAfter:
-        ", where I'm a blue belt. It's problem solving with your whole body: stay calm when you're stuck, find the small opening, and use it. The same mindset helps me a lot with bugs.",
+      belt: "Blue belt",
+      sport: "Outside of work I do Brazilian jiu-jitsu.",
+      idea: "The mat is honest. An idea works or it doesn't, and nobody gets there alone. You lose, you learn, you come back a little better. That's how I want to work, and how I want to live.",
     },
     contact: {
       title: "Contact",
@@ -279,7 +266,7 @@ export const translations = {
       close: "Cerrar",
       expand: "Ampliar",
       minimize: "Reducir",
-      openTo: "Abierto a ofertas",
+      openTo: "Busco nuevo puesto",
       where: "España o remoto",
       write: "Escríbeme",
       latest: "Últimos proyectos",
@@ -296,12 +283,10 @@ export const translations = {
       bioLocation: "Alicante",
       bioAfter:
         ", originario de Georgia. Llevo más de 4 años creando aplicaciones web en producción con React, Next.js y TypeScript.",
-      bioCurrent: "Actualmente en Noxtton",
       bioOpen:
-        "Abierto a puestos de frontend, presencial en España o en remoto, en inglés o español. Tengo permiso de trabajo en España. Siempre con ganas de unirme a un equipo con el que crecer y aprender cosas nuevas por el camino.",
+        "Busco un nuevo puesto, presencial en España o en remoto. Tengo permiso de trabajo en España. Siempre con ganas de unirme a un equipo con el que crecer y aprender cosas nuevas por el camino.",
       bioShort:
         "Desarrollador frontend con base en Alicante. Construyo interfaces rápidas y accesibles con una ingeniería de UI limpia.",
-      verified: "Verificado",
     },
     work: {
       selected: "Trabajo seleccionado",
@@ -316,7 +301,6 @@ export const translations = {
       },
       title: "Trabajo",
       subtitle: "Algunas cosas que he construido recientemente.",
-      closeLabel: "Cerrar",
       throwbackBefore: "Y aquí es donde empezó todo:",
       throwbackLink: "mi primer portfolio, 2021",
       closingNote:
@@ -332,16 +316,14 @@ export const translations = {
       play: "Reproducir vídeo",
       dragHint: "Arrastra o desplaza",
       visitSite: "Ver sitio",
-      prevProject: "Anterior",
-      nextProject: "Siguiente",
+      moreWork: "Más trabajos",
+      scrollHint: "Desliza para ver más",
       roleLabel: "Rol",
-      statusLabel: "Estado",
       roles: {
         built: "Creado por mí",
         "main-contributor": "Colaborador principal",
         contributor: "Colaborador",
       },
-      statuses: { live: "En producción", maintained: "En producción · mantenimiento", ongoing: "En curso" },
       items: {
         "jobtrack": {
           tagline: "Un gestor de candidaturas full-stack, de la idea al lanzamiento.",
@@ -358,7 +340,7 @@ export const translations = {
         "white-square": {
           tagline: "Plataforma inmobiliaria con navegación interactiva de apartamentos.",
           description:
-            "Una plataforma inmobiliaria multilingüe donde el comprador explora proyectos y elige un apartamento navegando por planos SVG interactivos: del edificio al bloque, la planta y la unidad. Construí todo el frontend yo solo, desde cero hasta el lanzamiento, y sigo manteniéndolo. Todo el contenido viene de un CMS headless y el sitio está pensado para SEO desde el principio.",
+            "Una plataforma inmobiliaria multilingüe donde el comprador explora proyectos y elige un apartamento navegando por planos SVG interactivos: del edificio al bloque, la planta y la unidad. Construí todo el frontend yo solo, desde cero hasta el lanzamiento, y después lo mantuve. Todo el contenido viene de un CMS headless y el sitio está pensado para SEO desde el principio.",
           highlights: [
             "Selector de planos SVG interactivo (edificio → bloque → planta → unidad), generado con datos del CMS",
             "Exportación de informes a PDF en el servidor con Puppeteer, con caché y renderizados duplicados unificados",
@@ -470,20 +452,13 @@ export const translations = {
       toast: "CV.pdf, aquí lo tienes",
       takeCv: "Descargar CV",
     },
-    side: {
-      title: "Proyectos personales",
-      subtitle: "Lo que construyo por mi cuenta, aparte del trabajo con clientes.",
-    },
     experience: {
       title: "Experiencia",
-      subtitle:
-        "Más de 4 años creando y manteniendo sitios web en producción.",
       at: "en",
-      present: "Ahora",
       items: {
         "frontend-developer": {
           role: "Desarrollador Frontend",
-          desc: "Llevo sitios web en producción del diseño al lanzamiento y los mantengo después: plataformas inmobiliarias con planos SVG interactivos de apartamentos, mapas de masterplan con MapLibre e integración de tours 3D, además de sitios multilingües para educación, administración pública y marcas de consumo.",
+          desc: "Llevé sitios web en producción del diseño al lanzamiento y los mantuve después: plataformas inmobiliarias con planos SVG interactivos de apartamentos, mapas de masterplan con MapLibre e integración de tours 3D, además de sitios multilingües para educación, administración pública y marcas de consumo.",
         },
         intern: {
           role: "Becario",
@@ -494,10 +469,9 @@ export const translations = {
     stack: { title: "Stack" },
     personal: {
       title: "Personal",
-      blurbBefore: "Fuera del trabajo entreno y compito en",
-      blurbTag: "jiu-jitsu brasileño",
-      blurbAfter:
-        ", donde soy cinturón azul. Es resolver problemas con todo el cuerpo: mantener la calma cuando estás atascado, encontrar la pequeña apertura y aprovecharla. Esa misma forma de pensar me ayuda mucho con los bugs.",
+      belt: "Cinturón azul",
+      sport: "Fuera del trabajo hago jiu-jitsu brasileño.",
+      idea: "El tatami es honesto. Una idea funciona o no funciona, y nadie llega solo. Pierdes, aprendes y vuelves un poco mejor. Así quiero trabajar, y así quiero vivir.",
     },
     contact: {
       title: "Contacto",

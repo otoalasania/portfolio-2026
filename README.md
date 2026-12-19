@@ -32,12 +32,10 @@ projects, my stack and a contact form.
   navigation, my availability and my email. Everything else happens beside it.
 - **Selected work.** The home page is a film strip of real screen recordings
   that bends as you drag it, drawn with plain WebGL.
-- **Work index.** Projects grow from small to full size as you scroll, and a
-  bar slides down the list with them.
-- **Project sheets.** Every project has its own page at `/work/[slug]`. When
-  you open one from another page it slides in beside the card (Next.js
-  intercepting routes), with Esc to close and Previous/Next between projects.
-  A direct link opens it as a normal page.
+- **Work index.** Projects grow from small to full size as you scroll, and the
+  list marks the current one.
+- **Project pages.** Click a project and its recording grows to fill the
+  screen. Scroll down for the story, phone screenshots, highlights and stack.
 - **Real recordings.** Short silent films captured from the live sites, with
   a still image when "reduce motion" is on, plus real phone screenshots.
 - **English and Spanish.** All copy lives in one translations file. The site
@@ -61,7 +59,7 @@ projects, my stack and a contact form.
     <td width="34%"><img alt="Home page on a phone" src=".github/assets/screenshot-mobile-light.jpg"></td>
   </tr>
   <tr>
-    <td colspan="2"><img alt="Project sheet opened beside the card" src=".github/assets/screenshot-sheet-light.jpg"></td>
+    <td colspan="2"><img alt="Project page with its full-screen recording" src=".github/assets/screenshot-project.jpg"></td>
   </tr>
 </table>
 
@@ -116,8 +114,7 @@ app/
   layout.tsx               card, top strip and toasts, shared by every page
   page.tsx                 home page
   work, about, personal, contact
-  work/[slug]/             project page (direct visits)
-  @modal/(.)work/[slug]/   project sheet (client navigation)
+  work/[slug]/             project page
   actions/sendMessage.ts   contact form server action
   components/              one folder per page or part, CSS Module next to each component
   i18n/                    English and Spanish copy, locale provider

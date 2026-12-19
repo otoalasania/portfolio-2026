@@ -10,8 +10,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: WorkParams): Promise<Metadata> {
-  const found = findProject((await params).slug);
-  if (!found) return {};
-  const { slug, title } = found.project;
+  const project = findProject((await params).slug);
+  if (!project) return {};
+  const { slug, title } = project;
   return pageMetadata({ title, description: translations.en.work.items[slug].tagline, path: `/work/${slug}` });
 }

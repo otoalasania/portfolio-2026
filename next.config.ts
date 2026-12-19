@@ -1,26 +1,16 @@
 import type { NextConfig } from "next";
-import path from "path";
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    resolveAlias: {
-      "@assets": "./public/assets",
-    },
-    rules: {
-      "./public/assets/**/*.svg": {
-        loaders: ["@svgr/webpack"],
-        as: "*.js",
+  async headers() {
+    return [
+      {
+        source: "/profile.webp",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, noimageindex" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+        ],
       },
-    },
-  },
-  webpack(config) {
-    config.resolve.alias["@assets"] = path.join(__dirname, "public/assets");
-    config.module.rules.push({
-      test: /\.svg$/,
-      include: path.join(__dirname, "public/assets"),
-      use: ["@svgr/webpack"],
-    });
-    return config;
+    ];
   },
 };
 

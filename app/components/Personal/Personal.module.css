@@ -1,7 +1,14 @@
+.block {
+  position: relative;
+  padding-bottom: calc(var(--space-6) + 10px);
+  overflow: hidden;
+}
+
 .belt {
-  display: inline-block;
-  width: 30px;
-  height: 9px;
-  border-right: 5px solid var(--belt);
-  background: linear-gradient(to left, #000000 9px, var(--belt) 9px);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 10px;
+  background: linear-gradient(to left, var(--belt) 14px, var(--card-ink) 14px 86px, var(--belt) 86px);
 }

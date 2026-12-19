@@ -10,14 +10,15 @@ export function Personal() {
 
   return (
     <Frame
-      backdrop="personal"
+      backdrop="wrestlers"
       side={
-        <section className={ui.block}>
+        <section className={`${ui.block} ${styles.block}`}>
           <h1 className={ui.label}>{t.personal.title}</h1>
-          <p className={ui.prose}>
-            {t.personal.blurbBefore} {t.personal.blurbTag} <span className={styles.belt} aria-hidden="true" />
-            {t.personal.blurbAfter}
-          </p>
+          <div>
+            <p className={ui.prose}>{t.personal.sport}</p>
+            <p className={ui.prose}>{t.personal.idea}</p>
+          </div>
+          <span className={styles.belt} role="img" aria-label={t.personal.belt} />
         </section>
       }
     />

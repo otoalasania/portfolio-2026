@@ -8,6 +8,7 @@ export const dynamicParams = false;
 
 export default async function WorkPage({ params }: WorkParams) {
   const { slug } = await params;
-  if (!findProject(slug)) notFound();
-  return <ProjectDetail slug={slug} />;
+  const project = findProject(slug);
+  if (!project) notFound();
+  return <ProjectDetail key={slug} project={project} />;
 }

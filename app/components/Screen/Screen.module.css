@@ -39,18 +39,17 @@
 }
 
 .phones {
-  display: flex;
-  justify-content: center;
-  gap: clamp(16px, 5%, 48px);
+  display: grid;
+  place-items: center;
   padding: var(--space-12) var(--space-5);
-  background: var(--card-fill);
+  border-radius: var(--radius);
+  background: #17181a;
 }
 
 .phone {
-  flex: 0 1 230px;
-  min-width: 0;
-  padding: 5px;
-  border-radius: 26px;
+  width: min(62%, 320px);
+  padding: 6px;
+  border-radius: 34px;
   background: var(--device);
   box-shadow:
     inset 0 0 0 1px var(--device-edge),
@@ -60,5 +59,5 @@
 .phoneImage {
   width: 100%;
   height: auto;
-  border-radius: 21px;
+  border-radius: 28px;
 }

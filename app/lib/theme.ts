@@ -12,5 +12,4 @@ export function toggleTheme() {
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {}
-  return next;
 }

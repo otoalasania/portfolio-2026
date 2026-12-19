@@ -25,18 +25,6 @@
   padding-top: calc(var(--card-height) + var(--inset) * 2);
 }
 
-.credit {
-  flex: 1 0 100%;
-  padding-bottom: var(--space-3);
-  text-transform: none;
-  color: var(--page-soft);
-}
-
-.source {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .colophon {
   display: flex;
   flex-wrap: wrap;
@@ -56,7 +44,16 @@
   text-underline-offset: 3px;
 }
 
+.frame[data-variant="project"] .stage {
+  padding-top: 0;
+}
+
 @media (min-width: 1024px) {
+  .frame[data-variant="project"] .stage {
+    grid-area: 1 / 1 / 2 / 3;
+    padding: 0 var(--inset);
+  }
+
   .frame {
     display: grid;
     grid-template-columns: var(--column) minmax(0, 1fr);
@@ -92,6 +89,11 @@
     align-content: stretch;
   }
 
+  .frame[data-variant="screen"] .colophon {
+    position: relative;
+    z-index: 1;
+  }
+
   .frame[data-variant="pinned"] .side {
     align-self: start;
     position: sticky;
@@ -105,7 +107,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame:not([data-variant="screen"]) .stage,
+  .frame:is([data-variant="flow"], [data-variant="pinned"]) .stage,
   .side {
     animation: arrive 0.6s var(--ease);
   }
@@ -114,5 +116,11 @@
 @keyframes arrive {
   from {
     transform: translateY(14px);
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 720px) {
+  .frame[data-variant="pinned"] .colophon {
+    position: static;
   }
 }

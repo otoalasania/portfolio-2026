@@ -23,10 +23,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({
   children,
-  modal,
 }: Readonly<{
   children: React.ReactNode;
-  modal: React.ReactNode;
 }>) {
   const weather = await getWeather();
 
@@ -39,7 +37,6 @@ export default async function RootLayout({
         <Providers>
           <Shell weather={weather} />
           {children}
-          {modal}
           <SmoothScroll />
           <ToastRegion>
             <CvToast />
