@@ -25,7 +25,7 @@ export const translations = {
       themeDark: "Dark",
     },
     profile: {
-      role: "Software Engineer · Frontend",
+      role: "Software Engineer ·\u00a0Frontend",
       bioBefore: "I'm Otar, a frontend developer based in",
       bioLocation: "Alicante",
       bioAfter:
@@ -60,7 +60,10 @@ export const translations = {
       aboutLabel: "About",
       highlightsLabel: "Highlights",
       languagesLabel: "Languages",
-      screenLabel: "Screen",
+      phoneLabel: "on a phone",
+      filmLabel: "screen recording",
+      pause: "Pause video",
+      play: "Play video",
       visitSite: "Visit site",
       prevProject: "Prev",
       nextProject: "Next",
@@ -281,7 +284,7 @@ export const translations = {
       themeDark: "Oscuro",
     },
     profile: {
-      role: "Ingeniero de Software · Frontend",
+      role: "Ingeniero de Software ·\u00a0Frontend",
       bioBefore: "Soy Otar, desarrollador frontend con base en",
       bioLocation: "Alicante",
       bioAfter:
@@ -316,7 +319,10 @@ export const translations = {
       aboutLabel: "Sobre el proyecto",
       highlightsLabel: "Puntos clave",
       languagesLabel: "Idiomas",
-      screenLabel: "Pantalla",
+      phoneLabel: "en el móvil",
+      filmLabel: "grabación de pantalla",
+      pause: "Pausar vídeo",
+      play: "Reproducir vídeo",
       visitSite: "Ver sitio",
       prevProject: "Anterior",
       nextProject: "Siguiente",

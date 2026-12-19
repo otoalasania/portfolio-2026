@@ -31,13 +31,15 @@ projects, my stack and a contact form.
 - **Index card.** A white card stays in the corner of every page with the
   navigation, my availability and my email. Everything else happens beside it.
 - **Selected work.** The home page fits one screen. Each project fills the
-  background with its screenshot, toned down to one flat color.
+  stage with a short screen recording of the real, live site.
 - **Work index.** All projects in one list that follows the scroll position.
-  Only the current screenshot is in full color.
+  Only the current project plays, in full color.
 - **Project sheets.** Every project has its own page at `/work/[slug]`. When
   you open one from another page it slides in beside the card (Next.js
   intercepting routes), with Esc to close and Previous/Next between projects.
   A direct link opens it as a normal page.
+- **Real recordings.** Short silent films captured from the live sites, with
+  a still image when "reduce motion" is on, plus real phone screenshots.
 - **English and Spanish.** All copy lives in one translations file. The site
   picks the visitor's language from the browser and remembers their choice.
 - **Light and dark theme.** Follows the system by default, with a toggle that
@@ -123,10 +125,10 @@ app/
   data.ts                  projects, links and other non-text data
   opengraph-image.tsx      share image (each project has its own too)
   robots.ts, sitemap.ts
-public/assets/             screenshots and SVGs (imported as components via @assets/*)
+public/media/[slug]/       film.mp4, poster.webp and two phone screenshots per project
 ```
 
-To add a project, add its data to `app/data.ts` and its copy (tagline,
+To add a project, add its media to `public/media/[slug]/`, its data to `app/data.ts` and its copy (tagline,
 description, highlights) to `app/i18n/translations.ts` under the same slug.
 
 ## Contact

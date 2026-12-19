@@ -1,0 +1,74 @@
+.screen {
+  display: block;
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--device);
+  box-shadow:
+    inset 0 0 0 1px var(--device-edge),
+    var(--device-shadow);
+}
+
+.glass {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #000000;
+}
+
+.poster {
+  object-fit: cover;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.film[data-ready="true"] {
+  opacity: 1;
+}
+
+.toggle {
+  flex: none;
+  align-self: start;
+  margin: -10px -6px;
+  padding: 10px 6px;
+  text-transform: uppercase;
+}
+
+.toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 5%, 48px);
+  padding: var(--space-12) var(--space-5);
+  background: var(--card-fill);
+}
+
+.phone {
+  flex: 0 1 230px;
+  min-width: 0;
+  padding: 5px;
+  border-radius: 26px;
+  background: var(--device);
+  box-shadow:
+    inset 0 0 0 1px var(--device-edge),
+    var(--device-shadow);
+}
+
+.phoneImage {
+  width: 100%;
+  height: auto;
+  border-radius: 21px;
+}

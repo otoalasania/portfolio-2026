@@ -21,21 +21,6 @@
   padding: 0 var(--inset);
 }
 
-.frame[data-variant="screen"] {
-  --page-ink: var(--on-tint);
-  --page-soft: var(--on-tint-soft);
-  position: relative;
-  isolation: isolate;
-  color: var(--on-tint);
-}
-
-.frame[data-variant="screen"] .stage {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(var(--card-height) + var(--space-8)) 0 0;
-}
-
 .colophon {
   display: flex;
   flex-wrap: wrap;
@@ -83,8 +68,8 @@
     min-height: 620px;
   }
 
-  .frame[data-variant="screen"] .stage {
-    padding: 0;
+  .frame[data-variant="screen"] .side {
+    align-content: stretch;
   }
 
   .frame[data-variant="pinned"] .side {

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { findProject, pageTitle, type Project } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { PROJECT_TITLE_ID, useSheet } from "../ProjectSheet/ProjectSheet";
+import { FilmToggle, Phones, Screen } from "../Screen/Screen";
 import ui from "../ui.module.css";
 import styles from "./ProjectDetail.module.css";
 
@@ -45,21 +45,6 @@ function Article({ project, index, group }: { project: Project; index: number; g
       <a href={href} className={styles.step}>
         {content}
       </a>
-    );
-  }
-
-  function screen(i: number) {
-    return (
-      <Image
-        key={i}
-        src={project.images[i]!}
-        alt={`${project.title}, ${t.work.screenLabel} ${i + 1}`}
-        width={1600}
-        height={project.slug === "jobtrack" ? 1200 : 917}
-        sizes="(min-width: 1024px) 54vw, 96vw"
-        priority={i === 0}
-        className={styles.screen}
-      />
     );
   }
 
@@ -107,7 +92,10 @@ function Article({ project, index, group }: { project: Project; index: number; g
         </div>
       </header>
 
-      {screen(0)}
+      <div className={styles.film}>
+        <Screen project={project} play alt={`${project.title}, ${t.work.filmLabel}`} priority />
+        <FilmToggle className={styles.toggle} />
+      </div>
 
       <section className={styles.block}>
         <h2 className={ui.label}>{t.work.aboutLabel}</h2>
@@ -134,7 +122,7 @@ function Article({ project, index, group }: { project: Project; index: number; g
         ))}
       </dl>
 
-      {project.images.slice(1).map((_, i) => screen(i + 1))}
+      <Phones project={project} />
 
       {total > 1 && (
         <nav className={styles.nav}>

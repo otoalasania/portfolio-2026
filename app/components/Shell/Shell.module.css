@@ -104,7 +104,7 @@
 
 .moreRow {
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-template-columns: var(--card-columns);
   gap: var(--space-3);
   padding: var(--space-3);
   border-top: 1px solid var(--card-line);
@@ -195,7 +195,7 @@
   }
 
   .top {
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: var(--card-columns);
     column-gap: var(--space-3);
     height: 150px;
   }
@@ -230,7 +230,7 @@
 
   .contact {
     display: grid;
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: var(--card-columns);
     gap: var(--space-3);
     height: 62px;
   }
@@ -274,11 +274,6 @@
     padding: 0 calc(var(--inset) + 6px) 0 6px;
     background: var(--page);
     text-transform: uppercase;
-  }
-
-  .strip[data-tint="true"] {
-    background: none;
-    color: var(--on-tint);
   }
 }
 

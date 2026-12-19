@@ -42,8 +42,9 @@
   --card-line: #c9cbcd;
   --card-fill: light-dark(#f0f1f2, #e2e3e4);
 
-  --on-tint: #ffffff;
-  --on-tint-soft: rgba(255, 255, 255, 0.82);
+  --device: light-dark(#111214, #1d1e21);
+  --device-edge: light-dark(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.1));
+  --device-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 18px 36px -18px rgba(0, 0, 0, 0.45);
 
   --belt: #1d4fb8;
   --error: #b3142b;
@@ -72,6 +73,7 @@
 
   --inset: 8px;
   --card-height: 60px;
+  --card-columns: 2fr 3fr;
   --strip-height: 40px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --page-zoom: 1;
@@ -82,6 +84,7 @@
   :root {
     --inset: 12px;
     --card-height: 212px;
+    --card-columns: 9fr 11fr;
     --card-width: clamp(400px, calc(35vw / var(--page-zoom)), 620px);
     --column: max(calc(var(--card-width) + var(--inset) * 2), calc(45vw / var(--page-zoom)));
     --stage-columns: minmax(0, 1.5fr) minmax(0, 1fr) 112px;

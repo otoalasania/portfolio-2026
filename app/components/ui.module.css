@@ -105,6 +105,6 @@
 
 @media (min-width: 640px) {
   .block {
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: var(--card-columns);
   }
 }

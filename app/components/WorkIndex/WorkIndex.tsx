@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { FIRST_PORTFOLIO_URL, allProjects } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { Frame } from "../Frame/Frame";
+import { FilmToggle, Screen } from "../Screen/Screen";
 import ui from "../ui.module.css";
 import styles from "./WorkIndex.module.css";
 
@@ -65,6 +65,7 @@ export function WorkIndex() {
               {t.work.throwbackLink}
             </a>
           </p>
+          <FilmToggle className={styles.toggle} />
         </div>
       }
     >
@@ -78,14 +79,7 @@ export function WorkIndex() {
             onPointerLeave={() => setPointed(null)}
           >
             <span className={styles.shot} data-active={i === active}>
-              <Image
-                src={p.images[0]!}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 54vw, 96vw"
-                priority={i === 0}
-                className={styles.image}
-              />
+              <Screen project={p} play={i === active} priority={i === 0} />
             </span>
             <span className={styles.caption}>
               <span>{p.title}</span>

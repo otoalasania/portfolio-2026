@@ -207,7 +207,7 @@ export function Shell({ weather }: { weather: Weather | null }) {
         </div>
       </header>
 
-      <div className={styles.strip} data-tint={pathname === "/"}>
+      <div className={styles.strip}>
         <Place weather={weather} />
         <Clock />
         <Switches onTheme={switchTheme} />

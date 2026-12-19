@@ -36,17 +36,14 @@ export type Project = {
   href: string;
   secondaryHref?: string;
   stack: string[];
-  images: string[];
   side?: boolean;
   field: keyof (typeof translations)["en"]["work"]["fields"];
-  tint: string;
 };
 
 const projects: Project[] = [
   {
     slug: "jobtrack",
     field: "jobSearch",
-    tint: "#1d4d6b",
     title: "JobTrack",
     year: 2026,
     period: "2026",
@@ -70,17 +67,10 @@ const projects: Project[] = [
       "Playwright",
       "GitHub Actions",
     ],
-    images: [
-      "/assets/screenshots/jobtrack/jobtrack-1.webp",
-      "/assets/screenshots/jobtrack/jobtrack-2.webp",
-      "/assets/screenshots/jobtrack/jobtrack-3.webp",
-      "/assets/screenshots/jobtrack/jobtrack-4.webp",
-    ],
   },
   {
     slug: "white-square",
     field: "realEstate",
-    tint: "#34404d",
     title: "White Square",
     year: 2026,
     period: "2026",
@@ -101,16 +91,10 @@ const projects: Project[] = [
       "Puppeteer",
       "in-house CMS",
     ],
-    images: [
-      "/assets/screenshots/w2/w2ge-1.webp",
-      "/assets/screenshots/w2/w2ge-2.webp",
-      "/assets/screenshots/w2/w2ge-3.webp",
-    ],
   },
   {
     slug: "digital-academy",
     field: "education",
-    tint: "#2c4a12",
     title: "Digital Academy / XPUP",
     year: 2025,
     period: "2025–present",
@@ -120,16 +104,10 @@ const projects: Project[] = [
     href: "https://xpup.com",
     secondaryHref: "https://digitaledu.ge",
     stack: ["Next.js", "TypeScript", "in-house CMS", "TBC and BOG installment payments"],
-    images: [
-      "/assets/screenshots/academy/academy-1.webp",
-      "/assets/screenshots/academy/academy-2.webp",
-      "/assets/screenshots/academy/academy-3.webp",
-    ],
   },
   {
     slug: "maqro-city",
     field: "realEstate",
-    tint: "#12294b",
     title: "Maqro City Tbilisi",
     year: 2025,
     period: "2025–2026",
@@ -149,16 +127,10 @@ const projects: Project[] = [
       "pdf.js",
       "in-house CMS",
     ],
-    images: [
-      "/assets/screenshots/maqro-city/maqro-city-1.webp",
-      "/assets/screenshots/maqro-city/maqro-city-2.webp",
-      "/assets/screenshots/maqro-city/maqro-city-3.webp",
-    ],
   },
   {
     slug: "namr-gov",
     field: "government",
-    tint: "#46502c",
     title: "National Agency of Mineral Resources",
     year: 2022,
     period: "2022–2023",
@@ -168,12 +140,10 @@ const projects: Project[] = [
     languages: ["KA", "EN"],
     href: "https://www.namr.gov.ge/",
     stack: ["Next.js", "TypeScript", "Swiper", "AOS", "in-house CMS"],
-    images: ["/assets/screenshots/namr/namr-1.webp"],
   },
   {
     slug: "efes-georgia",
     field: "drinks",
-    tint: "#1b2fa0",
     title: "Efes Georgia",
     year: 2022,
     period: "2022–2024",
@@ -183,12 +153,10 @@ const projects: Project[] = [
     languages: ["EN", "KA"],
     href: "https://efesgeorgia.com/",
     stack: ["Next.js 12", "TypeScript", "Swiper", "in-house CMS"],
-    images: ["/assets/screenshots/efes/efes-1.webp"],
   },
   {
     slug: "maqro",
     field: "realEstate",
-    tint: "#24442f",
     title: "Maqro",
     year: 2025,
     period: "2025–2026",
@@ -207,12 +175,10 @@ const projects: Project[] = [
       "Swiper",
       "in-house CMS",
     ],
-    images: ["/assets/screenshots/maqro/maqro-1.webp"],
   },
   {
     slug: "maqro-promo",
     field: "realEstate",
-    tint: "#1f5468",
     title: "Maqro City Promo",
     year: 2025,
     period: "2025",
@@ -230,12 +196,10 @@ const projects: Project[] = [
       "Swiper",
       "in-house CMS",
     ],
-    images: ["/assets/screenshots/maqro-promo/maqro-promo-1.webp"],
   },
   {
     slug: "healthy-water",
     field: "drinks",
-    tint: "#566519",
     title: "Healthy Water",
     year: 2022,
     period: "2022–2026",
@@ -245,12 +209,10 @@ const projects: Project[] = [
     languages: ["KA", "EN"],
     href: "https://healthywater.ge/",
     stack: ["Next.js 12", "TypeScript", "in-house CMS"],
-    images: ["/assets/screenshots/healthy-water/healthy-water-1.webp"],
   },
   {
     slug: "nabeghlavi",
     field: "drinks",
-    tint: "#8a3a26",
     title: "Nabeghlavi",
     year: 2022,
     period: "2022–2024",
@@ -260,7 +222,6 @@ const projects: Project[] = [
     languages: ["KA", "EN"],
     href: "https://nabeghlavi.ge/history",
     stack: ["Next.js 12", "TypeScript", "AOS", "Swiper", "in-house CMS"],
-    images: ["/assets/screenshots/nabegh/nabegh-1.webp"],
   },
 ];
 
