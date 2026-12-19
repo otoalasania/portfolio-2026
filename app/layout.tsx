@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import { Providers } from "./components/Providers";
 import { rootMetadata } from "./lib/seo";
 import { themeScript } from "./lib/theme";
 import styles from "./layout.module.css";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+const SATOSHI_CSS = "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -32,10 +29,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} ${styles.html}`}
+      className={`${geistMono.variable} ${styles.html}`}
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={SATOSHI_CSS} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={styles.body}>
