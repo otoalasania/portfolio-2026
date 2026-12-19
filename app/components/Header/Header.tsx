@@ -33,7 +33,7 @@ export function Header() {
   }
 
   return (
-    <div id="top" className={styles.bar}>
+    <div className={styles.bar}>
       <button
         type="button"
         onClick={() => setLocale(locale === "en" ? "es" : "en")}

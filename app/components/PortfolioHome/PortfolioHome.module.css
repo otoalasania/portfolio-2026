@@ -13,11 +13,12 @@
   padding-left: max(var(--page-gutter), env(safe-area-inset-left));
   padding-right: max(var(--page-gutter), env(safe-area-inset-right));
   padding-top: var(--space-10);
-  padding-bottom: 160px;
+  padding-bottom: 0;
 }
 
 .detail {
   max-width: 880px;
+  padding-bottom: var(--space-20);
 }
 
 :global(:root[data-neurosis="drop"]) .content img {

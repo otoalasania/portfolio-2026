@@ -43,7 +43,11 @@ export function Profile() {
   const { t } = useLocale();
 
   return (
-    <motion.div className={styles.wrapper} initial="hidden" animate="visible" variants={staggerContainer}>
+    <motion.div className={styles.wrapper} initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      variants={staggerContainer}
+    >
       <div className={styles.identity}>
         <motion.div variants={staggerItem}>
           <CvCat label={profile.name}>
@@ -60,7 +64,7 @@ export function Profile() {
         </motion.div>
 
         <motion.div className={styles.nameRow} variants={staggerItem}>
-          <h1 className={styles.name}>{profile.name}</h1>
+          <p className={styles.name}>{profile.name}</p>
           <VerifiedBadge width={20} height={20} role="img" aria-label={t.profile.verified} />
         </motion.div>
         <motion.p className={styles.role} variants={staggerItem}>
