@@ -28,6 +28,7 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-
 - An index card sits top left on every page; the rest of the screen is the stage. Details in `DESIGN_SYSTEM.md`.
 - Tokens live in `app/globals.css`: `--page*` (follows the theme), `--card*` (always light), `--text-*`, `--space-N`, `--ease`. Breakpoints: 640px and 1024px only.
 - **Geist Mono** (`next/font`) is the only font. Uppercase for rows and labels, sentence case for sentences.
+- Dark theme is the default. About, Personal and Contact have a photo `Backdrop`; keep its credit line.
 - `ui.row` (`app/components/ui.module.css`) is the shared list line with the wiping highlight.
 - Projects are shown as real recordings of the live sites in `public/media/[slug]/` (`film.mp4` 1920x1080, `poster.webp` = its first frame, `phone-1.webp`, `phone-2.webp`), through `app/components/Screen`. Never invent or mock content in them.
 
@@ -40,6 +41,7 @@ Large screens scale the whole page with `html { zoom: var(--page-zoom) }` (1.1, 
 - Pages: `/` (Home), `/work`, `/about`, `/personal`, `/contact`. Each renders one component built on `Frame`. The root layout holds `Shell` (card and top strip), `SmoothScroll` and the toasts. `Providers.tsx` holds `MotionConfig` and `LocaleProvider`.
 - `/work/[slug]` is a direct page, and a sheet through `app/@modal/(.)work` on client navigation. `app/@modal/[...catchAll]` empties the slot on other pages.
 - **Copy** is in `translations.ts`, **structure** in `app/data.ts`. Projects match by slug, experience by `id`. Change both sides together.
+- **Home** is `app/components/Reel`: a WebGL2 film strip on desktop, native scroll-snap on touch, reduced motion or no WebGL.
 - **Films** play only while active and visible, never with reduced motion; `app/lib/film.ts` holds the shared pause state.
 - **i18n** is a React context (`useLocale()`), not routing. Metadata is English only (`app/lib/seo.ts`).
 - **Smooth scroll**: Lenis for mouse and trackpad only; touch and reduced motion stay native. Inner scrollers need `data-lenis-prevent`.

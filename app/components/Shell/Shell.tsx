@@ -12,6 +12,7 @@ import { toggleTheme } from "../../lib/theme";
 import { useClientValue } from "../../lib/useClientValue";
 import type { Weather, WeatherKind } from "../../lib/weather";
 import { CloudIcon, FogIcon, PartlyCloudyIcon, RainIcon, SnowIcon, StormIcon, SunIcon } from "../icons";
+import { Scramble } from "../Scramble/Scramble";
 import ui from "../ui.module.css";
 import styles from "./Shell.module.css";
 
@@ -143,7 +144,7 @@ export function Shell({ weather }: { weather: Weather | null }) {
                   aria-current={pathname === page.href ? "page" : undefined}
                   onClick={() => setOpenOn(null)}
                 >
-                  {t.nav[page.id]}
+                  <Scramble text={t.nav[page.id]} />
                 </Link>
               );
             })}

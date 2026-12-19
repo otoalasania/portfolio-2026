@@ -1,0 +1,76 @@
+.reel {
+  position: relative;
+  margin: 0 calc(var(--inset) * -1);
+}
+
+.strip {
+  --side: calc((100vw / var(--page-zoom) - var(--tile)) / 2);
+  display: flex;
+  gap: var(--gap);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: var(--side);
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.tile {
+  flex: none;
+  width: var(--tile);
+  scroll-snap-align: center;
+}
+
+.tile a {
+  display: block;
+}
+
+.picture {
+  display: block;
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+.picture[data-active="true"] {
+  filter: none;
+  opacity: 1;
+}
+
+.canvas {
+  position: absolute;
+  inset: -56px 0;
+  width: 100%;
+  height: calc(100% + 112px);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.reel[data-live="true"] {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.reel[data-live="true"][data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.reel[data-live="true"] .canvas {
+  opacity: 1;
+}
+
+.reel[data-live="true"] .strip {
+  visibility: hidden;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .picture {
+    transition:
+      filter 0.5s ease,
+      opacity 0.5s ease;
+  }
+}

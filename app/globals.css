@@ -29,7 +29,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   --page: light-dark(#d5d7d9, #0b0b0c);
   --page-ink: light-dark(#0b0b0c, #f1f1f1);
@@ -115,8 +115,11 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
+:root:has([data-backdrop]) {
+  --page: #0b0b0c;
+  --page-ink: #ffffff;
+  --page-soft: #d3d5d8;
+  --page-line: rgba(255, 255, 255, 0.4);
 }
 
 @media (prefers-reduced-motion: no-preference) {

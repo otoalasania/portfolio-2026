@@ -10,6 +10,7 @@ export function Personal() {
 
   return (
     <Frame
+      backdrop="personal"
       side={
         <section className={ui.block}>
           <h1 className={ui.label}>{t.personal.title}</h1>

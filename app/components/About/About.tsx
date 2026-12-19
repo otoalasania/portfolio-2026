@@ -14,6 +14,7 @@ export function About() {
 
   return (
     <Frame
+      backdrop="about"
       side={
         <section className={ui.block}>
           <div className={styles.identity}>

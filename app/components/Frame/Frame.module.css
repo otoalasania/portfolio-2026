@@ -21,10 +21,27 @@
   padding: 0 var(--inset);
 }
 
+.stage:first-child {
+  padding-top: calc(var(--card-height) + var(--inset) * 2);
+}
+
+.credit {
+  flex: 1 0 100%;
+  padding-bottom: var(--space-3);
+  text-transform: none;
+  color: var(--page-soft);
+}
+
+.source {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .colophon {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-4);
+  margin-top: auto;
   padding: var(--space-6) calc(var(--inset) + 6px) calc(var(--space-3) + env(safe-area-inset-bottom));
   text-transform: uppercase;
 }
@@ -52,7 +69,8 @@
     padding-bottom: 0;
   }
 
-  .stage {
+  .stage,
+  .stage:first-child {
     grid-area: 1 / 2 / 3 / 3;
     padding: var(--strip-height) var(--inset) var(--inset) 0;
   }
@@ -60,10 +78,12 @@
   .colophon {
     grid-area: 2 / 1;
     align-self: end;
+    margin-top: 0;
     padding: var(--space-4) calc(var(--inset) + 6px) calc(var(--inset) - 6px);
   }
 
   .frame[data-variant="screen"] {
+    position: relative;
     height: var(--screen);
     min-height: 620px;
   }

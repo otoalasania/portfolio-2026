@@ -1,0 +1,70 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #0b0b0c;
+}
+
+.drift {
+  position: absolute;
+  inset: -12px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.backdrop[data-name="about"] .image {
+  object-position: 49% 0;
+}
+
+.backdrop[data-name="personal"] .image {
+  object-position: 66% 100%;
+}
+
+.backdrop[data-name="contact"] .image {
+  object-position: 62% 50%;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0b0b0c;
+  opacity: 0.42;
+}
+
+:root[data-theme="light"] .backdrop::after {
+  opacity: 0.1;
+}
+
+@media (max-width: 1023px) {
+  .backdrop::after {
+    opacity: 0.58;
+  }
+
+  :root[data-theme="light"] .backdrop::after {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop::after {
+    transition: opacity 0.8s ease;
+  }
+
+  .drift {
+    transition: transform 1.2s var(--ease);
+  }
+
+  .image {
+    animation: settle 1.8s var(--ease);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+}

@@ -1,6 +1,41 @@
+.list {
+  --line: 33px;
+  position: relative;
+  isolation: isolate;
+  background: var(--page);
+}
+
 .row {
+  display: grid;
   grid-template-columns: 4ch minmax(0, 1.5fr) minmax(0, 1fr);
-  padding-block: 7px;
+  gap: var(--space-3);
+  align-items: center;
+  height: var(--line);
+  padding: 0 6px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row:hover > span:nth-child(2) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
 }
 
 .note {
@@ -9,9 +44,14 @@
   color: var(--page-soft);
 }
 
+.toggle {
+  margin: var(--space-4) 0 0;
+  color: var(--page-soft);
+}
+
 .plates {
   display: grid;
-  gap: var(--space-5) var(--inset);
+  gap: var(--space-5);
 }
 
 .plate {
@@ -20,18 +60,8 @@
 }
 
 .shot {
-  filter: grayscale(1);
-  opacity: 0.35;
-}
-
-.shot[data-active="true"] {
-  filter: none;
-  opacity: 1;
-}
-
-.toggle {
-  margin: var(--space-4) 0 0;
-  color: var(--page-soft);
+  filter: grayscale(calc(1 - var(--grown, 1)));
+  opacity: calc(0.45 + 0.55 * var(--grown, 1));
 }
 
 .caption {
@@ -48,28 +78,27 @@
 }
 
 @media (min-width: 1024px) {
-  .row {
-    padding-block: 2px;
+  .list {
+    --line: 20px;
   }
 
   .plates {
-    gap: var(--space-8);
-    padding-bottom: var(--space-8);
+    --plate-height: calc((100vw / var(--page-zoom) - var(--column) - var(--inset)) * 9 / 16);
+    gap: var(--inset);
+    padding-bottom: calc(var(--screen) - var(--strip-height) - var(--plate-height) - var(--inset));
+  }
+
+  .plate {
+    display: block;
+  }
+
+  .shot {
+    display: block;
+    transform: translateY(var(--lift, 0)) scale(var(--size, 1));
+    transform-origin: 100% 0;
   }
 
   .caption {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .shot {
-    transition:
-      filter 0.5s ease,
-      opacity 0.5s ease;
+    display: none;
   }
 }

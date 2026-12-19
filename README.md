@@ -30,10 +30,10 @@ projects, my stack and a contact form.
 
 - **Index card.** A white card stays in the corner of every page with the
   navigation, my availability and my email. Everything else happens beside it.
-- **Selected work.** The home page fits one screen. Each project fills the
-  stage with a short screen recording of the real, live site.
-- **Work index.** All projects in one list that follows the scroll position.
-  Only the current project plays, in full color.
+- **Selected work.** The home page is a film strip of real screen recordings
+  that bends as you drag it, drawn with plain WebGL.
+- **Work index.** Projects grow from small to full size as you scroll, and a
+  bar slides down the list with them.
 - **Project sheets.** Every project has its own page at `/work/[slug]`. When
   you open one from another page it slides in beside the card (Next.js
   intercepting routes), with Esc to close and Previous/Next between projects.
@@ -42,7 +42,7 @@ projects, my stack and a contact form.
   a still image when "reduce motion" is on, plus real phone screenshots.
 - **English and Spanish.** All copy lives in one translations file. The site
   picks the visitor's language from the browser and remembers their choice.
-- **Light and dark theme.** Follows the system by default, with a toggle that
+- **Light and dark theme.** Dark by default, with a toggle that
   fades the colors and is applied before first paint, so there's
   no flash.
 - **Contact form.** A server action sends messages through Resend, with a

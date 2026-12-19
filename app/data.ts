@@ -248,6 +248,30 @@ export function findProject(slug: string) {
   return null;
 }
 
+export const backdrops = {
+  about: {
+    credit: "Half armor, Milan, c. 1590",
+    source: "Cleveland Museum of Art",
+    href: "https://clevelandart.org/art/1996.299",
+  },
+  personal: {
+    credit: "Two wrestlers, Japan, 1800s",
+    source: "Cleveland Museum of Art",
+    href: "https://clevelandart.org/art/1947.661",
+  },
+  contact: {
+    credit: "Postiguet, Alicante",
+    source: "acediscovery, CC BY 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Playa-del-Postiguet-Beach-Alicante.jpg",
+  },
+};
+
+export type BackdropName = keyof typeof backdrops;
+
+export const contactReasons = ["role", "project", "other"] as const;
+
+export type ContactReason = (typeof contactReasons)[number];
+
 export const socials = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
   { label: "GitHub", value: "@otoalasania", href: "https://github.com/otoalasania" },

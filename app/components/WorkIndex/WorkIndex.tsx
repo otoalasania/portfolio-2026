@@ -4,33 +4,60 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FIRST_PORTFOLIO_URL, allProjects } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
+import { cssRect } from "../../lib/pageZoom";
 import { Frame } from "../Frame/Frame";
 import { FilmToggle, Screen } from "../Screen/Screen";
 import ui from "../ui.module.css";
 import styles from "./WorkIndex.module.css";
 
+const SMALLEST = 0.3;
+
 export function WorkIndex() {
   const { t } = useLocale();
   const stageRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(0);
-  const [pointed, setPointed] = useState<number | null>(null);
-  const active = pointed ?? inView;
+  const barRef = useRef<HTMLSpanElement>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const wide = window.matchMedia("(min-width: 1024px)");
+    let frame = 0;
+
     function update() {
-      const plates = Array.from(stageRef.current?.children ?? []);
-      const root = document.documentElement;
-      const range = root.scrollHeight - window.innerHeight;
-      const line = range > 0 ? (window.scrollY / range) * window.innerHeight : 0;
-      const index = plates.findIndex((plate) => plate.getBoundingClientRect().bottom >= line);
-      setInView(index === -1 ? plates.length - 1 : index);
+      frame = 0;
+      const plates = Array.from(stage!.children).filter((el): el is HTMLElement => el instanceof HTMLElement);
+      const rects = plates.map((plate) => cssRect(plate));
+      const first = rects[0]!;
+      const second = rects[1]!;
+      const pitch = second.y - first.y;
+      const line = wide.matches ? parseFloat(getComputedStyle(stage!.parentElement!).paddingTop) : first.height * 0.6;
+      const position = Math.min(Math.max((line - first.y) / pitch, 0), plates.length - 1);
+
+      let lift = 0;
+      plates.forEach((plate, i) => {
+        const grown = Math.min(Math.max(1 + position - i, 0), 1);
+        plate.style.setProperty("--grown", grown.toFixed(4));
+        const size = SMALLEST + (1 - SMALLEST) * grown;
+        plate.style.setProperty("--size", size.toFixed(4));
+        plate.style.setProperty("--lift", `${(-lift * 100).toFixed(2)}%`);
+        lift += 1 - size;
+      });
+      if (barRef.current) barRef.current.style.transform = `translateY(${position * 100}%)`;
+      setActive(Math.round(position));
     }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 
@@ -40,25 +67,25 @@ export function WorkIndex() {
       side={
         <div>
           <h1 className={ui.hidden}>{t.work.title}</h1>
-          <ul onPointerLeave={() => setPointed(null)}>
-            {allProjects.map((p, i) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/work/${p.slug}`}
-                  className={`${ui.row} ${styles.row}`}
-                  data-active={i === active}
-                  data-project-card={p.slug}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setPointed(i)}
-                  onFocus={() => setPointed(i)}
-                  onBlur={() => setPointed(null)}
-                >
-                  <span>{p.year}</span>
-                  <span>{p.title}</span>
-                  <span>{t.work.fields[p.field]}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.list}>
+            <ul>
+              {allProjects.map((p, i) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/work/${p.slug}`}
+                    className={styles.row}
+                    data-active={i === active}
+                    data-project-card={p.slug}
+                  >
+                    <span>{p.year}</span>
+                    <span>{p.title}</span>
+                    <span>{t.work.fields[p.field]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <span ref={barRef} className={styles.bar} aria-hidden="true" />
+          </div>
           <p className={styles.note}>
             {t.work.closingNote} {t.work.throwbackBefore}{" "}
             <a href={FIRST_PORTFOLIO_URL} target="_blank" rel="noopener noreferrer" className={ui.link}>
@@ -71,14 +98,8 @@ export function WorkIndex() {
     >
       <div ref={stageRef} className={styles.plates}>
         {allProjects.map((p, i) => (
-          <Link
-            key={p.slug}
-            href={`/work/${p.slug}`}
-            className={styles.plate}
-            onPointerEnter={(e) => e.pointerType === "mouse" && setPointed(i)}
-            onPointerLeave={() => setPointed(null)}
-          >
-            <span className={styles.shot} data-active={i === active}>
+          <Link key={p.slug} href={`/work/${p.slug}`} className={styles.plate} tabIndex={-1} aria-hidden="true">
+            <span className={styles.shot}>
               <Screen project={p} play={i === active} priority={i === 0} />
             </span>
             <span className={styles.caption}>

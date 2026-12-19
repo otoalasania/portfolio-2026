@@ -56,6 +56,7 @@
 }
 
 .stack {
+  columns: 2;
   text-transform: uppercase;
 }
 
@@ -65,13 +66,13 @@
     justify-content: flex-start;
   }
 
-  .section {
-    grid-template-columns: 2fr 3fr;
-  }
 }
 
 @media (min-width: 1024px) {
   .lists {
+    width: calc(27vw / var(--page-zoom));
+    min-width: 300px;
+    margin-left: auto;
     padding-top: calc(var(--card-height) + var(--inset) * 2 - var(--strip-height) + var(--space-3));
   }
 }

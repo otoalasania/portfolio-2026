@@ -62,17 +62,16 @@ export function Screen({
 
   return (
     <span className={styles.screen}>
-      <span className={styles.glass}>
-        <Image
-          src={`/media/${project.slug}/poster.webp`}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 54vw, 96vw"
-          priority={priority}
-          className={styles.poster}
-        />
-        {mounted && play && !reduce && <Film src={`/media/${project.slug}/film.mp4`} />}
-      </span>
+      <Image
+        src={`/media/${project.slug}/poster.webp`}
+        alt={alt}
+        fill
+        sizes="(min-width: 1024px) 58vw, 96vw"
+        priority={priority}
+        draggable={false}
+        className={styles.poster}
+      />
+      {mounted && play && !reduce && <Film src={`/media/${project.slug}/film.mp4`} />}
     </span>
   );
 }
