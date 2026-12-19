@@ -16,7 +16,7 @@ Frontend developer portfolio. Built with Next.js, React and TypeScript.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-hero-dark.jpg">
-  <img alt="Portfolio home page: a giant name with a glass drop bending the letters" src=".github/assets/screenshot-hero-light.jpg">
+  <img alt="Portfolio home page: an index card, a project list and a large screenshot" src=".github/assets/screenshot-hero-light.jpg">
 </picture>
 
 ## About
@@ -28,34 +28,25 @@ projects, my stack and a contact form.
 
 ## Highlights
 
-- **Glass drop.** A 3D drop of liquid glass floats over my name and bends the
-  letters. It follows the cursor, shrinks into the dock on scroll and comes
-  back in the footer. It loads after the page, pauses offscreen and has a
-  static fallback.
-- **Liquid glass dock.** The dock refracts what's behind it in Chromium and
-  falls back to frosted glass in Safari and Firefox.
-- **Project cards.** Featured work sits in a fanned stack of screenshot
-  cards. Each card opens that project, and on phones they turn into a swipe
-  row.
+- **Index card.** A white card stays in the corner of every page with the
+  navigation, my availability and my email. Everything else happens beside it.
+- **Selected work.** The home page fits one screen. Hovering a project wipes
+  in its screenshot and color; it also moves on by itself and can be paused.
+- **Work index.** All projects in one list that follows the scroll position.
 - **Project sheets.** Every project has its own page at `/work/[slug]`. When
-  you open one from the home page it slides up as a sheet over the page
-  (Next.js intercepting routes), with focus trap, Esc to close and
-  Previous/Next between projects. A direct link opens it as a normal page.
-- **Project index.** Older projects are a compact list. Hovering a row shows a
-  floating screenshot preview; on touch screens rows open like an accordion.
-- **Interactive stack.** Every logo in the stack has its own click effect,
-  themed on the tool (the TypeScript logo shakes with an error and then finds
-  0 errors, the Jira logo moves a ticket to Done, and so on).
+  you open one from another page it slides in beside the card (Next.js
+  intercepting routes), with Esc to close and Previous/Next between projects.
+  A direct link opens it as a normal page.
 - **English and Spanish.** All copy lives in one translations file. The site
   picks the visitor's language from the browser and remembers their choice.
 - **Light and dark theme.** Follows the system by default, with a toggle that
-  fades every color over 1.2s and is applied before first paint, so there's
+  fades the colors and is applied before first paint, so there's
   no flash.
 - **Contact form.** A server action sends messages through Resend, with a
   honeypot field, a minimum fill time and a per-IP rate limit against spam.
 - **Small details.** A cat that steals the avatar to hand over the CV, a
   music clip that recolors the whole site to the beat (Web Audio analyser),
-  a handwritten signature that draws itself in the footer, and live weather
+  a handwritten signature that draws itself, and live weather
   for Alicante.
 - **SEO.** Generated Open Graph images for the home page and every project,
   plus sitemap and robots.
@@ -64,11 +55,11 @@ projects, my stack and a contact form.
 
 <table>
   <tr>
-    <td width="66%"><img alt="Project index with a hover preview" src=".github/assets/screenshot-work-light.jpg"></td>
+    <td width="66%"><img alt="Work page with the project list" src=".github/assets/screenshot-work-light.jpg"></td>
     <td width="34%"><img alt="Home page on a phone" src=".github/assets/screenshot-mobile-light.jpg"></td>
   </tr>
   <tr>
-    <td colspan="2"><img alt="Project sheet opened over the home page" src=".github/assets/screenshot-sheet-light.jpg"></td>
+    <td colspan="2"><img alt="Project sheet opened beside the card" src=".github/assets/screenshot-sheet-light.jpg"></td>
   </tr>
 </table>
 
@@ -80,12 +71,11 @@ projects, my stack and a contact form.
 | Language  | TypeScript                                                        |
 | Styling   | CSS Modules, CSS custom properties, `light-dark()` theme tokens   |
 | Animation | [Motion](https://motion.dev)                                      |
-| Fonts     | Satoshi via Fontshare, Geist Mono via `next/font`                 |
-| 3D        | three.js, React Three Fiber, drei                                 |
+| Font      | Geist Mono via `next/font`                                        |
 | Scroll    | [Lenis](https://lenis.darkroom.engineering)                       |
 | Signature | [tegaki](https://tegaki.ink) handwriting animation                |
 | Email     | [Resend](https://resend.com)                                      |
-| Data      | [Open-Meteo](https://open-meteo.com) for the footer weather      |
+| Data      | [Open-Meteo](https://open-meteo.com) for the live weather        |
 | Tooling   | ESLint, pnpm                                                      |
 
 ## Getting started
@@ -121,11 +111,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 app/
-  page.tsx                 home page → components/PortfolioHome
+  layout.tsx               card, top strip and toasts, shared by every page
+  page.tsx                 home page
+  work, about, personal, contact
   work/[slug]/             project page (direct visits)
   @modal/(.)work/[slug]/   project sheet (client navigation)
   actions/sendMessage.ts   contact form server action
-  components/              one folder per section, CSS Module next to each component
+  components/              one folder per page or part, CSS Module next to each component
   i18n/                    English and Spanish copy, locale provider
   lib/                     small stores, hooks, SEO and share-image helpers
   data.ts                  projects, links and other non-text data

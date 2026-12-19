@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude Code in this repo: Otar Alasania's portfolio, a single-page Next.js App Router site.
+Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-page Next.js App Router site.
 
 ## Owner's rules
 
@@ -21,27 +21,15 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a single-page 
 
 `pnpm dev`, `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`. There is no test suite. Run lint, typecheck and build after a change.
 
-**Lighthouse target: 90+ everywhere, mobile included**, measured on a production build. December 2026: mobile performance 95–99, desktop 100. If mobile drops below 90, simplify the glass on mobile first.
+**Lighthouse target: 90+ everywhere, mobile included**, measured on a production build. December 2026: 99–100 on mobile and desktop.
 
 ## Design system in short
 
-- Tokens live in `app/globals.css`: `--text-*` (fluid type), `--leading-*`, `--space-N` (N × 4px), `--space-section`, `--radius-*`, `--page-width` (1100px), `--page-gutter`. Don't hardcode values the scale covers.
-- `Section` (`app/components/ui.tsx`): title left, content right from 1024px (`split`), or `stacked`. The hero, footer and Work stage are full width. Breakpoints: 640px and 1024px only.
-- **Satoshi** (`--font-sans`) comes from the Fontshare API, linked in `app/layout.tsx`. Its license forbids the files in this public repo: **never add them**. "Satoshi Fallback" is Arial with matched metrics. **Geist Mono** uses `next/font`, for small metadata.
-- Glass is only for the drop and the dock.
-
-## 3D glass drop (`app/components/GlassDrop/`)
-
-- `GlassDrop` lazy loads `GlassScene` (three.js, React Three Fiber, drei) after page load, when idle. Used in the hero and, small, in the footer.
-- WebGL can't refract HTML, so `paintText` draws the same letters into a canvas texture, passed to `MeshTransmissionMaterial` as `buffer`. That avoids an extra render pass per frame. The real `<h1>` stays in the DOM.
-- The texture repaints on resize, font load and color changes only.
-- It follows a mouse, floats by itself on touch, and shrinks into the dock's first button over the hero's scroll (`app/lib/glassDrop.ts`). It stops rendering offscreen and uses lighter settings on mobile.
-- Fallbacks: no WebGL 2, lost context or an error shows a static CSS glass shape; reduced motion shows one still frame.
-
-## Dock (`app/components/Dock/`)
-
-- Always visible. Chromium bends the backdrop with an SVG displacement map (`GlassFilter.tsx`); Safari and Firefox get frosted blur; `prefers-reduced-transparency` gets a solid fill.
-- Once the drop lands, a glass bead marks the current section.
+- An index card sits top left on every page; the rest of the screen is the stage. Details in `DESIGN_SYSTEM.md`.
+- Tokens live in `app/globals.css`: `--page*` (follows the theme), `--card*` (always light), `--text-*`, `--space-N`, `--ease`. Breakpoints: 640px and 1024px only.
+- **Geist Mono** (`next/font`) is the only font. Uppercase for rows and labels, sentence case for sentences.
+- `ui.row` (`app/components/ui.module.css`) is the shared list line with the wiping highlight.
+- Each project has a flat `tint` in `app/data.ts`; white text must stay readable on it.
 
 ## Page zoom
 
@@ -49,15 +37,15 @@ Large screens scale the whole page with `html { zoom: var(--page-zoom) }` (1.1, 
 
 ## Music mode ("Neurosis")
 
-Playing the track in Personal recolors the site through `<html data-neurosis>` (`app/lib/neurosis.ts`), with three palettes in `globals.css`: lavender (`build`, `outro`), warm (`drop`) and cool (`peak`). Color only: nothing may move or reflow. The glass drop follows the palette.
+Playing the track in Personal recolors the site through `<html data-neurosis>` (`app/lib/neurosis.ts`), with three palettes in `globals.css`: lavender (`build`, `outro`), warm (`drop`) and cool (`peak`). Color only: nothing may move or reflow.
 
 ## Architecture
 
-- `app/page.tsx` renders `PortfolioHome`: Hero (with Header), Profile, Work, ProjectIndex, Experience, SideProjects, Stack, Personal, Contact, Footer, plus Dock, SmoothScroll and toasts. `Providers.tsx` holds `MotionConfig` and `LocaleProvider`.
-- `/work/[slug]` is a direct page, and a sheet through `app/@modal/(.)work` on client navigation.
+- Pages: `/` (Home), `/work`, `/about`, `/personal`, `/contact`. Each renders one component built on `Frame`. The root layout holds `Shell` (card and top strip), `SmoothScroll` and the toasts. `Providers.tsx` holds `MotionConfig` and `LocaleProvider`.
+- `/work/[slug]` is a direct page, and a sheet through `app/@modal/(.)work` on client navigation. `app/@modal/[...catchAll]` empties the slot on other pages.
 - **Copy** is in `translations.ts`, **structure** in `app/data.ts`. Projects match by slug, experience by `id`. Change both sides together.
 - **i18n** is a React context (`useLocale()`), not routing. Metadata is English only (`app/lib/seo.ts`).
-- **Smooth scroll**: Lenis for mouse and trackpad only; touch and reduced motion stay native. Inner scrollers need `data-lenis-prevent`. Jump with `scrollToSection()`.
+- **Smooth scroll**: Lenis for mouse and trackpad only; touch and reduced motion stay native. Inner scrollers need `data-lenis-prevent`.
 - **Contact** posts to `app/actions/sendMessage.ts` (Resend). Env: `RESEND_API_KEY`, optional `CONTACT_FROM_EMAIL`. Has a honeypot, a minimum fill time and a rate limit.
-- **Styling**: CSS Modules per component. No Tailwind or CSS-in-JS. **Animation**: `motion/react`, variants in `app/lib/motion.ts`.
-- **SVGs**: simple icons in `icons.tsx`; logos in `public/assets/svgs/`, imported through `@assets/*` (SVGR, set up for Turbopack and webpack).
+- **Styling**: CSS Modules per component. No Tailwind or CSS-in-JS. **Animation**: `motion/react`.
+- **SVGs**: weather and CV icons in `icons.tsx`; logos in `public/assets/svgs/`, imported through `@assets/*` (SVGR, set up for Turbopack and webpack).
