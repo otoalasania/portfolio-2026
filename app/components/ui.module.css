@@ -14,7 +14,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   margin-top: var(--section-gap, var(--space-section));
-  scroll-margin-top: var(--space-10);
+  scroll-margin-top: var(--space-16);
 }
 
 @media (min-width: 1024px) {

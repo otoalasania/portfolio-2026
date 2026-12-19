@@ -1,7 +1,7 @@
 .footer {
-  max-width: calc(var(--page-width) + var(--page-gutter) * 2);
-  margin: var(--space-20) auto 0;
-  padding: 0 var(--page-gutter) 160px;
+  margin-top: var(--space-section);
+  padding: 0 max(var(--page-gutter), env(safe-area-inset-right)) 104px
+    max(var(--page-gutter), env(safe-area-inset-left));
 }
 
 .signature {
@@ -18,20 +18,28 @@
   line-height: inherit;
 }
 
-.copyright {
-  margin-top: var(--space-6);
+.nameStage {
+  position: relative;
+  container-type: inline-size;
+  padding: var(--space-12) 0;
+}
+
+.name {
+  font-size: 17.2cqi;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
   text-align: center;
-  font-size: var(--text-sm);
-  font-weight: 400;
-  line-height: var(--leading-body);
-  color: var(--foreground-subdued);
+  white-space: nowrap;
+  color: var(--foreground);
 }
 
 .meta {
-  margin-top: var(--space-10);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  white-space: nowrap;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-4);
   font-family: var(--font-geist-mono), monospace;
   font-size: var(--text-xs);
   font-weight: 400;
@@ -45,4 +53,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+.metaItem:last-child {
+  justify-self: end;
 }

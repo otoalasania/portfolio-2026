@@ -102,7 +102,7 @@ export function Contact() {
           <label htmlFor={`${id}-message`} className={styles.visuallyHidden}>
             {t.contact.messageLabel}
           </label>
-          <textarea {...fieldProps("message")} rows={5} maxLength={5000} className={styles.textarea} />
+          <textarea {...fieldProps("message")} rows={5} maxLength={5000} data-lenis-prevent className={styles.textarea} />
           {fieldError("message")}
         </div>
 

@@ -9,6 +9,7 @@ import { Personal } from "../Personal/Personal";
 import { Contact } from "../Contact/Contact";
 import { Footer } from "../Footer/Footer";
 import { Dock } from "../Dock/Dock";
+import { SmoothScroll } from "../SmoothScroll";
 import { ToastRegion } from "../Toast/Toast";
 import { NeurosisToast } from "../NeurosisToast/NeurosisToast";
 import { CvToast } from "../CvToast/CvToast";
@@ -32,6 +33,7 @@ export default function PortfolioHome() {
       </main>
       <Footer />
 
+      <SmoothScroll />
       <Dock />
       <ToastRegion>
         <NeurosisToast />

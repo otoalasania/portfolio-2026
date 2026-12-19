@@ -15,7 +15,7 @@ const weatherIcons: Record<WeatherKind, () => React.JSX.Element> = {
   snow: SnowIcon,
 };
 
-export function FooterMeta({ weather }: { weather: Weather | null }) {
+export function FooterMeta({ weather, year }: { weather: Weather | null; year: number }) {
   const { t } = useLocale();
   const WeatherIcon = weather ? weatherIcons[weather.kind] : null;
 
@@ -25,12 +25,15 @@ export function FooterMeta({ weather }: { weather: Weather | null }) {
         <PinIcon />
         {t.footer.location}
       </span>
-      {weather && WeatherIcon && (
-        <span className={styles.metaItem}>
-          <WeatherIcon />
-          {weather.temperatureC}°C
-        </span>
-      )}
+      <span className={styles.copyright}>© {year}</span>
+      <span className={styles.metaItem}>
+        {weather && WeatherIcon && (
+          <>
+            <WeatherIcon />
+            {weather.temperatureC}°C
+          </>
+        )}
+      </span>
     </div>
   );
 }

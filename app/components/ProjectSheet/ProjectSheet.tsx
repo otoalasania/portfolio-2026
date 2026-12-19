@@ -82,6 +82,7 @@ export function ProjectSheet({ children }: { children: React.ReactNode }) {
           <motion.div
             key="overlay"
             className={styles.overlay}
+            data-lenis-prevent
             onClick={close}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -98,6 +99,7 @@ export function ProjectSheet({ children }: { children: React.ReactNode }) {
             aria-labelledby={PROJECT_TITLE_ID}
             tabIndex={-1}
             className={styles.sheet}
+            data-lenis-prevent
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
