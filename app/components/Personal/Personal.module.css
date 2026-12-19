@@ -1,23 +1,15 @@
-.blurb {
-  max-width: 60ch;
-  font-size: var(--text-base);
-  font-weight: 400;
-  line-height: var(--leading-body);
-  color: var(--foreground-subdued);
-}
-
 .beltTag {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  color: var(--foreground);
+  font-weight: 500;
   cursor: pointer;
 }
 
 .beltTag:focus-visible {
-  outline: 2px solid var(--foreground-subdued);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
-  border-radius: var(--radius-xs);
 }
 
 .beltPop {
@@ -30,7 +22,7 @@
   width: 56px;
   height: 16px;
   padding-right: 6px;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius);
   background-color: var(--belt-fabric);
   background-image: repeating-linear-gradient(
     to bottom,
@@ -38,7 +30,7 @@
     var(--belt-stitch) 3px 4px
   );
   box-shadow:
-    0 0 0 1px var(--belt-outline),
+    0 0 0 1px rgba(0, 0, 0, 0.12),
     0 2px 4px rgba(0, 0, 0, 0.06);
 }
 
@@ -49,156 +41,136 @@
   width: 28px;
   height: 100%;
   padding-right: var(--space-1);
-  background: var(--color-black);
+  background: #000000;
 }
 
 .stripe {
   display: block;
   width: 2px;
   height: 100%;
-  background: var(--color-white);
+  background: #ffffff;
   transform-origin: top;
 }
 
 .player {
-  margin-top: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.playerRow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  overflow: hidden;
-  padding: var(--space-2);
-  border-radius: var(--radius-lg);
-  background: var(--player-panel);
+  display: grid;
+  gap: var(--inset);
 }
 
 .cover {
-  flex: none;
-  border-radius: var(--radius-sm);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.12),
-    0 6px 12px rgba(0, 0, 0, 0.04);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  border-radius: var(--radius);
+  background: #0c1c24;
 }
 
-.trackText {
-  min-width: 0;
-  flex: 1;
+.coverImage {
+  width: min(100%, 340px);
+  height: auto;
+  border-radius: var(--radius);
 }
 
-.trackTitle,
-.trackArtist {
-  overflow: hidden;
-  font-size: var(--text-base);
-  font-weight: 400;
-  line-height: var(--leading-body);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.panel {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-4) 6px;
 }
 
 .trackTitle {
-  color: var(--foreground);
-}
-
-.trackArtist {
-  color: var(--foreground-subdued);
-}
-
-.playButton {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  margin-right: var(--space-1);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--foreground);
-  cursor: pointer;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .playButton {
-    transition: background-color 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .playButton:hover {
-    background: var(--player-track);
-  }
-}
-
-.playButton:focus-visible,
-.spotifyLink:focus-visible {
-  outline: 2px solid var(--foreground-subdued);
-  outline-offset: 2px;
-}
-
-.progress {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: var(--player-track);
-}
-
-.progressFill {
-  display: block;
-  height: 100%;
-  background: var(--foreground);
-  transform-origin: left;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .progressFill {
-    transition: transform 0.25s linear;
-  }
-}
-
-.playerMeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  height: var(--space-5);
-  font-size: var(--text-sm);
+  font-size: var(--text-title);
   font-weight: 400;
-  line-height: var(--leading-snug);
-  color: var(--foreground-subdued);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.035em;
+}
+
+.soft {
+  color: var(--page-soft);
+}
+
+.hint {
+  max-width: 34ch;
+  margin-top: var(--space-5);
+}
+
+.moment {
+  grid-template-columns: 1fr auto;
+  padding-block: 7px;
 }
 
 .time {
   font-variant-numeric: tabular-nums;
 }
 
-.spotifyLink {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: -13px 0;
-  padding: 13px 0;
-  opacity: 0.5;
+.progress {
+  display: block;
+  height: 2px;
+  background: var(--page-line);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .spotifyLink {
-    transition: opacity 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-}
-
-.spotifyLink:hover,
-.spotifyLink:focus-visible {
-  opacity: 1;
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--page-ink);
+  transform-origin: left;
 }
 
 :global(:root[data-neurosis]) .progressFill {
   background: var(--neurosis-red);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding-top: var(--space-3);
+  text-transform: uppercase;
+}
+
+.play {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--page-ink);
+  color: var(--page);
+  text-transform: uppercase;
+}
+
+.spotify {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+}
+
+.spotify:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .moment:not([data-active="true"]):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .player {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    height: calc(var(--screen) - var(--strip-height) - var(--inset));
+    min-height: 560px;
+  }
+
+  .panel {
+    align-content: space-between;
+    padding: 0 0 0 var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progressFill {
+    transition: transform 0.25s linear;
+  }
 }

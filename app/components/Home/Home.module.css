@@ -1,0 +1,149 @@
+.side {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-4) 6px 0;
+}
+
+.caption {
+  display: none;
+}
+
+.role {
+  text-transform: uppercase;
+  color: var(--page-soft);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--on-tint);
+  min-height: calc(260px + 62vw);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+
+.layer[data-state="previous"] {
+  z-index: -2;
+}
+
+.layer[data-state="active"] {
+  z-index: -1;
+}
+
+.shot {
+  position: absolute;
+  inset: auto var(--inset) var(--inset);
+  aspect-ratio: 1600 / 917;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.image {
+  object-fit: cover;
+  object-position: top;
+}
+
+.index {
+  padding: var(--space-4) var(--inset);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px var(--space-2);
+}
+
+.heading {
+  font-size: inherit;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--on-tint-soft);
+}
+
+.pause {
+  margin: -12px -6px;
+  padding: 12px 6px;
+  text-transform: uppercase;
+}
+
+.row {
+  --fill: var(--on-tint);
+  --on-fill: #0b0b0c;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  padding-block: 6px;
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+}
+
+.all {
+  display: inline-block;
+  padding: var(--space-3) 6px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer[data-state="active"][data-still="false"] {
+    animation: wipe 1s var(--ease);
+  }
+
+  .layer[data-state="active"][data-still="false"] .image {
+    animation: settle 1.4s var(--ease);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .side {
+    height: 100%;
+    align-content: space-between;
+  }
+
+  .caption {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-4);
+    min-height: 66px;
+  }
+
+  .stage {
+    container-type: size;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .index {
+    padding: calc(var(--strip-height) + var(--space-5)) var(--inset) 0;
+  }
+
+  .row {
+    padding-block: 3px;
+  }
+
+  .shot {
+    aspect-ratio: auto;
+    height: min(57.3cqw, calc(100cqh - 252px - var(--inset)));
+  }
+}

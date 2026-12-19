@@ -1,9 +1,9 @@
 .region {
   position: fixed;
-  top: 24px;
-  left: 0;
-  right: 0;
-  z-index: 60;
+  right: var(--inset);
+  bottom: calc(var(--inset) + env(safe-area-inset-bottom));
+  left: var(--inset);
+  z-index: 90;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,18 +15,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--white-10);
-  background: var(--black-70);
-  padding: 6px var(--space-3);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: var(--text-xs);
-  line-height: var(--leading-snug);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-white);
-  backdrop-filter: blur(8px);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.12),
-    0 6px 12px rgba(0, 0, 0, 0.04);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--card-ink);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
 }

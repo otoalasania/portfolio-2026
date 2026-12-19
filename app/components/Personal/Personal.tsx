@@ -3,16 +3,23 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
 import { motion, useInView, type Variants } from "motion/react";
-import { Section } from "../ui";
+import { Frame } from "../Frame/Frame";
+import { ScrambleText } from "../ui";
 import SpotifyLogo from "@assets/svgs/logos/spotify.svg";
-import { PauseIcon, PlayIcon } from "../icons";
 import { personal } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
-import { markNeurosisEnded, setNeurosisBeat, setNeurosisPhase, type NeurosisPhase } from "../../lib/neurosis";
+import { markNeurosisEnded, setNeurosisBeat, setNeurosisPhase, useNeurosisPhase, type NeurosisPhase } from "../../lib/neurosis";
+import ui from "../ui.module.css";
 import styles from "./Personal.module.css";
 
 const { track, belt } = personal;
 const clipLength = track.end - track.start;
+const moments = [
+  { id: "build", at: 0 },
+  { id: "drop", at: track.moments.drop },
+  { id: "peak", at: track.moments.peak },
+  { id: "outro", at: track.moments.outro },
+] as const;
 
 function formatTime(seconds: number) {
   const s = Math.max(0, Math.floor(seconds));
@@ -192,38 +199,37 @@ function useNeurosis(audioRef: RefObject<HTMLAudioElement | null>) {
   return { connect, start, stop, finish };
 }
 
-function MusicPlayer() {
+function Player() {
   const { t } = useLocale();
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const neurosis = useNeurosis(audioRef);
+  const phase = useNeurosisPhase();
 
-  const reset = () => {
+  const playFrom = (time: number | null) => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.pause();
-    audio.currentTime = track.start;
-    setElapsed(0);
+    if (time !== null) audio.currentTime = track.start + time;
+    else if (audio.currentTime < track.start || audio.currentTime >= track.end) audio.currentTime = track.start;
+    neurosis.connect();
+    audio.play().catch(() => setPlaying(false));
   };
 
   const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-    if (audio.currentTime < track.start || audio.currentTime >= track.end) {
-      audio.currentTime = track.start;
-    }
-    neurosis.connect();
-    audio.play().catch(() => setPlaying(false));
+    if (audio.paused) playFrom(null);
+    else audio.pause();
   };
 
   const end = () => {
+    const audio = audioRef.current;
     neurosis.finish();
-    reset();
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = track.start;
+    setElapsed(0);
   };
 
   const onTimeUpdate = () => {
@@ -237,10 +243,10 @@ function MusicPlayer() {
   };
 
   return (
-    <div className={styles.player}>
+    <section className={styles.player} aria-labelledby="track-title">
       <audio
         ref={audioRef}
-        src={`${track.audio}#t=${track.start},${track.end}`}
+        src={track.audio}
         preload="none"
         onPlay={() => {
           setPlaying(true);
@@ -254,38 +260,54 @@ function MusicPlayer() {
         onTimeUpdate={onTimeUpdate}
       />
 
-      <div className={styles.playerRow}>
-        <Image src={track.cover} alt="" width={48} height={48} className={styles.cover} />
-        <div className={styles.trackText}>
-          <p className={styles.trackTitle}>{track.title}</p>
-          <p className={styles.trackArtist}>{track.artist}</p>
-        </div>
-        <motion.button
-          type="button"
-          className={styles.playButton}
-          onClick={toggle}
-          aria-label={playing ? t.personal.pause : t.personal.play}
-          aria-pressed={playing}
-          whileTap={{ scale: 0.92 }}
-          transition={{ type: "spring", stiffness: 400, damping: 20 }}
-        >
-          {playing ? <PauseIcon /> : <PlayIcon />}
-        </motion.button>
-        <span className={styles.progress} aria-hidden="true">
-          <span className={styles.progressFill} style={{ transform: `scaleX(${elapsed / clipLength})` }} />
-        </span>
+      <div className={styles.cover}>
+        <Image src={track.cover} alt="" width={300} height={300} priority className={styles.coverImage} />
       </div>
 
-      <div className={styles.playerMeta}>
-        <span className={styles.time}>
-          {formatTime(elapsed)} / {formatTime(clipLength)}
-        </span>
-        <a className={styles.spotifyLink} href={track.spotifyUrl} target="_blank" rel="noopener noreferrer">
-          {t.personal.listenOn}
-          <SpotifyLogo width={16} height={16} aria-hidden="true" />
-        </a>
+      <div className={styles.panel}>
+        <div>
+          <h2 id="track-title" className={styles.trackTitle} aria-label={track.title}>
+            <ScrambleText text={track.title} />
+          </h2>
+          <p className={styles.soft}>{track.artist}</p>
+          <p className={styles.hint}>{t.personal.musicHint}</p>
+        </div>
+
+        <ul aria-label={t.personal.momentsLabel}>
+          {moments.map((m) => (
+            <li key={m.id}>
+              <button
+                type="button"
+                className={`${ui.row} ${styles.moment}`}
+                data-active={playing && phase === m.id}
+                onClick={() => playFrom(m.at)}
+              >
+                <span>{t.personal.moments[m.id]}</span>
+                <span className={styles.time}>{formatTime(m.at)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div>
+          <span className={styles.progress} aria-hidden="true">
+            <span className={styles.progressFill} style={{ transform: `scaleX(${elapsed / clipLength})` }} />
+          </span>
+          <div className={styles.controls}>
+            <button type="button" className={styles.play} onClick={toggle}>
+              {playing ? t.personal.pause : t.personal.play}
+            </button>
+            <span className={styles.time}>
+              {formatTime(elapsed)} / {formatTime(clipLength)}
+            </span>
+            <a className={styles.spotify} href={track.spotifyUrl} target="_blank" rel="noopener noreferrer">
+              {t.personal.listenOn}
+              <SpotifyLogo width={16} height={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -293,13 +315,18 @@ export function Personal() {
   const { t } = useLocale();
 
   return (
-    <Section id="personal" title={t.personal.title}>
-      <p className={styles.blurb}>
-        {t.personal.blurbBefore} <BeltTag />
-        {t.personal.blurbAfter}
-      </p>
-
-      <MusicPlayer />
-    </Section>
+    <Frame
+      side={
+        <section className={ui.block}>
+          <h1 className={ui.label}>{t.personal.title}</h1>
+          <p className={ui.prose}>
+            {t.personal.blurbBefore} <BeltTag />
+            {t.personal.blurbAfter}
+          </p>
+        </section>
+      }
+    >
+      <Player />
+    </Frame>
   );
 }

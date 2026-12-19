@@ -1,13 +1,3 @@
-import {
-  PersonIcon,
-  BriefcaseIcon,
-  WindowIcon,
-  LayersIcon,
-  BoltIcon,
-  MailIcon,
-  GitHubIcon,
-  LinkedInIcon,
-} from "./components/icons";
 import type { translations } from "./i18n/translations";
 import VsCodeLogo from "@assets/svgs/logos/vscode.svg";
 import ClaudeCodeLogo from "@assets/svgs/logos/claudecode.svg";
@@ -69,11 +59,15 @@ export type Project = {
   stack: string[];
   images: string[];
   side?: boolean;
+  field: keyof (typeof translations)["en"]["work"]["fields"];
+  tint: string;
 };
 
 const projects: Project[] = [
   {
     slug: "jobtrack",
+    field: "jobSearch",
+    tint: "#1d4d6b",
     title: "JobTrack",
     year: 2026,
     period: "2026",
@@ -106,6 +100,8 @@ const projects: Project[] = [
   },
   {
     slug: "white-square",
+    field: "realEstate",
+    tint: "#34404d",
     title: "White Square",
     year: 2026,
     period: "2026",
@@ -134,6 +130,8 @@ const projects: Project[] = [
   },
   {
     slug: "digital-academy",
+    field: "education",
+    tint: "#2c4a12",
     title: "Digital Academy / XPUP",
     year: 2025,
     period: "2025–present",
@@ -151,6 +149,8 @@ const projects: Project[] = [
   },
   {
     slug: "maqro-city",
+    field: "realEstate",
+    tint: "#12294b",
     title: "Maqro City Tbilisi",
     year: 2025,
     period: "2025–2026",
@@ -178,6 +178,8 @@ const projects: Project[] = [
   },
   {
     slug: "namr-gov",
+    field: "government",
+    tint: "#46502c",
     title: "National Agency of Mineral Resources",
     year: 2022,
     period: "2022–2023",
@@ -191,6 +193,8 @@ const projects: Project[] = [
   },
   {
     slug: "efes-georgia",
+    field: "drinks",
+    tint: "#1b2fa0",
     title: "Efes Georgia",
     year: 2022,
     period: "2022–2024",
@@ -204,6 +208,8 @@ const projects: Project[] = [
   },
   {
     slug: "maqro",
+    field: "realEstate",
+    tint: "#24442f",
     title: "Maqro",
     year: 2025,
     period: "2025–2026",
@@ -226,6 +232,8 @@ const projects: Project[] = [
   },
   {
     slug: "maqro-promo",
+    field: "realEstate",
+    tint: "#1f5468",
     title: "Maqro City Promo",
     year: 2025,
     period: "2025",
@@ -247,6 +255,8 @@ const projects: Project[] = [
   },
   {
     slug: "healthy-water",
+    field: "drinks",
+    tint: "#566519",
     title: "Healthy Water",
     year: 2022,
     period: "2022–2026",
@@ -260,6 +270,8 @@ const projects: Project[] = [
   },
   {
     slug: "nabeghlavi",
+    field: "drinks",
+    tint: "#8a3a26",
     title: "Nabeghlavi",
     year: 2022,
     period: "2022–2024",
@@ -279,17 +291,14 @@ export const sideProjects = projects.filter((p) => p.side).sort((a, b) => b.year
 
 export const allProjects = [...featuredProjects, ...moreProjects, ...sideProjects];
 
-const heroCardPicks: { slug: ProjectSlug; image: number }[] = [
-  { slug: "white-square", image: 1 },
-  { slug: "digital-academy", image: 0 },
-  { slug: "digital-academy", image: 1 },
-  { slug: "maqro-city", image: 1 },
-];
+export const selectedProjects = [...featuredProjects, ...sideProjects];
 
-export const heroCards = heroCardPicks.map(({ slug, image }) => {
-  const project = projects.find((p) => p.slug === slug)!;
-  return { slug, image, title: project.title, src: project.images[image]! };
-});
+export const pages = [
+  { id: "work", href: "/work" },
+  { id: "about", href: "/about" },
+  { id: "personal", href: "/personal" },
+  { id: "contact", href: "/contact" },
+] as const;
 
 export function findProject(slug: string) {
   for (const group of [featuredProjects, moreProjects, sideProjects]) {
@@ -314,21 +323,11 @@ export const personal = {
 };
 
 export const socials = [
-  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: MailIcon },
-  { label: "GitHub", value: "@otoalasania", href: "https://github.com/otoalasania", icon: GitHubIcon },
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "GitHub", value: "@otoalasania", href: "https://github.com/otoalasania" },
   {
     label: "LinkedIn",
     value: "/in/oto-alasania",
     href: "https://www.linkedin.com/in/otar-alasania-437551217/",
-    icon: LinkedInIcon,
   },
 ];
-
-export const dock = [
-  { id: "top", icon: PersonIcon },
-  { id: "work", icon: WindowIcon },
-  { id: "experience", icon: BriefcaseIcon },
-  { id: "stack", icon: LayersIcon },
-  { id: "personal", icon: BoltIcon },
-  { id: "contact", icon: MailIcon },
-] as const;

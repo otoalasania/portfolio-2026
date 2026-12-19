@@ -1,51 +1,31 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 10000;
-  background: var(--black-70);
-  backdrop-filter: blur(8px);
+  z-index: 44;
+  background: color-mix(in srgb, var(--page) 78%, transparent);
 }
 
 .sheet {
   position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 10001;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 880px;
-  height: calc(100dvh / var(--page-zoom) - 24px);
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  background: var(--background);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.12),
-    0 6px 12px rgba(0, 0, 0, 0.04);
+  top: calc(var(--card-height) + var(--inset) * 2);
+  right: var(--inset);
+  bottom: var(--inset);
+  left: var(--inset);
+  z-index: 45;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-ink);
 }
 
 .sheet:focus {
   outline: none;
 }
 
-.scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: clip;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0 var(--space-4) env(safe-area-inset-bottom);
-}
-
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .sheet {
-    height: auto;
-    max-height: calc(100dvh / var(--page-zoom) - 48px);
-  }
-
-  .scroll {
-    padding: 0 var(--space-8);
+    top: var(--inset);
+    left: var(--column);
   }
 }

@@ -1,5 +1,5 @@
-import PortfolioHome from "./components/PortfolioHome/PortfolioHome";
+import { Home } from "./components/Home/Home";
 
-export default function Home() {
-  return <PortfolioHome />;
+export default function HomePage() {
+  return <Home />;
 }

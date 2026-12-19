@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import { Providers } from "./components/Providers";
+import { Shell } from "./components/Shell/Shell";
+import { SmoothScroll } from "./components/SmoothScroll";
+import { ToastRegion } from "./components/Toast/Toast";
+import { NeurosisToast } from "./components/NeurosisToast/NeurosisToast";
+import { CvToast } from "./components/CvToast/CvToast";
 import { rootMetadata } from "./lib/seo";
 import { themeScript } from "./lib/theme";
-import styles from "./layout.module.css";
+import { getWeather } from "./lib/weather";
 import "./globals.css";
-
-const SATOSHI_CSS = "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -19,29 +22,30 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   modal,
 }: Readonly<{
   children: React.ReactNode;
   modal: React.ReactNode;
 }>) {
+  const weather = await getWeather();
+
   return (
-    <html
-      lang="en"
-      className={`${geistMono.variable} ${styles.html}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={geistMono.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={SATOSHI_CSS} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={styles.body}>
+      <body>
         <Providers>
+          <Shell weather={weather} />
           {children}
           {modal}
+          <SmoothScroll />
+          <ToastRegion>
+            <NeurosisToast />
+            <CvToast />
+          </ToastRegion>
         </Providers>
       </body>
     </html>

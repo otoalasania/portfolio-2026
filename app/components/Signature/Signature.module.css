@@ -1,0 +1,14 @@
+.signature {
+  display: flex;
+  height: 60px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 48px;
+  line-height: 60px;
+  letter-spacing: normal;
+}
+
+.ink {
+  font-size: inherit;
+  line-height: inherit;
+}

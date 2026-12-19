@@ -1,0 +1,75 @@
+.row {
+  grid-template-columns: 4ch minmax(0, 1.5fr) minmax(0, 1fr);
+  padding-block: 7px;
+}
+
+.note {
+  padding: var(--space-5) 6px 0;
+  color: var(--page-soft);
+}
+
+.plates {
+  display: grid;
+  gap: var(--inset);
+}
+
+.plate {
+  display: grid;
+  border-radius: var(--radius);
+  color: var(--on-tint);
+}
+
+.plate:focus-visible {
+  outline-color: var(--page-ink);
+}
+
+.shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1600 / 917;
+  margin: var(--inset) var(--inset) 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.image {
+  object-fit: cover;
+  object-position: top;
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) calc(var(--inset) + 6px) var(--space-4);
+}
+
+.title,
+.role {
+  text-transform: uppercase;
+}
+
+.role {
+  color: var(--on-tint-soft);
+}
+
+@media (min-width: 640px) {
+  .caption {
+    grid-template-columns: 1fr 1.5fr auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .row {
+    padding-block: 3px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .image {
+    transition: transform 1.2s var(--ease);
+  }
+
+  .plate:hover .image {
+    transform: scale(1.03);
+  }
+}

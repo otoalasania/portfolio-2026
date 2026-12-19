@@ -1,0 +1,123 @@
+.identity {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.sign {
+  align-items: center;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.lists {
+  display: grid;
+  gap: var(--space-10);
+  padding: var(--space-4) 6px 0;
+}
+
+.heading {
+  padding-bottom: var(--space-3);
+  font-size: inherit;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--page-soft);
+}
+
+.jobs {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.job {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--page-line);
+}
+
+.jobHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  text-transform: uppercase;
+}
+
+.company {
+  padding-bottom: var(--space-3);
+  text-transform: uppercase;
+  color: var(--page-soft);
+}
+
+.soft {
+  color: var(--page-soft);
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-4);
+  border-top: 1px solid var(--page-line);
+  padding-top: var(--space-2);
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 0;
+  text-transform: uppercase;
+}
+
+.portrait {
+  aspect-ratio: 1;
+  background: url("/knight-light.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .portrait {
+    background-image: url("/knight-dark.png");
+  }
+}
+
+:root[data-theme="dark"] .portrait {
+  background-image: url("/knight-dark.png");
+}
+
+@media (min-width: 640px) {
+  .identity {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    min-height: calc(var(--screen) - var(--strip-height) - var(--inset));
+  }
+
+  .lists {
+    align-content: space-between;
+    padding: 0 0 6px;
+  }
+
+  .portrait {
+    position: sticky;
+    top: var(--strip-height);
+    height: calc(var(--screen) - var(--strip-height) - var(--inset));
+    width: 100%;
+    aspect-ratio: auto;
+    background-position: bottom right;
+  }
+}

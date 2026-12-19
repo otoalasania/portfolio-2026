@@ -1,129 +1,63 @@
-@font-face {
-  font-family: "Satoshi Fallback";
-  src: local("Arial");
-  ascent-override: 102.23%;
-  descent-override: 24.29%;
-  line-gap-override: 10.12%;
-  size-adjust: 98.8%;
+@property --page {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d5d7d9;
 }
 
-@property --beat {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
+@property --page-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0b0b0c;
 }
 
-@property --background {
+@property --page-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4c4f54;
+}
+
+@property --page-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b4b7ba;
+}
+
+@property --card {
   syntax: "<color>";
   inherits: true;
   initial-value: #ffffff;
 }
 
-@property --foreground {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #121212;
-}
-
-@property --foreground-subdued {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #737373;
-}
-
-@property --hover-surface {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #fafafa;
-}
-
-@property --divider {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ededed;
-}
-
-@property --player-panel {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f8f8f8;
-}
-
-@property --player-track {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(18, 18, 18, 0.1);
-}
-
-@property --input-bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f8f8f8;
-}
-
-@property --input-border {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f0f0f0;
-}
-
-@property --button-bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f2f2f2;
-}
-
-@property --button-bg-hover {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ebebeb;
-}
-
 :root {
   color-scheme: light dark;
 
-  --background: light-dark(#ffffff, #0d0d0d);
-  --foreground: light-dark(#121212, #ffffff);
-  --foreground-subdued: light-dark(#737373, #8f8f8f);
+  --page: light-dark(#d5d7d9, #0b0b0c);
+  --page-ink: light-dark(#0b0b0c, #f1f1f1);
+  --page-soft: light-dark(#4c4f54, #9a9da1);
+  --page-line: light-dark(#b4b7ba, #2b2c2e);
 
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-accent-online: #16bf5e;
+  --card: light-dark(#ffffff, #f1f1f1);
+  --card-ink: #0b0b0c;
+  --card-soft: #626469;
+  --card-line: #c9cbcd;
+  --card-fill: light-dark(#f0f1f2, #e2e3e4);
 
-  --hover-surface: light-dark(#fafafa, #141414);
-  --divider: light-dark(#ededed, #1f1f1f);
-  --player-panel: light-dark(#f8f8f8, #141414);
-  --player-track: light-dark(rgba(18, 18, 18, 0.1), rgba(255, 255, 255, 0.12));
+  --on-tint: #ffffff;
+  --on-tint-soft: rgba(255, 255, 255, 0.82);
+
   --belt-fabric: #1d4fb8;
   --belt-stitch: rgba(255, 255, 255, 0.14);
-  --belt-outline: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.24));
-  --input-bg: light-dark(#f8f8f8, #141414);
-  --input-border: light-dark(#f0f0f0, #1c1c1c);
-  --button-bg: light-dark(#f2f2f2, #1c1c1c);
-  --button-bg-hover: light-dark(#ebebeb, #212121);
-  --focus-ring: light-dark(rgba(18, 18, 18, 0.1), rgba(255, 255, 255, 0.1));
-
-  --neurosis-red: #ff1f3d;
-
-  --white-10: rgba(255, 255, 255, 0.1);
-  --white-15: rgba(255, 255, 255, 0.15);
-  --white-50: rgba(255, 255, 255, 0.5);
-  --white-60: rgba(255, 255, 255, 0.6);
-  --white-90: rgba(255, 255, 255, 0.9);
-
-  --black-70: rgba(0, 0, 0, 0.7);
-
-  --font-sans: "Satoshi", "Satoshi Fallback";
+  --neurosis-red: #d4102c;
+  --error: #b3142b;
 
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
-  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-sm: 0.8125rem;
+  --text-prose: 0.875rem;
+  --text-title: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
 
-  --leading-tight: 1.1;
-  --leading-snug: 1.35;
-  --leading-body: 1.5;
+  --leading-tight: 1.2;
+  --leading-row: 1.4;
+  --leading-prose: 1.55;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -135,27 +69,24 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-20: 80px;
-  --space-section: clamp(80px, 60px + 5vw, 136px);
 
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 20px;
-  --radius-full: 9999px;
+  --radius: 2px;
 
-  --page-width: 1100px;
-  --page-gutter: clamp(16px, 5vw, 32px);
+  --inset: 8px;
+  --card-height: 60px;
+  --strip-height: 40px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --page-zoom: 1;
+  --screen: calc(100svh / var(--page-zoom));
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
+@media (min-width: 1024px) {
+  :root {
+    --inset: 12px;
+    --card-height: 228px;
+    --card-width: clamp(400px, calc(36vw / var(--page-zoom)), 640px);
+    --column: calc(var(--card-width) + var(--inset) * 2);
+  }
 }
 
 @media (min-width: 1600px) {
@@ -176,111 +107,77 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    transition:
-      --background 1.2s ease,
-      --foreground 1.2s ease,
-      --foreground-subdued 1.2s ease,
-      --hover-surface 1.2s ease,
-      --divider 1.2s ease,
-      --player-panel 1.2s ease,
-      --player-track 1.2s ease,
-      --input-bg 1.2s ease,
-      --input-border 1.2s ease,
-      --button-bg 1.2s ease,
-      --button-bg-hover 1.2s ease;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 :root[data-neurosis] {
   color-scheme: light;
-  --background: #ebe7ff;
-  --foreground: #07090f;
-  --foreground-subdued: #3d3a66;
-  --hover-surface: #e0dbfb;
-  --divider: #cbc4f0;
-  --player-panel: #dcd5fa;
-  --player-track: rgba(7, 9, 15, 0.14);
-  --input-bg: #e0dbfb;
-  --input-border: #cbc4f0;
-  --button-bg: #dcd5fa;
-  --button-bg-hover: #cfc6f6;
-  --focus-ring: rgba(7, 9, 15, 0.12);
+  --page: #d9d2ff;
+  --page-ink: #07090f;
+  --page-soft: #3d3a66;
+  --page-line: #b6abea;
+  --card: #f8f6ff;
 }
 
 :root[data-neurosis="drop"] {
-  --background: #ffe3d9;
-  --foreground-subdued: #a3162f;
-  --hover-surface: #fbd5c8;
-  --divider: #f2b9a8;
-  --player-panel: #f9cfc1;
-  --input-bg: #fbd5c8;
-  --input-border: #f2b9a8;
-  --button-bg: #f9cfc1;
-  --button-bg-hover: #f4c0b0;
+  --page: #ffc9b5;
+  --page-soft: #7d1025;
+  --page-line: #e89d86;
+  --card: #fff6f2;
 }
 
 :root[data-neurosis="peak"] {
-  --background: #dfe9ff;
-  --foreground: #07090f;
-  --foreground-subdued: #2f3d66;
-  --hover-surface: #d2defb;
-  --divider: #b9c8ec;
-  --player-panel: #cbd8f7;
-  --player-track: rgba(7, 9, 15, 0.14);
-  --input-bg: #d2defb;
-  --input-border: #b9c8ec;
-  --button-bg: #cbd8f7;
-  --button-bg-hover: #bccbf2;
-  --focus-ring: rgba(7, 9, 15, 0.12);
+  --page: #bdd2ff;
+  --page-soft: #2a3860;
+  --page-line: #93aee6;
+  --card: #f3f7ff;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :root {
+    transition:
+      --page 0.8s ease,
+      --page-ink 0.8s ease,
+      --page-soft 0.8s ease,
+      --page-line 0.8s ease,
+      --card 0.8s ease;
+  }
+
   :root[data-neurosis="drop"] {
-    animation: neurosis-drift-warm 8s ease-in-out 1.2s infinite alternate;
+    animation: neurosis-warm 8s ease-in-out 0.8s infinite alternate;
   }
 
   :root[data-neurosis="peak"] {
-    animation: neurosis-drift 9s ease-in-out 1.2s infinite alternate;
+    animation: neurosis-cool 9s ease-in-out 0.8s infinite alternate;
   }
 }
 
-@keyframes neurosis-drift-warm {
+@keyframes neurosis-warm {
   0% {
-    --background: #ffe3d9;
-    --player-panel: #f9cfc1;
+    --page: #ffc9b5;
   }
-  35% {
-    --background: #ffd6e8;
-    --player-panel: #f7c1d8;
-  }
-  70% {
-    --background: #fff1c9;
-    --player-panel: #f7e0a8;
+  50% {
+    --page: #ffbcd9;
   }
   100% {
-    --background: #ffdccf;
-    --player-panel: #f8c6b5;
+    --page: #ffe49c;
   }
 }
 
-@keyframes neurosis-drift {
+@keyframes neurosis-cool {
   0% {
-    --background: #dfe9ff;
-    --player-panel: #cbd8f7;
+    --page: #bdd2ff;
   }
-  35% {
-    --background: #ffd9e1;
-    --player-panel: #f7c4cf;
-  }
-  70% {
-    --background: #e6dcff;
-    --player-panel: #d4c6fa;
+  50% {
+    --page: #ffc2ce;
   }
   100% {
-    --background: #d9f3ff;
-    --player-panel: #c2e4f5;
+    --page: #b4e6fb;
   }
 }
 
@@ -295,14 +192,17 @@
 html {
   zoom: var(--page-zoom);
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
+  min-height: var(--screen);
+  background: var(--page);
+  color: var(--page-ink);
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-size: var(--text-sm);
+  line-height: var(--leading-row);
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -310,9 +210,17 @@ button,
 input,
 textarea {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
   background: none;
   border: none;
+  border-radius: 0;
+}
+
+button {
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: pointer;
 }
 
 a {
@@ -320,8 +228,23 @@ a {
   text-decoration: none;
 }
 
+ul,
+ol {
+  list-style: none;
+}
+
 img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--page-ink);
+  color: var(--page);
 }

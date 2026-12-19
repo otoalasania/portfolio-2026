@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { SectionLabel } from "../ui";
-import { ArrowUpRight, CloseIcon } from "../icons";
-import { PROJECT_TITLE_ID, useSheet } from "../ProjectSheet/ProjectSheet";
-import { findProject, pageTitle } from "../../data";
+import { findProject, pageTitle, type Project } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
-import { fadeItem } from "../../lib/motion";
-import { clearProjectScreen, pendingProjectScreen } from "../../lib/projectScreen";
+import { PROJECT_TITLE_ID, useSheet } from "../ProjectSheet/ProjectSheet";
+import ui from "../ui.module.css";
 import styles from "./ProjectDetail.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -20,173 +16,92 @@ function showTitle(title: string) {
   document.title = pageTitle(title);
 }
 
-export function ProjectDetail({ slug }: { slug: string }) {
+function Article({ project, index, group }: { project: Project; index: number; group: Project[] }) {
   const { t } = useLocale();
   const router = useRouter();
   const sheet = useSheet();
-  const [activeScreen, setActiveScreen] = useState(pendingProjectScreen);
-
-  const found = findProject(slug);
-  const title = found?.project.title ?? null;
-
-  useEffect(() => {
-    clearProjectScreen();
-  }, []);
-
-  useEffect(() => {
-    if (sheet && title) showTitle(title);
-  }, [sheet, title]);
-
-  if (!found) return null;
-  const { project, index, group } = found;
   const text = t.work.items[project.slug];
   const total = group.length;
   const prev = group[(index - 1 + total) % total]!;
   const next = group[(index + 1) % total]!;
-  const mainImage = project.images[activeScreen] ?? project.images[0];
 
-  const closeContent = (
-    <>
-      <span className={styles.escHint}>ESC</span>
-      <CloseIcon />
-    </>
-  );
+  useEffect(() => {
+    if (sheet) showTitle(project.title);
+  }, [sheet, project.title]);
 
-  function navLink(target: typeof prev, label: React.ReactNode, aria: string) {
+  function step(target: Project, label: string) {
     const href = `/work/${target.slug}`;
+    const content = (
+      <>
+        <span className={styles.soft}>{label}</span>
+        <span>{target.title}</span>
+      </>
+    );
     return sheet ? (
-      <button
-        type="button"
-        className={styles.navButton}
-        aria-label={aria}
-        onClick={() => router.replace(href, { scroll: false })}
-      >
-        {label}
+      <button type="button" className={styles.step} onClick={() => router.replace(href, { scroll: false })}>
+        {content}
       </button>
     ) : (
-      <a href={href} className={styles.navButton} aria-label={aria}>
-        {label}
+      <a href={href} className={styles.step}>
+        {content}
       </a>
     );
   }
 
+  const facts = [
+    { label: t.work.yearLabel, value: project.period },
+    { label: t.work.roleLabel, value: t.work.roles[project.role] },
+    { label: t.work.statusLabel, value: t.work.statuses[project.status] },
+    ...(project.languages ? [{ label: t.work.languagesLabel, value: project.languages.join(", ") }] : []),
+  ];
+
   return (
     <article className={styles.detail}>
-      <div className={styles.topBar}>
-        <SectionLabel>
-          {pad(index + 1)} / {pad(total)}
-        </SectionLabel>
+      <div className={styles.bar}>
+        <span className={styles.soft}>
+          {t.work.fields[project.field]} {pad(index + 1)}/{pad(total)}
+        </span>
         {sheet ? (
-          <button type="button" className={styles.close} onClick={sheet.close} aria-label={t.work.closeLabel}>
-            {closeContent}
+          <button type="button" className={styles.close} onClick={sheet.close}>
+            {t.work.closeLabel} <kbd className={styles.esc}>Esc</kbd>
           </button>
         ) : (
-          <Link href="/" className={styles.close} aria-label={t.work.closeLabel}>
-            <CloseIcon />
+          <Link href="/work" className={styles.close}>
+            {t.work.closeLabel}
           </Link>
         )}
       </div>
 
-      <motion.div className={styles.body} initial="hidden" animate="visible" variants={fadeItem}>
+      <div className={styles.text}>
         <header className={styles.heading}>
-          <h2 id={PROJECT_TITLE_ID} className={styles.title}>
+          <h1 id={PROJECT_TITLE_ID} className={ui.title}>
             {project.title}
-          </h2>
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.visit}
-            title={project.href}
-          >
-            {t.work.visitSite}
-            <span className={styles.visitArrow}>
-              <ArrowUpRight size={16} strokeWidth={1.75} />
-            </span>
-          </a>
-          <p className={styles.summary}>{text.tagline}</p>
-          {project.secondaryHref && (
-            <a
-              href={project.secondaryHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.secondaryLink}
-            >
-              {new URL(project.secondaryHref).hostname}
-              <ArrowUpRight size={14} strokeWidth={1.75} />
+          </h1>
+          <p className={ui.prose}>{text.tagline}</p>
+          <p className={styles.links}>
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.visit}>
+              {t.work.visitSite}
             </a>
-          )}
+            {project.secondaryHref && (
+              <a href={project.secondaryHref} target="_blank" rel="noopener noreferrer" className={ui.link}>
+                {new URL(project.secondaryHref).hostname}
+              </a>
+            )}
+          </p>
         </header>
 
-        {mainImage && (
-          <div className={styles.mainPolaroid}>
-            <span className={styles.polaroidImage}>
-              <AnimatePresence initial={false}>
-                <motion.span
-                  key={mainImage}
-                  className={styles.polaroidLayer}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                >
-                  <Image
-                    src={mainImage}
-                    alt={`${project.title} — ${t.work.screenLabel} ${activeScreen + 1}`}
-                    fill
-                    sizes="(min-width: 900px) 620px, 76vw"
-                    className={styles.polaroidImageEl}
-                    priority={activeScreen === 0}
-                  />
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </div>
-        )}
-
-        {project.images.length > 1 && (
-          <div className={styles.thumbs} role="group" aria-label={t.work.screensLabel}>
-            {project.images.map((image, i) => (
-              <button
-                key={image}
-                type="button"
-                className={styles.thumb}
-                aria-pressed={i === activeScreen}
-                aria-label={`${t.work.screenLabel} ${i + 1}`}
-                onClick={() => setActiveScreen(i)}
-              >
-                <span className={styles.polaroidImage}>
-                  <Image src={image} alt="" fill sizes="80px" className={styles.polaroidImageEl} />
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <dl className={styles.meta}>
-          <div className={styles.metaCell}>
-            <dt className={styles.label}>{t.work.yearLabel}</dt>
-            <dd className={styles.metaValue}>{project.period}</dd>
-          </div>
-          <div className={styles.metaCell}>
-            <dt className={styles.label}>{t.work.roleLabel}</dt>
-            <dd className={styles.metaValue}>{t.work.roles[project.role]}</dd>
-          </div>
-          <div className={styles.metaCell}>
-            <dt className={styles.label}>{t.work.statusLabel}</dt>
-            <dd className={styles.metaValue}>{t.work.statuses[project.status]}</dd>
-          </div>
-          {project.languages && (
-            <div className={styles.metaCell}>
-              <dt className={styles.label}>{t.work.languagesLabel}</dt>
-              <dd className={styles.metaValue}>{project.languages.join(" · ")}</dd>
+        <dl className={styles.facts}>
+          {facts.map((fact) => (
+            <div key={fact.label} className={styles.fact}>
+              <dt className={styles.soft}>{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
-          )}
-          <div className={styles.metaCell}>
-            <dt className={styles.label}>{t.work.stackLabel}</dt>
-            <dd className={styles.pills}>
+          ))}
+          <div className={styles.fact}>
+            <dt className={styles.soft}>{t.work.stackLabel}</dt>
+            <dd>
               {project.stack.map((name) => (
-                <span key={name} className={styles.pill}>
+                <span key={name} className={styles.tool}>
                   {name}
                 </span>
               ))}
@@ -194,32 +109,58 @@ export function ProjectDetail({ slug }: { slug: string }) {
           </div>
         </dl>
 
-        <section className={styles.block}>
-          <SectionLabel>{t.work.aboutLabel}</SectionLabel>
-          <p className={styles.paragraph}>{text.description}</p>
+        <section>
+          <h2 className={styles.label}>{t.work.aboutLabel}</h2>
+          <p className={ui.prose}>{text.description}</p>
         </section>
 
-        <section className={styles.block}>
-          <SectionLabel>{t.work.highlightsLabel}</SectionLabel>
-          <ol className={styles.builtList}>
-            {text.highlights.map((item, i) => (
-              <li key={item} className={styles.builtItem}>
-                <span className={styles.builtNumber}>{pad(i + 1)}</span>
-                <span>{item}</span>
+        <section>
+          <h2 className={styles.label}>{t.work.highlightsLabel}</h2>
+          <ul className={styles.highlights}>
+            {text.highlights.map((item) => (
+              <li key={item} className={ui.prose}>
+                {item}
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
-      </motion.div>
+      </div>
+
+      <div className={styles.screens} style={{ background: project.tint }}>
+        {project.images.map((image, i) => (
+          <Image
+            key={image}
+            src={image}
+            alt={`${project.title}, ${t.work.screenLabel} ${i + 1}`}
+            width={1600}
+            height={project.slug === "jobtrack" ? 1200 : 917}
+            sizes="(min-width: 1024px) 38vw, 94vw"
+            priority={i === 0}
+            className={styles.screen}
+          />
+        ))}
+      </div>
 
       {total > 1 && (
-        <footer className={styles.footer}>
-          <nav className={styles.nav}>
-            {navLink(prev, `← ${t.work.prevProject}`, `${t.work.prevProject}: ${prev.title}`)}
-            {navLink(next, `${t.work.nextProject} →`, `${t.work.nextProject}: ${next.title}`)}
-          </nav>
-        </footer>
+        <nav className={styles.nav}>
+          {step(prev, t.work.prevProject)}
+          {step(next, t.work.nextProject)}
+        </nav>
       )}
     </article>
+  );
+}
+
+export function ProjectDetail({ slug }: { slug: string }) {
+  const sheet = useSheet();
+  const found = findProject(slug);
+  if (!found) return null;
+  if (sheet) return <Article {...found} />;
+  return (
+    <main id="content" tabIndex={-1} className={styles.page} data-page-content>
+      <div className={styles.panel}>
+        <Article {...found} />
+      </div>
+    </main>
   );
 }
