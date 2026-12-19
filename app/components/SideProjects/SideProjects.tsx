@@ -4,16 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Section } from "../ui";
-import { aiProjects } from "../../data";
+import { sideProjects } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
 import { staggerContainer, staggerItem } from "../../lib/motion";
-import styles from "./AiProjects.module.css";
+import styles from "./SideProjects.module.css";
 
-export function AiProjects() {
+export function SideProjects() {
   const { t } = useLocale();
 
   return (
-    <Section id="ai" title={t.ai.title} subtitle={t.ai.subtitle}>
+    <Section id="side-projects" title={t.side.title} subtitle={t.side.subtitle}>
       <motion.ul
         className={styles.grid}
         initial="hidden"
@@ -21,9 +21,9 @@ export function AiProjects() {
         viewport={{ once: true, amount: 0.2 }}
         variants={staggerContainer}
       >
-        {aiProjects.map((project) => (
+        {sideProjects.map((project) => (
           <motion.li key={project.slug} variants={staggerItem}>
-            <Link href={`/work/${project.slug}`} className={styles.link} data-project-card={project.slug}>
+            <Link href={`/work/${project.slug}`} scroll={false} className={styles.link} data-project-card={project.slug}>
               <span className={styles.frame}>
                 <span className={styles.image}>
                   <Image

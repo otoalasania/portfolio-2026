@@ -56,20 +56,19 @@ export const translations = {
       statusLabel: "Status",
       roles: {
         built: "Built by me",
-        "ai-directed": "Built with AI, directed by me",
         "main-contributor": "Main contributor",
         contributor: "Contributor",
       },
       statuses: { live: "Live", maintained: "Live · maintained", ongoing: "Ongoing" },
       items: {
         "jobtrack": {
-          tagline: "A full-stack job tracker I built by directing AI, from idea to launch.",
+          tagline: "A full-stack job tracker, from idea to launch.",
           description:
-            "An experiment: could I ship a complete product by directing AI instead of typing every line myself? I worked with Claude Code as the engineer and acted as product owner and tech lead: I planned the features, reviewed every change, gave the design feedback and decided what to cut. In about three weeks it became a live full-stack app with accounts, a Postgres database, a REST API, tests, and AI features of its own.",
+            "A complete product taken from idea to production in about three weeks: a live full-stack app with accounts, a Postgres database, a REST API, tests and AI features. Built with Claude Code: I planned the features, reviewed every change and made the design and product decisions.",
           highlights: [
-            "Directed Claude Code through 93 small commits: plan, build, review, test, then check it in a real browser",
-            "Guardrails instead of blind trust: every query scoped to the user, Zod validation on the server, 49 unit tests, Playwright and CI on every push",
-            "Caught what the AI got wrong: tests found an import bug (\"next week\" was saved as a date), screenshots caught layouts overflowing on phones",
+            "Shipped in 93 small commits: plan, build, review, test, then check it in a real browser",
+            "Every query scoped to the user, Zod validation on the server, 49 unit tests, Playwright and CI on every push",
+            "Tests and screenshots that caught real bugs: tests found an import bug (\"next week\" was saved as a date), screenshots caught layouts overflowing on phones",
             "AI inside the product: Gemini fills in the form from a pasted job posting and cleans messy spreadsheets on import, with rate limits to keep costs in check",
             "Table and drag-and-drop board, status history with notes, dashboard, data export, dark mode and a phone layout",
           ],
@@ -189,26 +188,26 @@ export const translations = {
       toast: "CV.pdf, here you go",
       takeCv: "Download CV",
     },
-    ai: {
-      title: "AI projects",
-      subtitle: "Side projects I build by directing AI tools, kept apart from my client work.",
+    side: {
+      title: "Side projects",
+      subtitle: "Things I build on my own, apart from client work.",
     },
     experience: {
       title: "Experience",
       subtitle:
-        "Where I've been working so far.",
+        "More than 4 years building and maintaining production websites.",
       at: "at",
       present: "Now",
-      items: [
-        {
+      items: {
+        "frontend-developer": {
           role: "Frontend Developer",
-          desc: "Turning designs into working websites, and keeping them running after launch.",
+          desc: "I take production websites from design to launch and keep them running: real estate platforms with interactive SVG apartment plans, MapLibre masterplan maps and 3D tour integration, plus multilingual sites for education, government and consumer brands.",
         },
-        {
+        intern: {
           role: "Intern",
-          desc: "Got to know the codebase and worked on small UI tasks.",
+          desc: "Learned a production codebase and delivered small UI tasks.",
         },
-      ],
+      },
     },
     stack: { title: "Stack" },
     personal: {
@@ -216,18 +215,12 @@ export const translations = {
       blurbBefore: "Outside of work I train and compete in",
       blurbTag: "Brazilian jiu-jitsu",
       blurbAfter:
-        ". It's problem solving with your whole body: stay calm when you're stuck, find the small opening, and use it. The same mindset helps me a lot with bugs.",
-      beltAlt: "White jiu-jitsu belt with four stripes",
+        ", where I'm a blue belt. It's problem solving with your whole body: stay calm when you're stuck, find the small opening, and use it. The same mindset helps me a lot with bugs.",
+      beltAlt: "blue belt",
       play: "Play preview",
       pause: "Pause preview",
       listenOn: "Listen on Spotify",
       backToWork: "ok, back to work",
-      photoAlts: [
-        "Standing alone on the mats of an empty jiu-jitsu gym",
-        "White belt with four stripes resting on the mat",
-        "Close-up of a jiu-jitsu gi sleeve",
-        "Black gi tied with a four-stripe white belt",
-      ],
     },
     contact: {
       title: "Contact",
@@ -316,20 +309,19 @@ export const translations = {
       statusLabel: "Estado",
       roles: {
         built: "Creado por mí",
-        "ai-directed": "Creado con IA, dirigido por mí",
         "main-contributor": "Colaborador principal",
         contributor: "Colaborador",
       },
       statuses: { live: "En producción", maintained: "En producción · mantenimiento", ongoing: "En curso" },
       items: {
         "jobtrack": {
-          tagline: "Un gestor de candidaturas full-stack que construí dirigiendo a la IA, de la idea al lanzamiento.",
+          tagline: "Un gestor de candidaturas full-stack, de la idea al lanzamiento.",
           description:
-            "Un experimento: ¿podía lanzar un producto completo dirigiendo a la IA en lugar de escribir cada línea yo mismo? Trabajé con Claude Code como ingeniero y yo hice de product owner y tech lead: planifiqué las funcionalidades, revisé cada cambio, di el feedback de diseño y decidí qué dejar fuera. En unas tres semanas se convirtió en una app full-stack en producción con cuentas, base de datos Postgres, API REST, tests y funciones de IA propias.",
+            "Un producto completo, de la idea a producción en unas tres semanas: una app full-stack con cuentas, base de datos Postgres, API REST, tests y funciones de IA. Construido con Claude Code: yo planifiqué las funcionalidades, revisé cada cambio y tomé las decisiones de diseño y producto.",
           highlights: [
-            "Dirigí a Claude Code en 93 commits pequeños: planificar, construir, revisar, probar y comprobarlo en un navegador real",
-            "Controles en lugar de confianza ciega: cada consulta limitada al usuario, validación con Zod en el servidor, 49 tests unitarios, Playwright y CI en cada push",
-            "Detecté lo que la IA hizo mal: los tests encontraron un bug de importación (\"next week\" se guardaba como fecha) y las capturas mostraron diseños que se salían en móvil",
+            "Entregado en 93 commits pequeños: planificar, construir, revisar, probar y comprobarlo en un navegador real",
+            "Cada consulta limitada al usuario, validación con Zod en el servidor, 49 tests unitarios, Playwright y CI en cada push",
+            "Tests y capturas que detectaron errores reales: los tests encontraron un bug de importación (\"next week\" se guardaba como fecha) y las capturas mostraron diseños que se salían en móvil",
             "IA dentro del producto: Gemini rellena el formulario a partir de una oferta pegada y limpia hojas de cálculo desordenadas al importar, con límites de uso para controlar el coste",
             "Tabla y tablero con arrastrar y soltar, historial de estados con notas, panel, exportación de datos, modo oscuro y diseño para móvil",
           ],
@@ -449,26 +441,26 @@ export const translations = {
       toast: "CV.pdf, aquí lo tienes",
       takeCv: "Descargar CV",
     },
-    ai: {
-      title: "Proyectos con IA",
-      subtitle: "Proyectos personales que construyo dirigiendo herramientas de IA, separados de mi trabajo con clientes.",
+    side: {
+      title: "Proyectos personales",
+      subtitle: "Lo que construyo por mi cuenta, aparte del trabajo con clientes.",
     },
     experience: {
       title: "Experiencia",
       subtitle:
-        "Dónde he trabajado hasta ahora.",
+        "Más de 4 años creando y manteniendo sitios web en producción.",
       at: "en",
       present: "Ahora",
-      items: [
-        {
+      items: {
+        "frontend-developer": {
           role: "Desarrollador Frontend",
-          desc: "Convierto diseños en sitios web funcionales y los mantengo después del lanzamiento.",
+          desc: "Llevo sitios web en producción del diseño al lanzamiento y los mantengo después: plataformas inmobiliarias con planos SVG interactivos de apartamentos, mapas de masterplan con MapLibre e integración de tours 3D, además de sitios multilingües para educación, administración pública y marcas de consumo.",
         },
-        {
+        intern: {
           role: "Becario",
-          desc: "Conocí el código del proyecto y trabajé en pequeñas tareas de interfaz.",
+          desc: "Aprendí a trabajar en un proyecto en producción y entregué pequeñas tareas de interfaz.",
         },
-      ],
+      },
     },
     stack: { title: "Stack" },
     personal: {
@@ -476,18 +468,12 @@ export const translations = {
       blurbBefore: "Fuera del trabajo entreno y compito en",
       blurbTag: "jiu-jitsu brasileño",
       blurbAfter:
-        ". Es resolver problemas con todo el cuerpo: mantener la calma cuando estás atascado, encontrar la pequeña apertura y aprovecharla. Esa misma forma de pensar me ayuda mucho con los bugs.",
-      beltAlt: "Cinturón blanco de jiu-jitsu con cuatro grados",
+        ", donde soy cinturón azul. Es resolver problemas con todo el cuerpo: mantener la calma cuando estás atascado, encontrar la pequeña apertura y aprovecharla. Esa misma forma de pensar me ayuda mucho con los bugs.",
+      beltAlt: "cinturón azul",
       play: "Reproducir avance",
       pause: "Pausar avance",
       listenOn: "Escuchar en Spotify",
       backToWork: "vale, de vuelta al trabajo",
-      photoAlts: [
-        "De pie, solo, sobre el tatami de un gimnasio de jiu-jitsu vacío",
-        "Cinturón blanco con cuatro grados sobre el tatami",
-        "Primer plano de la manga de un kimono de jiu-jitsu",
-        "Kimono negro atado con un cinturón blanco de cuatro grados",
-      ],
     },
     contact: {
       title: "Contacto",

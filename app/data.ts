@@ -33,9 +33,11 @@ export function pageTitle(title: string) {
   return `${title} — ${profile.name}`;
 }
 
-export const experience: { start: number; end: number | null }[] = [
-  { start: 2022, end: null },
-  { start: 2022, end: 2022 },
+export type ExperienceId = keyof (typeof translations)["en"]["experience"]["items"];
+
+export const experience: { id: ExperienceId; start: number; end: number | null }[] = [
+  { id: "frontend-developer", start: 2022, end: null },
+  { id: "intern", start: 2022, end: 2022 },
 ];
 
 export const stack = [
@@ -59,14 +61,14 @@ export type Project = {
   year: number;
   period: string;
   featured: boolean;
-  role: "built" | "ai-directed" | "main-contributor" | "contributor";
+  role: "built" | "main-contributor" | "contributor";
   status: "live" | "maintained" | "ongoing";
   languages?: string[];
   href: string;
   secondaryHref?: string;
   stack: string[];
   images: string[];
-  ai?: boolean;
+  side?: boolean;
 };
 
 const projects: Project[] = [
@@ -76,8 +78,8 @@ const projects: Project[] = [
     year: 2026,
     period: "2026",
     featured: false,
-    ai: true,
-    role: "ai-directed",
+    side: true,
+    role: "built",
     status: "live",
     href: "https://jobtrack-tau-rouge.vercel.app",
     secondaryHref: "https://github.com/otoalasania/jobtrack",
@@ -271,11 +273,11 @@ const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured && !p.ai);
-export const moreProjects = projects.filter((p) => !p.featured && !p.ai).sort((a, b) => b.year - a.year);
-export const aiProjects = projects.filter((p) => p.ai).sort((a, b) => b.year - a.year);
+export const featuredProjects = projects.filter((p) => p.featured && !p.side);
+export const moreProjects = projects.filter((p) => !p.featured && !p.side).sort((a, b) => b.year - a.year);
+export const sideProjects = projects.filter((p) => p.side).sort((a, b) => b.year - a.year);
 
-export const allProjects = [...featuredProjects, ...moreProjects, ...aiProjects];
+export const allProjects = [...featuredProjects, ...moreProjects, ...sideProjects];
 
 const heroCardPicks: { slug: ProjectSlug; image: number }[] = [
   { slug: "white-square", image: 1 },
@@ -290,7 +292,7 @@ export const heroCards = heroCardPicks.map(({ slug, image }) => {
 });
 
 export function findProject(slug: string) {
-  for (const group of [featuredProjects, moreProjects, aiProjects]) {
+  for (const group of [featuredProjects, moreProjects, sideProjects]) {
     const index = group.findIndex((p) => p.slug === slug);
     if (index !== -1) return { project: group[index]!, index, group };
   }
@@ -298,7 +300,7 @@ export function findProject(slug: string) {
 }
 
 export const personal = {
-  belt: { stripes: 4 },
+  belt: { stripes: 0 },
   track: {
     title: "NEUROSIS",
     artist: "KoruSe, CHMCL SØUP",
@@ -309,13 +311,6 @@ export const personal = {
     moments: { drop: 4.85, peak: 13, outro: 19 },
     spotifyUrl: "https://open.spotify.com/track/7B1HEa7ROgR3lIcG8MpG8H",
   },
-  showPhotos: false,
-  photos: [
-    { src: "/personal/image-bjj-1.jpeg", rotate: -2 },
-    { src: "/personal/image-bjj-2.jpeg", rotate: 2 },
-    { src: "/personal/image-bjj-3.jpeg", rotate: -2 },
-    { src: "/personal/image-bjj-4.jpeg", rotate: 2 },
-  ],
 };
 
 export const socials = [

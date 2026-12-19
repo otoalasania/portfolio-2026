@@ -20,11 +20,11 @@ export function Experience() {
         viewport={{ once: true, amount: 0.2 }}
         variants={staggerContainer}
       >
-        {experience.map((e, i) => {
-          const text = t.experience.items[i]!;
+        {experience.map((e) => {
+          const text = t.experience.items[e.id];
           const range = e.end === e.start ? `${e.start}` : `${e.start} — ${e.end ?? t.experience.present}`;
           return (
-            <motion.div key={`${e.start}-${e.end ?? "now"}`} className={styles.row} variants={staggerItem}>
+            <motion.div key={e.id} className={styles.row} variants={staggerItem}>
               <span className={styles.range}>{range}</span>
               <div>
                 <div className={styles.roleRow}>

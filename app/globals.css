@@ -94,8 +94,8 @@
   --divider: light-dark(#ededed, #1f1f1f);
   --player-panel: light-dark(#f8f8f8, #141414);
   --player-track: light-dark(rgba(18, 18, 18, 0.1), rgba(255, 255, 255, 0.12));
-  --belt-fabric: #ffffff;
-  --belt-stitch: rgba(0, 0, 0, 0.06);
+  --belt-fabric: #1d4fb8;
+  --belt-stitch: rgba(255, 255, 255, 0.14);
   --belt-outline: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.24));
   --input-bg: light-dark(#f8f8f8, #141414);
   --input-border: light-dark(#f0f0f0, #1c1c1c);

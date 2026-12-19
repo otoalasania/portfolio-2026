@@ -8,7 +8,6 @@ import SpotifyLogo from "@assets/svgs/logos/spotify.svg";
 import { PauseIcon, PlayIcon } from "../icons";
 import { personal } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
-import { staggerContainer, fadeItem } from "../../lib/motion";
 import { markNeurosisEnded, setNeurosisBeat, setNeurosisPhase, type NeurosisPhase } from "../../lib/neurosis";
 import styles from "./Personal.module.css";
 
@@ -61,13 +60,13 @@ function BeltTag() {
       {t.personal.blurbTag}
       <motion.span className={styles.beltPop} variants={beltPop}>
         <motion.span
+          key={run}
           className={styles.belt}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           variants={beltUnroll}
         >
           <motion.span
-            key={run}
             className={styles.rankBar}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
@@ -301,33 +300,6 @@ export function Personal() {
       </p>
 
       <MusicPlayer />
-
-      {personal.showPhotos && (
-        <motion.div
-          className={styles.photoStrip}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={staggerContainer}
-        >
-          {personal.photos.map((photo, i) => (
-            <motion.div
-              key={photo.src}
-              style={{ "--rotate": `${photo.rotate}deg` } as React.CSSProperties}
-              className={`${styles.photo} ${i > 0 ? styles.photoOverlap : ""}`}
-              variants={fadeItem}
-            >
-              <Image
-                src={photo.src}
-                alt={t.personal.photoAlts[i] ?? ""}
-                fill
-                sizes="(min-width: 640px) 184px, 50vw"
-                className={styles.photoImage}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
     </Section>
   );
 }
