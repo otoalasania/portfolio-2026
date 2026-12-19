@@ -44,42 +44,46 @@ export function Profile() {
 
   return (
     <motion.div className={styles.wrapper} initial="hidden" animate="visible" variants={staggerContainer}>
-      <motion.div variants={staggerItem}>
-        <CvCat label={profile.name}>
-          <Image
-            src="/knight-in-chair.webp"
-            alt=""
-            width={60}
-            height={60}
-            className={styles.avatarInner}
-          />
-          <span className={styles.avatarGradient} />
-          <span className={styles.statusDot} />
-        </CvCat>
-      </motion.div>
+      <div className={styles.identity}>
+        <motion.div variants={staggerItem}>
+          <CvCat label={profile.name}>
+            <Image
+              src="/knight-in-chair.webp"
+              alt=""
+              width={60}
+              height={60}
+              className={styles.avatarInner}
+            />
+            <span className={styles.avatarGradient} />
+            <span className={styles.statusDot} />
+          </CvCat>
+        </motion.div>
 
-      <motion.div className={styles.nameRow} variants={staggerItem}>
-        <h1 className={styles.name}>{profile.name}</h1>
-        <VerifiedBadge width={20} height={20} role="img" aria-label={t.profile.verified} />
-      </motion.div>
-      <motion.p className={styles.role} variants={staggerItem}>
-        {t.profile.role}
-      </motion.p>
+        <motion.div className={styles.nameRow} variants={staggerItem}>
+          <h1 className={styles.name}>{profile.name}</h1>
+          <VerifiedBadge width={20} height={20} role="img" aria-label={t.profile.verified} />
+        </motion.div>
+        <motion.p className={styles.role} variants={staggerItem}>
+          {t.profile.role}
+        </motion.p>
+      </div>
 
-      <motion.p className={styles.bio} variants={staggerItem}>
-        {t.profile.bioBefore}{" "}
-        <span className={styles.location}>
-          {t.profile.bioLocation}
-          <FlagSpain className={styles.flag} aria-hidden="true" />
-        </span>
-        {t.profile.bioAfter} <CurrentWork label={t.profile.bioCurrent} />
-      </motion.p>
-      <motion.p className={styles.bioShort} variants={staggerItem}>
-        {t.profile.bioShort} <CurrentWork label={t.profile.bioCurrent} />
-      </motion.p>
-      <motion.p className={styles.open} variants={staggerItem}>
-        {t.profile.bioOpen}
-      </motion.p>
+      <div className={styles.about}>
+        <motion.p className={styles.bio} variants={staggerItem}>
+          {t.profile.bioBefore}{" "}
+          <span className={styles.location}>
+            {t.profile.bioLocation}
+            <FlagSpain className={styles.flag} aria-hidden="true" />
+          </span>
+          {t.profile.bioAfter} <CurrentWork label={t.profile.bioCurrent} />
+        </motion.p>
+        <motion.p className={styles.bioShort} variants={staggerItem}>
+          {t.profile.bioShort} <CurrentWork label={t.profile.bioCurrent} />
+        </motion.p>
+        <motion.p className={styles.open} variants={staggerItem}>
+          {t.profile.bioOpen}
+        </motion.p>
+      </div>
     </motion.div>
   );
 }

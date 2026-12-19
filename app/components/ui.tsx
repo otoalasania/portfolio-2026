@@ -55,14 +55,14 @@ export function Section({
   id,
   title,
   subtitle,
-  style,
+  layout = "split",
   className = "",
   children,
 }: {
   id: string;
   title: string;
   subtitle?: React.ReactNode;
-  style?: React.CSSProperties;
+  layout?: "split" | "stacked";
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -70,15 +70,19 @@ export function Section({
     <motion.section
       id={id}
       className={`${styles.section} ${className}`}
-      style={style}
+      data-layout={layout}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15, margin: "0px 0px -10% 0px" }}
       transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.6 }}
     >
-      <SectionLabel>{title}</SectionLabel>
-      {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-      {children}
+      <div className={styles.head}>
+        <h2 className={styles.title} aria-label={title}>
+          <ScrambleText text={title} />
+        </h2>
+        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+      </div>
+      <div className={styles.body}>{children}</div>
     </motion.section>
   );
 }

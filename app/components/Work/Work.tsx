@@ -12,7 +12,7 @@ export function Work() {
   const { t } = useLocale();
 
   return (
-    <Section id="work" title={t.work.title} subtitle={t.work.subtitle} style={{ marginTop: 40 }}>
+    <Section id="work" title={t.work.title} subtitle={t.work.subtitle} layout="stacked" className={styles.section}>
       <div className={styles.stage}>
         <div className={styles.canvas}>
           {heroCards.map((card) => (
@@ -30,7 +30,7 @@ export function Work() {
                     src={card.src}
                     alt=""
                     fill
-                    sizes="(min-width: 640px) 340px, 80vw"
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 340px, 80vw"
                     className={styles.cardImageEl}
                   />
                 </span>

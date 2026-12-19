@@ -1,8 +1,8 @@
 .sectionLabel {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 400;
-  line-height: 16px;
+  line-height: var(--leading-snug);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   opacity: 0.7;
@@ -10,15 +10,34 @@
 }
 
 .section {
-  margin-top: var(--section-gap, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-top: var(--section-gap, var(--space-section));
+  scroll-margin-top: var(--space-10);
+}
+
+@media (min-width: 1024px) {
+  .section[data-layout="split"] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+.title {
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--foreground);
 }
 
 .subtitle {
-  margin-top: 16px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  margin-top: var(--space-3);
+  max-width: 34ch;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
   color: var(--foreground-subdued);
 }
 
@@ -28,11 +47,11 @@
   left: 50%;
   transform: translateX(-50%) translateY(4px);
   white-space: nowrap;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--white-10);
   background: var(--black-70);
-  padding: 4px 8px;
-  font-size: 12px;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
   color: var(--color-white);
   opacity: 0;
   pointer-events: none;

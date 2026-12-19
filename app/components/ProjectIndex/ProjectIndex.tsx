@@ -54,7 +54,7 @@ export function ProjectIndex() {
   const previewShown = Boolean(preview?.visible && previewProject?.images[0]);
 
   return (
-    <Section id="work-more" title={t.work.moreLabel} className={styles.section}>
+    <Section id="work-more" title={t.work.moreLabel}>
       <motion.ul
         ref={listRef}
         id={listId}
@@ -186,7 +186,7 @@ export function ProjectIndex() {
                       src={project.images[0]}
                       alt=""
                       fill
-                      sizes="176px"
+                      sizes="(min-width: 1024px) 280px, 176px"
                       className={styles.polaroidImageEl}
                       data-active={project.slug === preview?.slug}
                     />

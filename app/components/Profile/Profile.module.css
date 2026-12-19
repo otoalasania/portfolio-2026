@@ -1,18 +1,29 @@
 .wrapper {
-  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-8);
+    margin-top: var(--space-20);
+  }
 }
 
 .avatarInner {
   height: 100%;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   object-fit: cover;
 }
 
 .avatarGradient {
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.3) 75%);
   pointer-events: none;
 }
@@ -23,53 +34,49 @@
   right: -6px;
   height: 12px;
   width: 12px;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   outline: 3px solid var(--background);
   background: var(--color-accent-online);
 }
 
 .nameRow {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .name {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  font-size: var(--text-lead);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.015em;
 }
 
 .role {
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-body);
   color: var(--foreground-subdued);
 }
 
 .bio {
   display: none;
-  margin-top: 24px;
-  max-width: 608px;
-  font-size: 16px;
+  max-width: 36em;
+  font-size: var(--text-lead);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.015em;
   text-align: left;
   text-wrap: pretty;
   color: var(--foreground-subdued);
 }
 
 .bioShort {
-  margin-top: 24px;
-  max-width: 358px;
-  font-size: 16px;
+  font-size: var(--text-lead);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.015em;
   color: var(--foreground-subdued);
 }
 
@@ -84,18 +91,18 @@
 }
 
 .open {
-  margin-top: 16px;
-  font-size: 16px;
+  margin-top: var(--space-4);
+  max-width: 60ch;
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-body);
   color: var(--foreground-subdued);
 }
 
 .current {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   color: var(--foreground);
 }
 

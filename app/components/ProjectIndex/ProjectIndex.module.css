@@ -1,16 +1,5 @@
-.section {
-  --section-gap: 48px;
-}
-
-@media (min-width: 640px) {
-  .section {
-    --section-gap: 64px;
-  }
-}
-
 .list {
   position: relative;
-  margin-top: 16px;
   list-style: none;
 }
 
@@ -23,26 +12,25 @@
 .stackLine,
 .toggle {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 400;
-  line-height: 16px;
+  line-height: var(--leading-snug);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--foreground-subdued);
 }
 
 .title {
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-body);
   color: var(--foreground);
 }
 
 .polaroid {
   width: 176px;
-  padding: 4px;
-  border-radius: 8px;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
   background: var(--color-white);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.12),
@@ -54,7 +42,7 @@
   display: block;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .polaroidImageEl {
@@ -69,9 +57,9 @@
 .trigger {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 16px;
+  column-gap: var(--space-4);
   width: 100%;
-  padding: 16px 0;
+  padding: var(--space-4) 0;
   text-align: left;
   cursor: pointer;
   scroll-margin-bottom: 96px;
@@ -82,22 +70,21 @@
 .toggle:focus-visible {
   outline: 2px solid var(--foreground-subdued);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .triggerTop {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .touchSummary {
   grid-column: 1;
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-body);
   color: var(--foreground-subdued);
 }
 
@@ -134,8 +121,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  padding: 8px 8px 24px;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-6);
   scroll-margin-bottom: 96px;
 }
 
@@ -151,12 +138,11 @@
 .viewLink {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   margin: -10px 0;
   padding: 10px 0;
-  font-size: 16px;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
   color: var(--foreground);
 }
 
@@ -181,14 +167,14 @@
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr) auto 16px;
     align-items: baseline;
-    gap: 16px;
-    padding: 12px 0;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
   }
 
   .row:focus-visible {
     outline: 2px solid var(--foreground-subdued);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
   }
 
   .list:has(.row:hover) .row:not(:hover),
@@ -199,7 +185,7 @@
   .text {
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: var(--space-2);
     min-width: 0;
     white-space: nowrap;
   }
@@ -211,9 +197,8 @@
   .summary {
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 0.01em;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     color: var(--foreground-subdued);
   }
 
@@ -262,14 +247,17 @@
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .previewAnchor {
-    top: calc(var(--row-y) - 60px);
-    right: auto;
-    left: calc(100% + 16px);
+    top: max(calc(var(--row-y) - 108px), 88px);
+    right: calc(100% + 56px);
+  }
+
+  .previewAnchor .polaroid {
+    width: 288px;
   }
 }
 
 .toggle {
-  margin-top: 16px;
+  margin-top: var(--space-4);
   cursor: pointer;
 }
 
@@ -279,22 +267,22 @@
 
 .closingNote,
 .throwback {
-  margin-top: 32px;
-  font-size: 16px;
+  margin-top: var(--space-8);
+  max-width: 64ch;
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0.01em;
+  line-height: var(--leading-body);
   color: var(--foreground-subdued);
 }
 
 .throwback {
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 .throwbackLink {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   color: var(--foreground);
   text-decoration: underline;
   text-decoration-color: var(--foreground-subdued);
@@ -308,5 +296,5 @@
 .throwbackLink:focus-visible {
   outline: 2px solid var(--foreground-subdued);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }

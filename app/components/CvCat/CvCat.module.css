@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--button-bg);
   color: var(--foreground);
   box-shadow: 0 0 0 1px var(--divider);
@@ -72,9 +72,9 @@
 
 .cvTitle {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 400;
-  line-height: 16px;
+  line-height: var(--leading-snug);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--foreground-subdued);

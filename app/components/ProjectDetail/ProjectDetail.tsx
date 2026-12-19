@@ -134,7 +134,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                     src={mainImage}
                     alt={`${project.title} — ${t.work.screenLabel} ${activeScreen + 1}`}
                     fill
-                    sizes="(min-width: 640px) 560px, 100vw"
+                    sizes="(min-width: 900px) 620px, 76vw"
                     className={styles.polaroidImageEl}
                     priority={activeScreen === 0}
                   />
