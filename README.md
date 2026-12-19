@@ -16,7 +16,7 @@ Frontend developer portfolio. Built with Next.js, React and TypeScript.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-hero-dark.jpg">
-  <img alt="Portfolio home page: profile, bio and a fanned stack of project cards" src=".github/assets/screenshot-hero-light.jpg">
+  <img alt="Portfolio home page: a giant name with a glass drop bending the letters" src=".github/assets/screenshot-hero-light.jpg">
 </picture>
 
 ## About
@@ -28,6 +28,12 @@ projects, my stack and a contact form.
 
 ## Highlights
 
+- **Glass drop.** A 3D drop of liquid glass floats over my name and bends the
+  letters. It follows the cursor, shrinks into the dock on scroll and comes
+  back in the footer. It loads after the page, pauses offscreen and has a
+  static fallback.
+- **Liquid glass dock.** The dock refracts what's behind it in Chromium and
+  falls back to frosted glass in Safari and Firefox.
 - **Project cards.** Featured work sits in a fanned stack of screenshot
   cards. Each card opens that project, and on phones they turn into a swipe
   row.
@@ -74,7 +80,9 @@ projects, my stack and a contact form.
 | Language  | TypeScript                                                        |
 | Styling   | CSS Modules, CSS custom properties, `light-dark()` theme tokens   |
 | Animation | [Motion](https://motion.dev)                                      |
-| Fonts     | Inter and Geist Mono via `next/font`                              |
+| Fonts     | Satoshi via Fontshare, Geist Mono via `next/font`                 |
+| 3D        | three.js, React Three Fiber, drei                                 |
+| Scroll    | [Lenis](https://lenis.darkroom.engineering)                       |
 | Signature | [tegaki](https://tegaki.ink) handwriting animation                |
 | Email     | [Resend](https://resend.com)                                      |
 | Data      | [Open-Meteo](https://open-meteo.com) for the footer weather      |
