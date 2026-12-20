@@ -29,15 +29,19 @@
   --page-ink: light-dark(#0b0b0c, #f1f1f1);
   --page-soft: light-dark(#4c4f54, #9a9da1);
 
-  --card: light-dark(#ffffff, #f1f1f1);
+  --card: #ffffff;
   --card-ink: #0b0b0c;
   --card-soft: #626469;
   --card-line: #c9cbcd;
-  --card-fill: light-dark(#f0f1f2, #e2e3e4);
+  --card-fill: #f0f1f2;
 
-  --device: light-dark(#111214, #1d1e21);
-  --device-edge: light-dark(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.1));
-  --device-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 18px 36px -18px rgba(0, 0, 0, 0.45);
+
+  --vignette:
+    radial-gradient(115% 115% at 50% 46%, transparent 42%, rgba(1, 1, 1, 0.5) 100%),
+    linear-gradient(to top, rgba(1, 1, 1, 0.26), transparent 38%);
+  --hero-shade:
+    linear-gradient(to top, rgba(1, 1, 1, 0.5), transparent 34%),
+    radial-gradient(95% 95% at 50% 48%, rgba(1, 1, 1, 0.34) 20%, rgba(1, 1, 1, 0.78) 100%);
 
   --belt: #1d4fb8;
   --error: #b3142b;
@@ -79,8 +83,8 @@
     --card-width: clamp(400px, calc(35vw / var(--page-zoom)), 620px);
     --column: max(calc(var(--card-width) + var(--inset) * 2), calc(45vw / var(--page-zoom)));
     --stage-columns: minmax(0, 1.5fr) minmax(0, 1fr) 112px;
-    --text-sm: 0.75rem;
-    --text-prose: 0.8125rem;
+    --text-sm: 0.7rem;
+    --text-prose: 0.75rem;
   }
 }
 
@@ -140,10 +144,10 @@ body {
   min-height: var(--screen);
   background: var(--page);
   color: var(--page-ink);
-  font-family: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
   font-size: var(--text-sm);
   line-height: var(--leading-row);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
 }
 

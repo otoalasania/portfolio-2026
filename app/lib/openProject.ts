@@ -1,8 +1,8 @@
-import { cssRect, pageZoom } from "./pageZoom";
+import { cssRect } from "./pageZoom";
 
 type Frame = HTMLVideoElement | HTMLImageElement;
 
-let layer: HTMLCanvasElement | null = null;
+let layer: HTMLElement | null = null;
 let startAt = 0;
 
 function drop(element: HTMLElement | null) {
@@ -12,10 +12,7 @@ function drop(element: HTMLElement | null) {
 }
 
 export function canExpand() {
-  return (
-    window.matchMedia("(min-width: 1024px)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function currentFrame(plate: Element): Frame | null {
@@ -34,25 +31,40 @@ export function expand(frame: Frame, box: Pick<Element, "getBoundingClientRect">
   startAt = isVideo ? frame.currentTime : 0;
 
   const from = cssRect(box);
-  const zoom = pageZoom();
-  Object.assign(canvas.style, { position: "fixed", zIndex: "45", objectFit: "cover", borderRadius: "2px" });
-  document.body.append(canvas);
-  layer = canvas;
+  const wide = window.matchMedia("(min-width: 1024px)").matches;
+  const cover = document.createElement("div");
+  const plate = document.createElement("div");
+  const shade = document.createElement("div");
+  Object.assign(cover.style, { position: "fixed", inset: "0 0 auto", height: wide ? "var(--screen)" : "100svh", zIndex: "45", overflow: "hidden" });
+  Object.assign(plate.style, { position: "absolute", transformOrigin: "0 0", willChange: "transform" });
+  Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%" });
+  Object.assign(shade.style, { position: "absolute", inset: "0", background: wide ? "var(--hero-shade)" : "var(--page)" });
+  plate.append(canvas);
+  if (wide) plate.append(shade);
+  else cover.append(shade);
+  cover.append(plate);
+  document.body.append(cover);
+  layer = cover;
 
-  canvas
+  const width = wide ? Math.max(cover.offsetWidth, (cover.offsetHeight * 16) / 9) : cover.offsetWidth;
+  const height = (width * 9) / 16;
+  const left = (cover.offsetWidth - width) / 2;
+  const top = (cover.offsetHeight - height) / 2;
+  Object.assign(plate.style, { width: `${width}px`, height: `${height}px` });
+  shade.animate({ opacity: [0, 1] }, { duration: wide ? 900 : 450, easing: "ease-in-out", fill: "both" });
+  plate
     .animate(
       {
-        left: [`${from.x}px`, "0px"],
-        top: [`${from.y}px`, "0px"],
-        width: [`${from.width}px`, `${window.innerWidth / zoom}px`],
-        height: [`${from.height}px`, `${window.innerHeight / zoom}px`],
-        filter: ["brightness(1)", "brightness(0.7)"],
+        transform: [
+          `translate(${from.x}px, ${from.y}px) scale(${from.width / width}, ${from.height / height})`,
+          `translate(${left}px, ${top}px) scale(1, 1)`,
+        ],
       },
-      { duration: 900, easing: "cubic-bezier(0.6, 0, 0.1, 1)", fill: "forwards" },
+      { duration: wide ? 900 : 700, easing: "cubic-bezier(0.6, 0, 0.1, 1)", fill: "forwards" },
     )
     .finished.then(() => {
       navigate();
-      setTimeout(() => drop(canvas), 4000);
+      setTimeout(() => drop(cover), 4000);
     })
     .catch(() => {});
 }

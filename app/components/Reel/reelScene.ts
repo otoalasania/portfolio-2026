@@ -8,7 +8,8 @@ const CAMERA = 8;
 const DRAG = 0.012 / PITCH;
 const FLICK = 0.5 / PITCH;
 const TILE_WIDTH = (TILE_HEIGHT * 16) / 9;
-const INTRO = 2000;
+const INTRO = 2800;
+const HINGE = [-0.288, 0.01] as const;
 
 const VERTEX = `#version 300 es
 in vec2 corner;
@@ -16,9 +17,13 @@ uniform vec2 view;
 uniform vec2 size;
 uniform vec2 center;
 uniform float bend;
+uniform vec2 hinge;
+uniform float turn;
 out vec2 uv;
 void main() {
-  vec2 p = corner * size;
+  vec2 pivot = hinge * size;
+  vec2 arm = corner * size - pivot;
+  vec2 p = pivot + vec2(arm.x * cos(turn) - arm.y * sin(turn), arm.x * sin(turn) + arm.y * cos(turn));
   float across = clamp((p.x + center.x) / (view.x * 0.5), -1.0, 1.0);
   float middle = exp(-6.0 * across * across);
   float closer = bend * (0.8 * middle - 0.4 * across * across);
@@ -33,21 +38,40 @@ precision highp float;
 in vec2 uv;
 uniform sampler2D image;
 uniform float gray;
-uniform float alpha;
+uniform float light;
+uniform float side;
 out vec4 color;
+float seam(float x) {
+  float slit = mix(0.588, 0.519, smoothstep(0.32, 0.66, x));
+  return slit + 0.05 * pow(max(0.37 - x, 0.0) / 0.37, 1.5);
+}
 void main() {
   vec3 c = texture(image, uv).rgb;
   c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), gray);
-  color = vec4(c * alpha, alpha);
+  vec2 edge = (uv - vec2(0.5, 0.46)) * vec2(0.87, 0.87);
+  c *= 1.0 - 0.5 * smoothstep(0.42, 1.0, length(edge) * 1.6);
+  c *= 1.0 - 0.26 * smoothstep(0.62, 1.0, uv.y);
+  c *= light;
+  float cover = 1.0;
+  if (side != 0.0) {
+    float inside = (seam(uv.x) - uv.y) * sign(side);
+    float pixel = fwidth(uv.y);
+    c *= 1.0 - 0.75 * abs(side) * (1.0 - smoothstep(0.0, 0.016, inside));
+    cover *= smoothstep(-pixel, pixel, inside);
+  }
+  color = vec4(c * cover, cover);
 }`;
 
-type Tile = {
-  film: string;
-  poster: HTMLImageElement;
+type Picture = {
   texture: WebGLTexture;
   loaded: boolean;
+};
+
+type Tile = Picture & {
+  film: string;
+  poster: HTMLImageElement;
   video: HTMLVideoElement | null;
-  frame: number;
+  fresh: boolean;
   gray: number;
 };
 
@@ -61,9 +85,12 @@ export type ReelScene = {
 type Options = {
   canvas: HTMLCanvasElement;
   surface: HTMLElement;
+  intro: HTMLImageElement;
   posters: HTMLImageElement[];
   films: string[];
   paused: boolean;
+  introOnly: boolean;
+  onDone: () => void;
   onReady: () => void;
   onLost: () => void;
   onActive: (index: number) => void;
@@ -109,7 +136,7 @@ function gridMesh() {
 }
 
 export function createReelScene(options: Options): ReelScene | null {
-  const { canvas, surface, posters, films } = options;
+  const { canvas, surface, intro, posters, films } = options;
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
   const program = gl && !gl.isContextLost() ? compile(gl) : null;
   if (!gl || !program) return null;
@@ -132,7 +159,10 @@ export function createReelScene(options: Options): ReelScene | null {
     center: uniform("center"),
     bend: uniform("bend"),
     gray: uniform("gray"),
-    alpha: uniform("alpha"),
+    light: uniform("light"),
+    side: uniform("side"),
+    turn: uniform("turn"),
+    hinge: uniform("hinge"),
   };
 
   let position = 0;
@@ -151,8 +181,9 @@ export function createReelScene(options: Options): ReelScene | null {
   let drag: { id: number; x: number; from: number; moved: boolean; speed: number; lastX: number; lastT: number } | null = null;
   let view = { width: 1, height: 1, row: 0, cover: 1, unit: 1, box: new DOMRect() };
   let landed = false;
+  let introFailed = false;
 
-  function upload(tile: Tile, source: TexImageSource) {
+  function upload(tile: Picture, source: TexImageSource) {
     gl!.bindTexture(gl!.TEXTURE_2D, tile.texture);
     gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, source);
     gl!.generateMipmap(gl!.TEXTURE_2D);
@@ -160,14 +191,30 @@ export function createReelScene(options: Options): ReelScene | null {
     dirty = true;
   }
 
+  function makeTexture() {
+    const texture = gl!.createTexture();
+    gl!.bindTexture(gl!.TEXTURE_2D, texture);
+    gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_S, gl!.CLAMP_TO_EDGE);
+    gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_T, gl!.CLAMP_TO_EDGE);
+    gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_MIN_FILTER, gl!.LINEAR_MIPMAP_LINEAR);
+    return texture;
+  }
+
+  const opening: Picture = { texture: makeTexture(), loaded: false };
+  intro
+    .decode()
+    .catch(() => {})
+    .then(() => {
+      if (destroyed) return;
+      if (intro.naturalWidth > 1) upload(opening, intro);
+      else introFailed = true;
+    });
+
   const tiles: Tile[] = films.map((film, i) => {
-    const texture = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    const texture = makeTexture();
     const poster = posters[i]!;
-    const tile: Tile = { film, poster, texture, loaded: false, video: null, frame: -1, gray: i === 0 ? 0 : 1 };
+    const tile: Tile = { film, poster, texture, loaded: false, video: null, fresh: false, gray: i === 0 ? 0 : 1 };
+    if (options.introOnly && i > 1) return tile;
     poster.loading = "eager";
     poster
       .decode()
@@ -182,7 +229,7 @@ export function createReelScene(options: Options): ReelScene | null {
     const box = canvas.getBoundingClientRect();
     const strip = posters[0]!.closest("ul")!.getBoundingClientRect();
     const tile = posters[1]!.parentElement!.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, options.introOnly ? 1.5 : 2);
     const unit = tile.height / TILE_HEIGHT;
     const middle = box.left + box.width / 2;
     view = {
@@ -208,6 +255,11 @@ export function createReelScene(options: Options): ReelScene | null {
       video.preload = "auto";
       video.src = tile.film;
       tile.video = video;
+      const onFrame = () => {
+        tile.fresh = true;
+        video.requestVideoFrameCallback(onFrame);
+      };
+      video.requestVideoFrameCallback(onFrame);
     }
     return tile.video;
   }
@@ -228,26 +280,36 @@ export function createReelScene(options: Options): ReelScene | null {
 
   function runFilm(idle: boolean) {
     const tile = tiles[active]!;
-    if (idle || paused) {
+    if (idle || paused || !landed || options.introOnly) {
       tile.video?.pause();
       return;
     }
     const video = playing(tile);
     if (video.paused) video.play().catch(() => {});
-    if (video.readyState >= 2 && video.currentTime !== tile.frame) {
-      tile.frame = video.currentTime;
+    if (video.readyState >= 2 && tile.fresh) {
+      tile.fresh = false;
       upload(tile, video);
     }
   }
 
+  function plate(texture: WebGLTexture, x: number, y: number, scale: number, gray: number, light: number, side = 0, turn = 0) {
+    gl!.uniform2f(uniforms.size, TILE_WIDTH * scale, TILE_HEIGHT * scale);
+    gl!.uniform2f(uniforms.center, x, y);
+    gl!.uniform1f(uniforms.gray, gray);
+    gl!.uniform1f(uniforms.light, light);
+    gl!.uniform1f(uniforms.side, side);
+    gl!.uniform1f(uniforms.turn, turn);
+    gl!.bindTexture(gl!.TEXTURE_2D, texture);
+    gl!.drawArrays(gl!.TRIANGLES, 0, COLUMNS * ROWS * 6);
+  }
+
   function draw(now: number) {
-    if (!shownAt) shownAt = now;
-    const age = now - shownAt;
-    const p = age / INTRO;
+    if (!shownAt) shownAt = introFailed ? now - INTRO : now;
+    const p = between(now - shownAt, 0, INTRO);
     if (p < 1) dirty = true;
-    const shrink = glide(between(p, 0.1, 0.78));
-    const size = view.cover + (1 - view.cover) * shrink;
-    if (p >= 0.7 && !landed) {
+    const settle = glide(between(p, 0.4, 1));
+    const zoom = view.cover + (1 - view.cover) * settle;
+    if (p >= 0.9 && !landed) {
       landed = true;
       options.onLanded();
     }
@@ -255,18 +317,27 @@ export function createReelScene(options: Options): ReelScene | null {
     gl!.clear(gl!.COLOR_BUFFER_BIT);
     gl!.uniform2f(uniforms.view, view.width, view.height);
     gl!.uniform1f(uniforms.bend, bend);
+    gl!.uniform2f(uniforms.hinge, ...HINGE);
+    const light = 0.3 + 0.7 * between(p, 0.38, 0.75);
     const order = [...tiles.keys()].sort((a, b) => Math.abs(b - position) - Math.abs(a - position));
     for (const i of order) {
       const tile = tiles[i]!;
-      const x = (i - position) * PITCH;
-      if (!tile.loaded || Math.abs(x) > view.width / 2 + PITCH) continue;
-      const grow = i === active ? size : 1;
-      gl!.uniform2f(uniforms.size, TILE_WIDTH * grow, TILE_HEIGHT * grow);
-      gl!.uniform2f(uniforms.center, x, view.row * (i === active ? shrink : 1));
-      gl!.uniform1f(uniforms.gray, tile.gray);
-      gl!.uniform1f(uniforms.alpha, i === active ? 1 : glide(between(p, 0.5, 0.95)));
-      gl!.bindTexture(gl!.TEXTURE_2D, tile.texture);
-      gl!.drawArrays(gl!.TRIANGLES, 0, COLUMNS * ROWS * 6);
+      const x = (i - position) * PITCH * zoom;
+      if (!tile.loaded || Math.abs(x) > view.width / 2 + PITCH * zoom) continue;
+      plate(tile.texture, x, view.row * settle, zoom, tile.gray, light);
+    }
+    if (p < 1 && opening.loaded) {
+      const crack = glide(between(p, 0.14, 0.34));
+      const open = glide(between(p, 0.36, 0.86));
+      const size = view.cover * (1 + 0.05 * between(p, 0, 0.36) + 0.12 * open);
+      const lift = view.height * (0.018 * crack + 0.85 * open);
+      const turn = 0.012 * crack + 0.16 * open;
+      if (crack === 0) {
+        plate(opening.texture, 0, 0, size, 0, 1);
+      } else {
+        plate(opening.texture, 0, -lift, size, 0, 1, -crack, -turn);
+        plate(opening.texture, 0, lift, size, 0, 1, crack, turn);
+      }
     }
   }
 
@@ -274,7 +345,7 @@ export function createReelScene(options: Options): ReelScene | null {
     frame = requestAnimationFrame(tick);
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (!tiles[0]!.loaded || dt <= 0) return;
+    if (!tiles[0]!.loaded || !(opening.loaded || introFailed) || dt <= 0) return;
 
     const before = position;
     position = drag ? target : position + (target - position) * ease(6.3, dt);
@@ -312,6 +383,7 @@ export function createReelScene(options: Options): ReelScene | null {
       ready = true;
       options.onReady();
     }
+    if (options.introOnly && now - shownAt >= INTRO) options.onDone();
   }
 
   function onPointerDown(e: PointerEvent) {
@@ -405,6 +477,7 @@ export function createReelScene(options: Options): ReelScene | null {
         tile.video?.load();
         gl.deleteTexture(tile.texture);
       }
+      gl.deleteTexture(opening.texture);
       gl.deleteBuffer(mesh);
       gl.deleteProgram(program);
     },

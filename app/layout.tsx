@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Fragment_Mono } from "next/font/google";
 import { Providers } from "./components/Providers";
 import { Shell } from "./components/Shell/Shell";
 import { SmoothScroll } from "./components/SmoothScroll";
@@ -10,8 +10,9 @@ import { themeScript } from "./lib/theme";
 import { getWeather } from "./lib/weather";
 import "./globals.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fragmentMono = Fragment_Mono({
+  variable: "--font-mono",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -29,7 +30,7 @@ export default async function RootLayout({
   const weather = await getWeather();
 
   return (
-    <html lang="en" className={geistMono.variable} suppressHydrationWarning>
+    <html lang="en" className={fragmentMono.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

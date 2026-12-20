@@ -19,25 +19,31 @@
   object-position: 49% 0;
 }
 
-.backdrop[data-name="wrestlers"] .image {
-  object-position: 66% 100%;
+.backdrop[data-name="knight"] .image {
+  object-position: 56% 0;
 }
 
-.backdrop[data-name="reader"] .image {
-  object-position: 0 100%;
+.backdrop[data-name="gauntlet"] .image {
+  object-position: 26% 50%;
 }
 
 .backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #0b0b0c;
-  opacity: 0.34;
+  background:
+    var(--vignette),
+    rgba(11, 11, 12, 0.24);
 }
 
 @media (max-width: 1023px) {
+  .backdrop[data-name="knight"] .drift {
+    top: 25%;
+    mask-image: linear-gradient(to bottom, transparent, #000000 22%);
+  }
+
   .backdrop::after {
-    opacity: 0.58;
+    background-color: rgba(11, 11, 12, 0.56);
   }
 }
 

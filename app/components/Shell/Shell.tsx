@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { EMAIL, experience, pages, profile, selectedProjects } from "../../data";
@@ -90,16 +90,26 @@ export function Shell({ weather }: { weather: Weather | null }) {
   const pathname = usePathname();
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const cardRef = useRef<HTMLElement>(null);
   const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > window.innerHeight * 0.4, () => false);
   const folded = scrolled && !open && pathname.startsWith("/work/");
 
   useEffect(() => {
-    if (!open) return;
+    const card = cardRef.current;
+    if (!open || !card) return;
+    function onPointerDown(e: PointerEvent) {
+      if (e.target instanceof Node && !card!.contains(e.target)) setOpenOn(null);
+    }
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") setOpenOn(null);
     }
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      card.scrollTop = 0;
+    };
   }, [open]);
 
   return (
@@ -108,7 +118,7 @@ export function Shell({ weather }: { weather: Weather | null }) {
         {t.nav.skip}
       </a>
 
-      <header className={styles.card} data-open={open} data-folded={folded}>
+      <header ref={cardRef} className={styles.card} data-open={open} data-folded={folded}>
         <div className={styles.top}>
           <Link href="/" className={styles.identity}>
             <span>{profile.name}</span>

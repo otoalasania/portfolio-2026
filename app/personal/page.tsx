@@ -4,7 +4,7 @@ import { translations } from "../i18n/translations";
 
 export const metadata = pageMetadata({
   title: translations.en.nav.personal,
-  description: translations.en.personal.sport,
+  description: translations.en.personal.text,
   path: "/personal",
 });
 

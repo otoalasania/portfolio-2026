@@ -1,14 +1,11 @@
-.block {
-  position: relative;
-  padding-bottom: calc(var(--space-6) + 10px);
-  overflow: hidden;
+.belt {
+  height: 6px;
+  margin-top: var(--space-2);
+  background: linear-gradient(to left, var(--belt) 24px, var(--card-ink) 24px 90px, var(--belt) 90px);
 }
 
-.belt {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 10px;
-  background: linear-gradient(to left, var(--belt) 14px, var(--card-ink) 14px 86px, var(--belt) 86px);
+@media (min-width: 640px) {
+  .belt {
+    grid-column: 1 / -1;
+  }
 }

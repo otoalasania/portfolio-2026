@@ -71,14 +71,14 @@ export function Home() {
               <Roll text={String(project.year)} delay={0.08} />
             </p>
           </Reel>
+          <div className={styles.pause}>
+            <FilmToggle />
+          </div>
         </div>
 
         <div className={styles.foot}>
           <h1 className={ui.prose}>{t.profile.bioShort}</h1>
-          <div className={styles.controls}>
-            <FilmToggle />
-            <span className={styles.hint}>{t.work.dragHint}</span>
-          </div>
+          <p className={styles.hint}>{t.work.dragHint}</p>
         </div>
       </div>
     </Frame>

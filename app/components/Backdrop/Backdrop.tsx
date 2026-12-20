@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import styles from "./Backdrop.module.css";
 
-export type BackdropName = "armor" | "wrestlers" | "reader";
+export type BackdropName = "armor" | "knight" | "gauntlet";
 
 const DRIFT = 10;
 

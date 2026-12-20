@@ -20,7 +20,7 @@ export const experience: { id: ExperienceId; start: number; end: number }[] = [
   { id: "intern", start: 2022, end: 2022 },
 ];
 
-export const stack = ["React", "Next.js", "TypeScript", "CSS Modules", "Claude Code", "VS Code", "Figma", "GitHub", "Bitbucket", "Jira"];
+export const stack = ["React", "Next.js", "TypeScript", "CSS Modules", "Figma", "GitHub", "Jira", "Claude Code"];
 
 type ProjectSlug = keyof (typeof translations)["en"]["work"]["items"];
 
@@ -37,12 +37,16 @@ export type Project = {
   stack: string[];
   side?: boolean;
   field: keyof (typeof translations)["en"]["work"]["fields"];
+  color: string;
+  fullPage?: { width: number; height: number };
 };
 
 export const allProjects: Project[] = [
   {
     slug: "white-square",
     field: "realEstate",
+    color: "#a7d5b8",
+    fullPage: { width: 1200, height: 2417 },
     title: "White Square",
     year: 2026,
     period: "2026",
@@ -66,6 +70,7 @@ export const allProjects: Project[] = [
   {
     slug: "digital-academy",
     field: "education",
+    color: "#9fe750",
     title: "Digital Academy / XPUP",
     year: 2025,
     period: "2025–2026",
@@ -78,6 +83,7 @@ export const allProjects: Project[] = [
   {
     slug: "maqro-city",
     field: "realEstate",
+    color: "#0a2f4e",
     title: "Maqro City Tbilisi",
     year: 2025,
     period: "2025–2026",
@@ -100,6 +106,8 @@ export const allProjects: Project[] = [
   {
     slug: "namr-gov",
     field: "government",
+    color: "#2d3735",
+    fullPage: { width: 1200, height: 2256 },
     title: "National Agency of Mineral Resources",
     year: 2022,
     period: "2022–2023",
@@ -112,6 +120,8 @@ export const allProjects: Project[] = [
   {
     slug: "maqro",
     field: "realEstate",
+    color: "#2e8b3c",
+    fullPage: { width: 1200, height: 2417 },
     title: "Maqro",
     year: 2025,
     period: "2025–2026",
@@ -123,7 +133,6 @@ export const allProjects: Project[] = [
       "TypeScript",
       "styled-jsx",
       "Tailwind",
-      "Radix UI",
       "Zod",
       "Swiper",
       "in-house CMS",
@@ -132,6 +141,7 @@ export const allProjects: Project[] = [
   {
     slug: "maqro-promo",
     field: "realEstate",
+    color: "#005f73",
     title: "Maqro City Promo",
     year: 2025,
     period: "2025",
@@ -151,6 +161,7 @@ export const allProjects: Project[] = [
   {
     slug: "efes-georgia",
     field: "drinks",
+    color: "#0030a8",
     title: "Efes Georgia",
     year: 2022,
     period: "2022–2024",
@@ -162,6 +173,7 @@ export const allProjects: Project[] = [
   {
     slug: "healthy-water",
     field: "drinks",
+    color: "#3f7f8a",
     title: "Healthy Water",
     year: 2022,
     period: "2022–2026",
@@ -173,9 +185,10 @@ export const allProjects: Project[] = [
   {
     slug: "nabeghlavi",
     field: "drinks",
+    color: "#d8432a",
     title: "Nabeghlavi",
     year: 2022,
-    period: "2022–2024",
+    period: "2022",
     role: "contributor",
     languages: ["KA", "EN"],
     href: "https://nabeghlavi.ge/history",
@@ -184,6 +197,7 @@ export const allProjects: Project[] = [
   {
     slug: "jobtrack",
     field: "jobSearch",
+    color: "#1199f5",
     title: "JobTrack",
     year: 2026,
     period: "2026",
@@ -221,10 +235,6 @@ export const pages = [
 export function findProject(slug: string) {
   return allProjects.find((p) => p.slug === slug);
 }
-
-export const contactReasons = ["role", "project", "other"] as const;
-
-export type ContactReason = (typeof contactReasons)[number];
 
 export const socials = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },

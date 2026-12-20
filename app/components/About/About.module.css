@@ -1,4 +1,5 @@
 .identity {
+  --slot-width: 80px;
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
@@ -8,10 +9,16 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius);
   background: url("/profile.webp") center / cover;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+.dust {
+  display: block;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
 }
 
 .sign {
@@ -68,7 +75,6 @@
     flex-direction: column;
     justify-content: flex-start;
   }
-
 }
 
 @media (min-width: 1024px) {

@@ -34,7 +34,7 @@ export function CvCat({ label, children }: { label: string; children: React.Reac
   function placeArm() {
     const slot = cssRect(slotRef.current!);
     const arm = armRef.current!;
-    const height = slot.height * 1.5;
+    const height = Math.min(slot.height * 1.5, 190);
     const handWidth = height * HAND_RATIO;
     const fromRight = window.matchMedia(FROM_RIGHT_QUERY).matches;
     const viewport = document.documentElement.clientWidth;
@@ -118,7 +118,7 @@ export function CvCat({ label, children }: { label: string; children: React.Reac
           type="button"
           onClick={grab}
           className={styles.avatar}
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 260, damping: 18 }}
           aria-label={label}

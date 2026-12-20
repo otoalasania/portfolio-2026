@@ -48,6 +48,26 @@
   padding-top: 0;
 }
 
+@media (max-width: 1023px) {
+  .frame[data-variant="screen"] .stage {
+    display: flex;
+  }
+
+  .frame[data-variant="pinned"] .stage {
+    flex: none;
+    padding-top: calc(var(--card-height) + var(--inset) * 2);
+  }
+
+  .frame[data-variant="pinned"] .side {
+    order: 1;
+    padding-top: var(--space-6);
+  }
+
+  .frame[data-variant="pinned"] .colophon {
+    order: 2;
+  }
+}
+
 @media (min-width: 1024px) {
   .frame[data-variant="project"] .stage {
     grid-area: 1 / 1 / 2 / 3;

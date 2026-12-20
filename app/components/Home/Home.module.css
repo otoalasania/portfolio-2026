@@ -1,9 +1,10 @@
 .home {
-  --tile: calc(86vw / var(--page-zoom));
-  --gap: 8px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  --tile: calc(88vw / var(--page-zoom));
+  --gap: calc(var(--tile) * 0.025);
+  display: flex;
+  flex-direction: column;
   gap: var(--space-6);
+  width: 100%;
 }
 
 .index {
@@ -16,7 +17,7 @@
 
 .row {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 5ch;
-  padding-block: 7px;
+  padding-block: 10px;
 }
 
 .year {
@@ -67,16 +68,22 @@
   font-weight: 400;
 }
 
-.controls {
-  display: flex;
-  gap: var(--space-5);
-  padding-top: var(--space-5);
-  text-transform: uppercase;
-  color: var(--page-soft);
+.show {
+  position: relative;
+  margin-block: auto;
+}
+
+.pause {
+  position: absolute;
+  top: calc(var(--tile) * 9 / 16 - 40px);
+  right: calc((100vw / var(--page-zoom) - var(--tile)) / 2 - var(--inset));
+  height: 40px;
 }
 
 .hint {
   display: none;
+  text-transform: uppercase;
+  color: var(--page-soft);
 }
 
 @media (min-width: 1024px) {
@@ -114,6 +121,7 @@
   .show {
     position: absolute;
     inset: 0;
+    margin: 0;
   }
 
   .caption {
@@ -141,23 +149,27 @@
     max-width: none;
   }
 
-  .controls {
+  .hint {
+    display: block;
     flex: none;
-    padding: 0;
   }
 
-  .hint {
-    display: inline;
+  .pause {
+    top: calc(var(--tile-top) + var(--tile) * 9 / 16 - 40px);
+    right: calc(50% - var(--tile) / 2);
   }
 }
 
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
+  .index,
   .caption,
+  .pause,
   .foot {
     transition: opacity 0.6s ease;
   }
 
-  .home:has([data-intro]) :is(.caption, .foot) {
+  .home:has([data-intro]) :is(.index, .caption, .pause, .foot),
+  .home:has([data-dragging]) .pause {
     opacity: 0;
   }
 }

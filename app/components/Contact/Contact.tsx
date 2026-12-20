@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
-import { contactReasons, type ContactReason } from "../../data";
 import { Frame } from "../Frame/Frame";
 import { useLocale } from "../../i18n/LocaleContext";
 import { sendMessage, type ContactField, type ContactState } from "../../actions/sendMessage";
@@ -24,7 +23,6 @@ export function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const startedAt = useRef(0);
   const [form, setForm] = useState(EMPTY_FORM);
-  const [reason, setReason] = useState<ContactReason>("role");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const sentRef = useRef<HTMLHeadingElement>(null);
   const isApple = useClientValue(isApplePlatform, false);
@@ -92,7 +90,7 @@ export function Contact() {
 
   if (sentTo !== null) {
     return (
-      <Frame backdrop="reader">
+      <Frame backdrop="gauntlet">
         <section className={`${styles.form} ${styles.sent}`}>
           <h1 ref={sentRef} tabIndex={-1} className={ui.title}>
             {t.contact.sentTitle}
@@ -123,7 +121,7 @@ export function Contact() {
   }
 
   return (
-    <Frame backdrop="reader">
+    <Frame backdrop="gauntlet">
       <form
         ref={formRef}
         action={formAction}
@@ -139,27 +137,6 @@ export function Contact() {
         <h1 className={ui.title}>{t.contact.subtitle}</h1>
 
         <div className={styles.fields}>
-          <fieldset className={styles.field}>
-            <legend className={ui.hidden}>{t.contact.reasonLabel}</legend>
-            <span className={styles.label} aria-hidden="true">
-              {t.contact.reasonLabel}
-            </span>
-            <div className={styles.reasons}>
-              {contactReasons.map((r) => (
-                <label key={r} className={styles.reason}>
-                  <input
-                    type="radio"
-                    name="reason"
-                    value={r}
-                    checked={reason === r}
-                    onChange={() => setReason(r)}
-                    className={styles.radio}
-                  />
-                  <span>{t.contact.reasons[r]}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
           <div className={styles.field}>
             {label("name")}
             <div>

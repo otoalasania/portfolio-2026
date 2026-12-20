@@ -1,7 +1,7 @@
 .slot {
   position: relative;
-  width: 72px;
-  height: 72px;
+  width: var(--slot-width, 72px);
+  aspect-ratio: 4 / 5;
 }
 
 .carry {
@@ -71,7 +71,7 @@
 }
 
 .cvTitle {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: inherit;
   font-size: var(--text-xs);
   font-weight: 400;
   line-height: var(--leading-row);

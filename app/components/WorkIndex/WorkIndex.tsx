@@ -34,12 +34,13 @@ export function WorkIndex() {
       const plates = Array.from(stage!.children).filter((el): el is HTMLElement => el instanceof HTMLElement);
       const screen = window.innerHeight / pageZoom();
       const focus = screen * FOCUS;
+      const boxes = plates.map((plate) => cssRect(plate));
       let lift = 0;
       let nearest = 0;
       let shortest = Infinity;
 
       plates.forEach((plate, i) => {
-        const { y, height } = cssRect(plate);
+        const { y, height } = boxes[i]!;
         const top = y - lift;
         let size = 1;
         if (wide.matches) {
@@ -104,31 +105,34 @@ export function WorkIndex() {
               {t.work.throwbackLink}
             </a>
           </p>
-          <FilmToggle className={styles.toggle} />
         </div>
       }
     >
       <div ref={stageRef} className={styles.plates}>
         {allProjects.map((p, i) => (
-          <Link
+          <div
             key={p.slug}
-            href={`/work/${p.slug}`}
             className={styles.plate}
             data-hover={hovered === null ? undefined : hovered === i ? "target" : "other"}
-            tabIndex={-1}
-            aria-hidden="true"
-            onClick={(e) => open(e, p.slug, e.currentTarget)}
             onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(i)}
             onPointerLeave={() => setHovered(null)}
           >
-            <span className={styles.shot}>
-              <Screen project={p} play={Math.abs(i - active) <= 1} priority={i === 0} />
-            </span>
-            <span className={styles.caption}>
+            <div className={styles.shot}>
+              <Link
+                href={`/work/${p.slug}`}
+                tabIndex={-1}
+                aria-hidden="true"
+                onClick={(e) => open(e, p.slug, e.currentTarget)}
+              >
+                <Screen project={p} play={Math.abs(i - active) <= 1} priority={i === 0} />
+              </Link>
+              {i === active && <FilmToggle />}
+            </div>
+            <p className={styles.caption} aria-hidden="true">
               <span>{p.title}</span>
               <span className={styles.role}>{p.side ? t.work.sideLabel : t.work.roles[p.role]}</span>
-            </span>
-          </Link>
+            </p>
+          </div>
         ))}
       </div>
     </Frame>

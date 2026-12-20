@@ -6,6 +6,7 @@ import { CvCat } from "../CvCat/CvCat";
 import { Frame } from "../Frame/Frame";
 import { Signature } from "../Signature/Signature";
 import ui from "../ui.module.css";
+import { DustPhoto } from "./DustPhoto";
 import styles from "./About.module.css";
 
 export function About() {
@@ -19,15 +20,15 @@ export function About() {
           <div className={styles.identity}>
             <h1 className={ui.label}>{t.nav.about}</h1>
             <CvCat label={profile.name}>
-              <span className={styles.avatar} />
+              <DustPhoto />
             </CvCat>
           </div>
           <div>
-            <p className={ui.prose}>
-              {t.profile.bioBefore} {t.profile.bioLocation}
-              {t.profile.bioAfter}
-            </p>
-            <p className={ui.prose}>{t.profile.bioOpen}</p>
+            {t.profile.bio.map((line) => (
+              <p key={line} className={ui.prose}>
+                {line}
+              </p>
+            ))}
             <div className={styles.sign}>
               <Signature />
             </div>

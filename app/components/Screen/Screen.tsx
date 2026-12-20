@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import type { Project } from "../../data";
 import { useLocale } from "../../i18n/LocaleContext";
-import { toggleFilms, useFilmsPaused } from "../../lib/film";
+import { filmSrc, toggleFilms, useFilmsPaused } from "../../lib/film";
 import { useClientValue } from "../../lib/useClientValue";
 import styles from "./Screen.module.css";
 
@@ -79,7 +79,7 @@ export function Screen({
         draggable={false}
         className={styles.poster}
       />
-      {mounted && play && !reduce && <Film src={`/media/${project.slug}/film.mp4`} />}
+      {mounted && play && !reduce && <Film src={filmSrc(project.slug)} />}
     </span>
   );
 }
@@ -92,25 +92,10 @@ export function FilmToggle({ className = "" }: { className?: string }) {
   if (!mounted || reduce) return null;
   return (
     <button type="button" className={`${styles.toggle} ${className}`} onClick={toggleFilms}>
+      <svg width="7" height="8" viewBox="0 0 7 8" fill="currentColor" aria-hidden="true">
+        <path d={paused ? "M0 0 7 4 0 8Z" : "M0 0h2.5v8H0zM4.5 0H7v8H4.5z"} />
+      </svg>
       {paused ? t.work.play : t.work.pause}
     </button>
-  );
-}
-
-export function Phone({ project, n }: { project: Project; n: 1 | 2 }) {
-  const { t } = useLocale();
-  return (
-    <div className={styles.phones}>
-      <div className={styles.phone}>
-        <Image
-          src={`/media/${project.slug}/phone-${n}.webp`}
-          alt={`${project.title}, ${t.work.phoneLabel} ${n}`}
-          width={780}
-          height={1688}
-          sizes="(min-width: 1024px) 24vw, 60vw"
-          className={styles.phoneImage}
-        />
-      </div>
-    </div>
   );
 }

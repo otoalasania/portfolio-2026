@@ -2,11 +2,13 @@
 
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import Link from "next/link";
+import { getImageProps } from "next/image";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
 import type { Project } from "../../data";
 import { expand } from "../../lib/openProject";
-import { useFilmsPaused } from "../../lib/film";
+import { filmSrc, useFilmsPaused } from "../../lib/film";
+import { useOpenProject } from "../../lib/useOpenProject";
 import { Screen } from "../Screen/Screen";
 import { createReelScene, type ReelScene } from "./reelScene";
 import styles from "./Reel.module.css";
@@ -14,6 +16,8 @@ import styles from "./Reel.module.css";
 export type ReelHandle = { go: (index: number) => void };
 
 const DESKTOP = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const intro = getImageProps({ src: "/backdrops/helmet.webp", alt: "", width: 2560, height: 1440, sizes: "(min-width: 1024px) 100vw, 120vh" }).props;
 
 export function Reel({
   projects,
@@ -29,11 +33,13 @@ export function Reel({
   ref: React.Ref<ReelHandle>;
 }) {
   const router = useRouter();
+  const open = useOpenProject();
   const reduce = useReducedMotion();
   const paused = useFilmsPaused();
   const reelRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLUListElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const introRef = useRef<HTMLImageElement>(null);
   const sceneRef = useRef<ReelScene | null>(null);
   const pausedRef = useRef(paused);
   const [live, setLive] = useState<"pending" | "on" | "off">("pending");
@@ -67,15 +73,19 @@ export function Reel({
       const canvas = canvasRef.current;
       const surface = reelRef.current;
       const strip = stripRef.current;
-      if (!canvas || !surface || !strip || sceneRef.current) return;
+      const introImage = introRef.current;
+      if (!canvas || !surface || !strip || !introImage || sceneRef.current) return;
       strip.scrollLeft = 0;
       surface.dataset.intro = "";
       sceneRef.current = createReelScene({
         canvas,
         surface,
+        intro: introImage,
         posters: Array.from(strip.querySelectorAll("img")),
-        films: projects.map((p) => `/media/${p.slug}/film.mp4`),
+        films: projects.map((p) => filmSrc(p.slug)),
         paused: pausedRef.current,
+        introOnly: !query.matches,
+        onDone: stop,
         onReady: () => setLive("on"),
         onLost: stop,
         onActive,
@@ -95,9 +105,9 @@ export function Reel({
       setLive("off");
     }
 
-    function sync() {
+    function restart() {
+      stop();
       if (query.matches) start();
-      else stop();
     }
 
     function onKeyDown(e: KeyboardEvent) {
@@ -106,11 +116,11 @@ export function Reel({
       sceneRef.current?.step(e.key === "ArrowRight" ? 1 : -1);
     }
 
-    sync();
-    query.addEventListener("change", sync);
+    start();
+    query.addEventListener("change", restart);
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      query.removeEventListener("change", sync);
+      query.removeEventListener("change", restart);
       window.removeEventListener("keydown", onKeyDown);
       stop();
     };
@@ -131,17 +141,25 @@ export function Reel({
       <ul ref={stripRef} className={styles.strip} onScroll={onScroll}>
         {projects.map((p, i) => (
           <li key={p.slug} className={styles.tile} data-active={i === active}>
-            <Link href={`/work/${p.slug}`} tabIndex={-1} draggable={false}>
+            <Link
+              href={`/work/${p.slug}`}
+              tabIndex={-1}
+              draggable={false}
+              onClick={(e) => open(e, p.slug, e.currentTarget)}
+            >
               <Screen
                 project={p}
                 play={live === "off" && i === active}
                 priority={i === 0}
-                sizes={i === 0 ? "(min-width: 1024px) 100vw, 86vw" : undefined}
               />
             </Link>
           </li>
         ))}
       </ul>
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcSet={intro.srcSet} sizes={intro.sizes} />
+        <img ref={introRef} src={BLANK} alt="" fetchPriority="high" className={styles.intro} />
+      </picture>
       <canvas ref={canvasRef} className={styles.canvas} />
       {children}
     </div>

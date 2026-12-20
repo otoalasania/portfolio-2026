@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { Resend } from "resend";
-import { EMAIL, contactReasons } from "../data";
+import { EMAIL } from "../data";
 
 export type ContactField = "name" | "email" | "message";
 export type ContactFieldError = "required" | "tooLong" | "tooShort" | "invalid";
@@ -70,7 +70,6 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
   const name = singleLine(text(formData, "name"));
   const email = singleLine(text(formData, "email"));
   const message = text(formData, "message");
-  const reason = contactReasons.find((r) => r === text(formData, "reason")) ?? "other";
 
   const errors = validate(name, email, message);
   if (Object.keys(errors).length > 0) return { status: "invalid", errors };
@@ -88,8 +87,8 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
       from: FROM,
       to: EMAIL,
       replyTo: email,
-      subject: `Portfolio message from ${name} (${reason})`,
-      text: `Name: ${name}\nEmail: ${email}\nAbout: ${reason}\n\n${message}`,
+      subject: `Portfolio message from ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
     });
     if (error) {
       console.error(`Contact form: Resend rejected the email (${error.name}): ${error.message}`);
