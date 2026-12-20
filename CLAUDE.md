@@ -48,4 +48,6 @@ Large screens scale the whole page with `html { zoom: var(--page-zoom) }` (1.1, 
 - **Contact** posts to `app/actions/sendMessage.ts` (Resend). Env: `RESEND_API_KEY`, optional `CONTACT_FROM_EMAIL`. Has a honeypot, a minimum fill time and a rate limit.
 - **Styling**: CSS Modules per component. No Tailwind or CSS-in-JS. **Animation**: `motion/react`.
 - **SVGs**: weather and CV icons are components in `icons.tsx`.
+- **SEO**: `app/lib/seo.ts` holds page metadata and the JSON-LD data (Home and project pages). Every page needs its own description and a share image.
+- **Site icon**: the "split O" in `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`. Change all three together.
 - **Profile photo**: only the small crop `public/profile.webp` is public, drawn as a CSS background. The original is in the gitignored `private/` folder; never move it to `public/`.

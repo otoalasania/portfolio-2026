@@ -52,8 +52,8 @@ projects, my stack and a contact form.
 - **Small details.** A cat that steals the avatar to hand over the CV, a
   profile photo that breaks into dust and comes back, a handwritten signature
   that draws itself, and live weather for Alicante.
-- **SEO.** Generated Open Graph images for the home page and every project,
-  plus sitemap and robots.
+- **SEO.** A share image and description for every page, structured data for
+  the site and each project, plus sitemap and robots.
 - **Accessible.** Real buttons and links, visible focus states, and every
   animation respects "reduce motion".
 
