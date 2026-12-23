@@ -78,6 +78,7 @@ export function WorkIndex() {
   return (
     <Frame
       variant="pinned"
+      snow
       side={
         <div>
           <h1 className={ui.hidden}>{t.work.title}</h1>

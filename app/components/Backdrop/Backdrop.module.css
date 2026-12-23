@@ -23,10 +23,6 @@
   object-position: 56% 0;
 }
 
-.backdrop[data-name="gauntlet"] .image {
-  object-position: 26% 50%;
-}
-
 .backdrop::after {
   content: "";
   position: absolute;

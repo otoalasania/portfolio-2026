@@ -90,7 +90,7 @@ export function Contact() {
 
   if (sentTo !== null) {
     return (
-      <Frame backdrop="gauntlet">
+      <Frame snow>
         <section className={`${styles.form} ${styles.sent}`}>
           <h1 ref={sentRef} tabIndex={-1} className={ui.title}>
             {t.contact.sentTitle}
@@ -121,7 +121,7 @@ export function Contact() {
   }
 
   return (
-    <Frame backdrop="gauntlet">
+    <Frame snow>
       <form
         ref={formRef}
         action={formAction}

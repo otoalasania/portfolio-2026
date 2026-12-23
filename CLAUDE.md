@@ -28,7 +28,7 @@ Guidance for Claude Code in this repo: Otar Alasania's portfolio, a small multi-
 - An index card sits top left on every page; the rest of the screen is the stage. Details in `DESIGN_SYSTEM.md`.
 - Tokens live in `app/globals.css`: `--page*` (follows the theme), `--card*` (always light), `--text-*`, `--space-N`, `--ease`. Breakpoints: 640px and 1024px only.
 - **Fragment Mono** (`next/font`) is the only font. Uppercase for rows and labels, sentence case for sentences.
-- Dark theme is the default. About, Personal and Contact have a photo `Backdrop` (CC0 photos only), are always dark and hide the theme switch.
+- Dark theme is the default. About and Personal have a photo `Backdrop` (CC0 photos only), are always dark and hide the theme switch. Home, Work and Contact have falling `Snow` and follow the theme.
 - `ui.row` (`app/components/ui.module.css`) is the shared list line with the wiping highlight.
 - Projects are shown as real recordings of the live sites in `public/media/[slug]/` (`film.mp4` 1920x1080, `film-small.mp4` 1280x720 for phones, picked by `filmSrc()` in `app/lib/film.ts`, `poster.webp` = its first frame, `phone-1.webp`, `phone-2.webp`, three film stills `still-1..3.webp`, a blurred crop `blur.webp`, optional tall `page.webp`), through `app/components/Screen` and `Plate` in `ProjectDetail`. Never invent or mock content in them.
 

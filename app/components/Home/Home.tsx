@@ -36,7 +36,7 @@ export function Home() {
   const project = selectedProjects[active]!;
 
   return (
-    <Frame variant="screen">
+    <Frame variant="screen" snow>
       <div className={styles.home}>
         <section className={styles.index} aria-labelledby="selected-title">
           <h2 id="selected-title" className={ui.hidden}>
